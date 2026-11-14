@@ -1,5 +1,3 @@
-import com.jwebmp.plugins.jqueryui.implementations.JQueryUIModuleInclusion;
-
 module com.jwebmp.plugins.jqueryui {
 
     exports com.jwebmp.plugins.jqueryui;
@@ -82,7 +80,6 @@ module com.jwebmp.plugins.jqueryui {
 
     provides com.jwebmp.core.services.IPageConfigurator with com.jwebmp.plugins.jqueryui.JQUIPageConfigurator;
     provides com.guicedee.client.services.config.IGuiceScanModuleExclusions with com.jwebmp.plugins.jqueryui.implementations.JQueryUIExclusionsModule;
-    provides com.guicedee.client.services.config.IGuiceScanModuleInclusions with JQueryUIModuleInclusion;
 
     opens com.jwebmp.plugins.jqueryui to tools.jackson.databind, com.jwebmp.core;
     opens com.jwebmp.plugins.jqueryui.events to tools.jackson.databind, com.jwebmp.core;
@@ -153,5 +150,6 @@ module com.jwebmp.plugins.jqueryui {
     opens com.jwebmp.plugins.jqueryui.tooltips.interfaces to tools.jackson.databind, com.jwebmp.core;
     opens com.jwebmp.plugins.jqueryui.tooltips.options to tools.jackson.databind, com.jwebmp.core;
     exports com.jwebmp.plugins.jqueryui.checkboxradio;
-}
 
+    provides com.guicedee.client.services.config.IGuiceScanJarExclusions with com.jwebmp.plugins.jqueryui.implementations.JQueryUIExclusionsModule;
+}
