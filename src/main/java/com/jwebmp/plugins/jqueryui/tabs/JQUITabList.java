@@ -11,16 +11,12 @@ import com.jwebmp.plugins.jqueryui.tabs.interfaces.JQUITabsChildren;
  * @author GedMarc
  * @since 28 Feb 2017
  */
-public class JQUITabList<J extends JQUITabList<J>>
-		extends List<ListChildren, NoAttributes, GlobalEvents,J>
-		implements JQUITabsChildren
-{
-	/**
-	 * A list for the tabs display
-	 */
-	public JQUITabList()
-	{
-		//Nothing needed
-	}
-
+public class JQUITabList<J extends JQUITabList<J>> extends List<ListChildren, NoAttributes, GlobalEvents, J>
+        implements JQUITabsChildren {
+    /**
+     * A list for the tabs display
+     */
+    public JQUITabList() {
+        // Nothing needed
+    }
 }

@@ -8,188 +8,171 @@ import jakarta.validation.constraints.NotNull;
 /**
  * @author MXM3727
  */
-public class JQUIButtonOptions<J extends JQUIButtonOptions<J>>
-		extends JavaScriptPart<J>
-{
+public class JQUIButtonOptions<J extends JQUIButtonOptions<J>> extends JavaScriptPart<J> {
 
+    /**
+     * Specifies if the button is disabled or not
+     */
+    private Boolean disabled;
+    /**
+     * The icons to display for the button
+     */
+    private JQUIButtonIconOptions<?> icons;
+    /**
+     * The new icon class for 1.12
+     */
+    private String icon;
+    /**
+     * The icon position
+     */
+    private JQUIButtonIconPositions iconPosition;
+    /**
+     * The label of the button
+     */
+    private String label;
+    /**
+     * Sets whether or not the label should be shown
+     */
+    private Boolean showLabel;
 
-	/**
-	 * Specifies if the button is disabled or not
-	 */
-	private Boolean disabled;
-	/**
-	 * The icons to display for the button
-	 */
-	private JQUIButtonIconOptions<?> icons;
-	/**
-	 * The new icon class for 1.12
-	 */
-	private String icon;
-	/**
-	 * The icon position
-	 */
-	private JQUIButtonIconPositions iconPosition;
-	/**
-	 * The label of the button
-	 */
-	private String label;
-	/**
-	 * Sets whether or not the label should be shown
-	 */
-	private Boolean showLabel;
+    /**
+     * Returns if the button is disabled
+     *
+     * @return
+     */
+    public Boolean getDisabled() {
+        return disabled;
+    }
 
-	/**
-	 * Returns if the button is disabled
-	 *
-	 * @return
-	 */
-	public Boolean getDisabled()
-	{
-		return disabled;
-	}
+    /**
+     * Sets the button disabled
+     *
+     * @param disabled
+     *
+     * @return
+     */
+    @NotNull
+    @SuppressWarnings("unchecked")
+    public J setDisabled(Boolean disabled) {
+        this.disabled = disabled;
+        return (J) this;
+    }
 
-	/**
-	 * Sets the button disabled
-	 *
-	 * @param disabled
-	 *
-	 * @return
-	 */
-	@NotNull
-	@SuppressWarnings("unchecked")
-	public J setDisabled(Boolean disabled)
-	{
-		this.disabled = disabled;
-		return (J) this;
-	}
+    /**
+     * Gets the icons for the button
+     *
+     * @return
+     */
+    public JQUIButtonIconOptions<?> getIcons() {
+        if (icons == null) {
+            icons = new JQUIButtonIconOptions<>();
+        }
+        return icons;
+    }
 
-	/**
-	 * Gets the icons for the button
-	 *
-	 * @return
-	 */
-	public JQUIButtonIconOptions<?> getIcons()
-	{
-		if (icons == null)
-		{
-			icons = new JQUIButtonIconOptions<>();
-		}
-		return icons;
-	}
+    /**
+     * Sets the icons for the button
+     *
+     * @param icons
+     *
+     * @return
+     */
+    @NotNull
+    @SuppressWarnings("unchecked")
+    public J setIcons(JQUIButtonIconOptions<?> icons) {
+        this.icons = icons;
+        return (J) this;
+    }
 
-	/**
-	 * Sets the icons for the button
-	 *
-	 * @param icons
-	 *
-	 * @return
-	 */
-	@NotNull
-	@SuppressWarnings("unchecked")
-	public J setIcons(JQUIButtonIconOptions<?> icons)
-	{
-		this.icons = icons;
-		return (J) this;
-	}
+    /**
+     * Sets the label for the button
+     *
+     * @return
+     */
+    public String getLabel() {
+        return label;
+    }
 
-	/**
-	 * Sets the label for the button
-	 *
-	 * @return
-	 */
-	public String getLabel()
-	{
-		return label;
-	}
+    /**
+     * Gets the label for the button
+     *
+     * @param label
+     *
+     * @return
+     */
+    @NotNull
+    @SuppressWarnings("unchecked")
+    public J setLabel(String label) {
+        this.label = label;
+        return (J) this;
+    }
 
-	/**
-	 * Gets the label for the button
-	 *
-	 * @param label
-	 *
-	 * @return
-	 */
-	@NotNull
-	@SuppressWarnings("unchecked")
-	public J setLabel(String label)
-	{
-		this.label = label;
-		return (J) this;
-	}
+    /**
+     * Gets if the label should be shown.
+     *
+     * @return
+     */
+    public Boolean getShowLabel() {
+        return showLabel;
+    }
 
-	/**
-	 * Gets if the label should be shown.
-	 *
-	 * @return
-	 */
-	public Boolean getShowLabel()
-	{
-		return showLabel;
-	}
+    /**
+     * Sets if the label should be shown but the icons option must be enabled, otherwise the text option will be ignored.
+     *
+     * @param showLabel
+     *
+     * @return
+     */
+    @NotNull
+    @SuppressWarnings("unchecked")
+    public J setShowLabel(Boolean showLabel) {
+        this.showLabel = showLabel;
+        return (J) this;
+    }
 
-	/**
-	 * Sets if the label should be shown but the icons option must be enabled, otherwise the text option will be ignored.
-	 *
-	 * @param showLabel
-	 *
-	 * @return
-	 */
-	@NotNull
-	@SuppressWarnings("unchecked")
-	public J setShowLabel(Boolean showLabel)
-	{
-		this.showLabel = showLabel;
-		return (J) this;
-	}
+    /**
+     * The icon class
+     *
+     * @return
+     */
+    public String getIcon() {
+        return icon;
+    }
 
-	/**
-	 * The icon class
-	 *
-	 * @return
-	 */
-	public String getIcon()
-	{
-		return icon;
-	}
+    /**
+     * Sets the icon class
+     *
+     * @param icon
+     *
+     * @return
+     */
+    @NotNull
+    @SuppressWarnings("unchecked")
+    public J setIcon(String icon) {
+        this.icon = icon;
+        return (J) this;
+    }
 
-	/**
-	 * Sets the icon class
-	 *
-	 * @param icon
-	 *
-	 * @return
-	 */
-	@NotNull
-	@SuppressWarnings("unchecked")
-	public J setIcon(String icon)
-	{
-		this.icon = icon;
-		return (J) this;
-	}
+    /**
+     * The icon position of the button
+     *
+     * @return
+     */
+    public JQUIButtonIconPositions getIconPosition() {
+        return iconPosition;
+    }
 
-	/**
-	 * The icon position of the button
-	 *
-	 * @return
-	 */
-	public JQUIButtonIconPositions getIconPosition()
-	{
-		return iconPosition;
-	}
-
-	/**
-	 * Sets the icon position
-	 *
-	 * @param iconPosition
-	 *
-	 * @return
-	 */
-	@NotNull
-	@SuppressWarnings("unchecked")
-	public J setIconPosition(JQUIButtonIconPositions iconPosition)
-	{
-		this.iconPosition = iconPosition;
-		return (J) this;
-	}
-
+    /**
+     * Sets the icon position
+     *
+     * @param iconPosition
+     *
+     * @return
+     */
+    @NotNull
+    @SuppressWarnings("unchecked")
+    public J setIconPosition(JQUIButtonIconPositions iconPosition) {
+        this.iconPosition = iconPosition;
+        return (J) this;
+    }
 }

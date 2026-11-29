@@ -10,14 +10,10 @@ import com.jwebmp.plugins.jqueryui.selectmenu.interfaces.JQUISelectMenuEvents;
  * @author GedMarc
  * @since 27 Feb 2017
  */
-public abstract class SelectEvent<J extends SelectEvent<J>>
-		extends SelectAdapter<J>
-		implements JQUIAutoCompleteEvents<J>, JQUIMenuEvents<J>, JQUISelectMenuEvents<J>
-{
-	
-	
-	public SelectEvent(Component component)
-	{
-		super(component);
-	}
+public abstract class SelectEvent<J extends SelectEvent<J>> extends SelectAdapter<J>
+        implements JQUIAutoCompleteEvents<J>, JQUIMenuEvents<J>, JQUISelectMenuEvents<J> {
+
+    public SelectEvent(Component component) {
+        super(component);
+    }
 }

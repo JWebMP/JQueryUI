@@ -9,8 +9,4 @@ import com.jwebmp.core.base.interfaces.IComponentHierarchyBase;
  * @version 1.0
  * @since 07 Aug 2015
  */
-public interface JQUIProgressBarChildren
-		extends GlobalChildren
-{
-
-}
+public interface JQUIProgressBarChildren extends GlobalChildren {}

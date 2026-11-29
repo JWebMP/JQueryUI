@@ -5,7 +5,4 @@ package com.jwebmp.plugins.jqueryui.tooltips.interfaces;
  * @version 1.0
  * @since 07 Aug 2015
  */
-public interface JQUIToolTipFeatures
-{
-
-}
+public interface JQUIToolTipFeatures {}

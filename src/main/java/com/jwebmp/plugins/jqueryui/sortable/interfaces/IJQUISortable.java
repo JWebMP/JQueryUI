@@ -7,14 +7,12 @@ import com.jwebmp.plugins.jqueryui.sortable.options.JQUISortableOptions;
  * @since 28 Feb 2017
  */
 @FunctionalInterface
-public interface IJQUISortable
-{
+public interface IJQUISortable {
 
-	/**
-	 * Returns the sortable options
-	 *
-	 * @return
-	 */
-	JQUISortableOptions getOptions();
-
+    /**
+     * Returns the sortable options
+     *
+     * @return
+     */
+    JQUISortableOptions getOptions();
 }

@@ -8,22 +8,16 @@ package com.jwebmp.plugins.jqueryui.button.enumerations;
  * @author GedMarc
  * @since 27 Feb 2017
  */
-public enum JQUIButtonIconPositions
-{
-	Beginning,
-	End,
-	Top,
-	Bottom;
+public enum JQUIButtonIconPositions {
+    Beginning,
+    End,
+    Top,
+    Bottom;
 
-	JQUIButtonIconPositions()
-	{
+    JQUIButtonIconPositions() {}
 
-	}
-
-	@Override
-	public String toString()
-	{
-		return name().toLowerCase();
-	}
-
+    @Override
+    public String toString() {
+        return name().toLowerCase();
+    }
 }

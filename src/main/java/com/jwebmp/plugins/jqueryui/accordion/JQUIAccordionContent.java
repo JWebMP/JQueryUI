@@ -8,28 +8,20 @@ import com.jwebmp.plugins.jqueryui.accordion.interfaces.JQUIAccordionChildren;
  * @author GedMarc
  * @since 26 Feb 2017
  */
-public class JQUIAccordionContent<J extends JQUIAccordionContent<J>>
-		extends DivSimple<J>
-		implements JQUIAccordionChildren
-{
+public class JQUIAccordionContent<J extends JQUIAccordionContent<J>> extends DivSimple<J>
+        implements JQUIAccordionChildren {
 
+    /**
+     * The container for the accordion
+     */
+    public JQUIAccordionContent() {}
 
-	/**
-	 * The container for the accordion
-	 */
-	public JQUIAccordionContent()
-	{
-
-	}
-
-	/**
-	 * A normal accordion with text
-	 *
-	 * @param text
-	 */
-	public JQUIAccordionContent(String text)
-	{
-		super(text);
-	}
-
+    /**
+     * A normal accordion with text
+     *
+     * @param text
+     */
+    public JQUIAccordionContent(String text) {
+        super(text);
+    }
 }

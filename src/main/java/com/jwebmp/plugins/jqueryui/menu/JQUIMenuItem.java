@@ -9,17 +9,10 @@ import com.jwebmp.plugins.jqueryui.menu.interfaces.JQUIMenuChildren;
  * @version 1.0
  * @since 30 Oct 2015
  */
-public class JQUIMenuItem<J extends JQUIMenuItem<J>>
-		extends ListItem<J>
-		implements JQUIMenuChildren
-{
-	public JQUIMenuItem(String text)
-	{
-		super(text);
-	}
+public class JQUIMenuItem<J extends JQUIMenuItem<J>> extends ListItem<J> implements JQUIMenuChildren {
+    public JQUIMenuItem(String text) {
+        super(text);
+    }
 
-	public JQUIMenuItem()
-	{
-	}
-
+    public JQUIMenuItem() {}
 }

@@ -14,23 +14,19 @@ package com.jwebmp.plugins.jqueryui.draggable.enumerations;
 /**
  * Specifies Axis that the draggable feature can be put on
  */
-public enum Axis
-{
+public enum Axis {
 
-	/**
-	 * The X Axis
-	 */
-	X,
-	/**
-	 * The Y Axis
-	 */
-	Y;
+    /**
+     * The X Axis
+     */
+    X,
+    /**
+     * The Y Axis
+     */
+    Y;
 
-	@Override
-	public String toString()
-	{
-		return super.toString()
-		            .toLowerCase();
-	}
-
+    @Override
+    public String toString() {
+        return super.toString().toLowerCase();
+    }
 }

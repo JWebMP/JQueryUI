@@ -12,190 +12,184 @@ import java.util.Set;
  * @version 1.0
  * @since 21 Jul 2013
  */
-public enum JQUIThemeBlocks
-		implements ICssClassName
-{
-	/**
-	 * Specifies the container must adopt the widget
-	 */
-	UI_Widget,
-	/**
-	 * Container
-	 */
-	UI_Widget_Content,
-	/**
-	 * Header
-	 */
-	UI_Widget_Header,
-	/**
-	 * Footer
-	 */
-	UI_Widget_Footer,
-	/**
-	 * Widget Shadow
-	 */
-	UI_Widget_Shadow,
-	/**
-	 * Footer
-	 */
-	UI_Widget_Input,
-	/**
-	 * Disabled State
-	 */
-	UI_State_Disabled,
-	/**
-	 * Enabled State
-	 */
-	UI_State_Enabled,
-	/**
-	 * Hover State
-	 */
-	UI_State_Hover,
-	/**
-	 * On Focus
-	 */
-	UI_State_Focus,
-	/**
-	 * On Blur
-	 */
-	UI_State_Blur,
-	/**
-	 * Active State
-	 */
-	UI_State_Active,
-	/**
-	 * Visited State
-	 */
-	UI_State_Visited,
-	/**
-	 * Link State
-	 */
-	UI_State_Link,
-	/**
-	 * State Default
-	 */
-	UI_State_Default,
-	/**
-	 * State Highlighted
-	 */
-	UI_State_Highlight,
-	/**
-	 * State Error
-	 */
-	UI_State_Error,
-	/**
-	 * Priorities
-	 */
-	/**
-	 * Primary Priority
-	 */
-	UI_Priority_Primary,
-	/**
-	 * Secondary Priority
-	 */
-	UI_Priority_Secondary,
-	/**
-	 * Apply corners to all
-	 */
-	UI_Corner_All,
-	/**
-	 * Corners on the Top
-	 */
-	UI_Corner_Top,
-	/**
-	 * Corners on the left
-	 */
-	UI_Corner_Left,
-	/**
-	 * Corners on the right
-	 */
-	UI_Corner_Right,
-	/**
-	 * Corners on the bottom
-	 */
-	UI_Corner_Bottom;
+public enum JQUIThemeBlocks implements ICssClassName {
+    /**
+     * Specifies the container must adopt the widget
+     */
+    UI_Widget,
+    /**
+     * Container
+     */
+    UI_Widget_Content,
+    /**
+     * Header
+     */
+    UI_Widget_Header,
+    /**
+     * Footer
+     */
+    UI_Widget_Footer,
+    /**
+     * Widget Shadow
+     */
+    UI_Widget_Shadow,
+    /**
+     * Footer
+     */
+    UI_Widget_Input,
+    /**
+     * Disabled State
+     */
+    UI_State_Disabled,
+    /**
+     * Enabled State
+     */
+    UI_State_Enabled,
+    /**
+     * Hover State
+     */
+    UI_State_Hover,
+    /**
+     * On Focus
+     */
+    UI_State_Focus,
+    /**
+     * On Blur
+     */
+    UI_State_Blur,
+    /**
+     * Active State
+     */
+    UI_State_Active,
+    /**
+     * Visited State
+     */
+    UI_State_Visited,
+    /**
+     * Link State
+     */
+    UI_State_Link,
+    /**
+     * State Default
+     */
+    UI_State_Default,
+    /**
+     * State Highlighted
+     */
+    UI_State_Highlight,
+    /**
+     * State Error
+     */
+    UI_State_Error,
+    /**
+     * Priorities
+     */
+    /**
+     * Primary Priority
+     */
+    UI_Priority_Primary,
+    /**
+     * Secondary Priority
+     */
+    UI_Priority_Secondary,
+    /**
+     * Apply corners to all
+     */
+    UI_Corner_All,
+    /**
+     * Corners on the Top
+     */
+    UI_Corner_Top,
+    /**
+     * Corners on the left
+     */
+    UI_Corner_Left,
+    /**
+     * Corners on the right
+     */
+    UI_Corner_Right,
+    /**
+     * Corners on the bottom
+     */
+    UI_Corner_Bottom;
 
-	/**
-	 * Enabled or Disabled States
-	 */
-	protected static final Set<JQUIThemeBlocks> ThemeStates = EnumSet.of(UI_State_Enabled, UI_State_Disabled);
+    /**
+     * Enabled or Disabled States
+     */
+    protected static final Set<JQUIThemeBlocks> ThemeStates = EnumSet.of(UI_State_Enabled, UI_State_Disabled);
 
-	/**
-	 * Priorities
-	 * <p>
-	 */
-	protected static final Set<JQUIThemeBlocks> ThemePriorities = EnumSet.of(UI_Priority_Primary, UI_Priority_Secondary);
+    /**
+     * Priorities
+     * <p>
+     */
+    protected static final Set<JQUIThemeBlocks> ThemePriorities =
+            EnumSet.of(UI_Priority_Primary, UI_Priority_Secondary);
 
-	/**
-	 * Link Types
-	 */
-	protected static final Set<JQUIThemeBlocks> ThemeLinks = EnumSet.of(UI_State_Active, UI_State_Hover, UI_State_Link, UI_State_Visited);
+    /**
+     * Link Types
+     */
+    protected static final Set<JQUIThemeBlocks> ThemeLinks =
+            EnumSet.of(UI_State_Active, UI_State_Hover, UI_State_Link, UI_State_Visited);
 
-	/**
-	 * Theme Status (Error,Highlight,Default)
-	 */
-	protected static final Set<JQUIThemeBlocks> ThemeStatus = EnumSet.of(UI_State_Error, UI_State_Highlight, UI_State_Default);
+    /**
+     * Theme Status (Error,Highlight,Default)
+     */
+    protected static final Set<JQUIThemeBlocks> ThemeStatus =
+            EnumSet.of(UI_State_Error, UI_State_Highlight, UI_State_Default);
 
-	/**
-	 * Radius Settings
-	 */
-	protected static final Set<JQUIThemeBlocks> ThemeCorners = EnumSet.of(UI_Corner_All, UI_Corner_Top, UI_Corner_Left, UI_Corner_Right, UI_Corner_Bottom);
+    /**
+     * Radius Settings
+     */
+    protected static final Set<JQUIThemeBlocks> ThemeCorners =
+            EnumSet.of(UI_Corner_All, UI_Corner_Top, UI_Corner_Left, UI_Corner_Right, UI_Corner_Bottom);
 
-	/**
-	 * Returns the theme states
-	 *
-	 * @return
-	 */
-	public static Set<JQUIThemeBlocks> getThemeStates()
-	{
-		return ThemeStates;
-	}
+    /**
+     * Returns the theme states
+     *
+     * @return
+     */
+    public static Set<JQUIThemeBlocks> getThemeStates() {
+        return ThemeStates;
+    }
 
-	/**
-	 * Sets the theme priorities
-	 *
-	 * @return
-	 */
-	public static Set<JQUIThemeBlocks> getThemePriorities()
-	{
-		return ThemePriorities;
-	}
+    /**
+     * Sets the theme priorities
+     *
+     * @return
+     */
+    public static Set<JQUIThemeBlocks> getThemePriorities() {
+        return ThemePriorities;
+    }
 
-	/**
-	 * Gets the theme links
-	 *
-	 * @return
-	 */
-	public static Set<JQUIThemeBlocks> getThemeLinks()
-	{
-		return ThemeLinks;
-	}
+    /**
+     * Gets the theme links
+     *
+     * @return
+     */
+    public static Set<JQUIThemeBlocks> getThemeLinks() {
+        return ThemeLinks;
+    }
 
-	/**
-	 * Gets the theme status items
-	 *
-	 * @return
-	 */
-	public static Set<JQUIThemeBlocks> getThemeStatus()
-	{
-		return ThemeStatus;
-	}
+    /**
+     * Gets the theme status items
+     *
+     * @return
+     */
+    public static Set<JQUIThemeBlocks> getThemeStatus() {
+        return ThemeStatus;
+    }
 
-	/**
-	 * Gets the theme corners
-	 *
-	 * @return
-	 */
-	public static Set<JQUIThemeBlocks> getThemeCorners()
-	{
-		return ThemeCorners;
-	}
+    /**
+     * Gets the theme corners
+     *
+     * @return
+     */
+    public static Set<JQUIThemeBlocks> getThemeCorners() {
+        return ThemeCorners;
+    }
 
-	@Override
-	public String toString()
-	{
-		return name().toLowerCase()
-		             .replace("_", "-");
-	}
-
+    @Override
+    public String toString() {
+        return name().toLowerCase().replace("_", "-");
+    }
 }

@@ -8,8 +8,4 @@ import com.jwebmp.core.base.html.interfaces.GlobalChildren;
  * 		<p>
  * @since Mar 9, 2015
  */
-public interface JQUISliderChildren
-		extends GlobalChildren
-{
-
-}
+public interface JQUISliderChildren extends GlobalChildren {}

@@ -7,20 +7,20 @@ import com.jwebmp.plugins.jqueryui.position.enumerations.PositionLocationVertica
 import com.jwebmp.plugins.jqueryui.position.options.PositionOptions;
 import org.junit.jupiter.api.Test;
 
-class JQUIToolTipFeatureTest
-{
+class JQUIToolTipFeatureTest {
 
-	@Test
-	void getOptions()
-	{
-		Div d = new Div();
-		d.addFeature(new JQUIToolTipFeature(d, "Tooltip Text"));
-		d.addFeature(new JQUIToolTipFeature(d, new Div<>().add(new H6("Custom Content can be anything"))));
+    @Test
+    void getOptions() {
+        Div d = new Div();
+        d.addFeature(new JQUIToolTipFeature(d, "Tooltip Text"));
+        d.addFeature(new JQUIToolTipFeature(d, new Div<>().add(new H6("Custom Content can be anything"))));
 
-		new JQUIToolTipFeature(d, "Text").getOptions()
-		                                 .setTrack(true)
-		                                 .setPosition(new PositionOptions<>().setOf("body")
-		                                                                     .setAtX(PositionLocationHorizontal.Center)
-		                                                                     .setAtY(PositionLocationVertical.center));
-	}
+        new JQUIToolTipFeature(d, "Text")
+                .getOptions()
+                .setTrack(true)
+                .setPosition(new PositionOptions<>()
+                        .setOf("body")
+                        .setAtX(PositionLocationHorizontal.Center)
+                        .setAtY(PositionLocationVertical.center));
+    }
 }

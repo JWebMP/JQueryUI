@@ -11,13 +11,9 @@ import com.jwebmp.plugins.jqueryui.menu.interfaces.JQUIMenuEvents;
  * @version 1.0
  * @since 30 Oct 2015
  */
-public class JQUIMenuGroup<J extends JQUIMenuGroup<J>>
-		extends List<JQUIMenuChildren, NoAttributes, JQUIMenuEvents, J>
-		implements JQUIMenuChildren
-{
-	public JQUIMenuGroup()
-	{
-		addClass(JQUIThemeBlocks.UI_Widget_Header.toString());
-	}
-
+public class JQUIMenuGroup<J extends JQUIMenuGroup<J>> extends List<JQUIMenuChildren, NoAttributes, JQUIMenuEvents, J>
+        implements JQUIMenuChildren {
+    public JQUIMenuGroup() {
+        addClass(JQUIThemeBlocks.UI_Widget_Header.toString());
+    }
 }

@@ -8,20 +8,18 @@ package com.jwebmp.plugins.jqueryui.position.enumerations;
  * @version 1.0
  * @since 07 Apr 2013
  */
-public enum PositionLocationVertical
-{
+public enum PositionLocationVertical {
 
-	/**
-	 * Position at the top
-	 */
-	top,
-	/**
-	 * Position at the center
-	 */
-	center,
-	/**
-	 * Position at the bottom
-	 */
-	bottom
-
+    /**
+     * Position at the top
+     */
+    top,
+    /**
+     * Position at the center
+     */
+    center,
+    /**
+     * Position at the bottom
+     */
+    bottom
 }

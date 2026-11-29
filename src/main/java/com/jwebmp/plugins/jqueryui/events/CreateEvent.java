@@ -20,26 +20,22 @@ import com.jwebmp.plugins.jqueryui.tabs.interfaces.JQUITabsEvents;
  * @author GedMarc
  * @since 27 Feb 2017
  */
-public abstract class CreateEvent<J extends CreateEvent<J>>
-		extends BeforeActivateAdapter<J>
-		implements JQUIAccordionEvents<J>,
-		           JQUIAutoCompleteEvents<J>,
-		           JQUIButtonEvents<J>,
-		           JQUIDraggableEvents<J>,
-		           JQUIDialogEvents<J>,
-		           JQUIDroppableEvents<J>,
-		           JQUIMenuEvents<J>,
-		           JQUIProgressBarEvents<J>,
-		           JQUIResizableEvents<J>,
-		           JQUISelectMenuEvents<J>,
-		           JQUISliderEvents<J>,
-		           JQUISpinnerEvents<J>,
-		           JQUITabsEvents<J>
-{
+public abstract class CreateEvent<J extends CreateEvent<J>> extends BeforeActivateAdapter<J>
+        implements JQUIAccordionEvents<J>,
+                JQUIAutoCompleteEvents<J>,
+                JQUIButtonEvents<J>,
+                JQUIDraggableEvents<J>,
+                JQUIDialogEvents<J>,
+                JQUIDroppableEvents<J>,
+                JQUIMenuEvents<J>,
+                JQUIProgressBarEvents<J>,
+                JQUIResizableEvents<J>,
+                JQUISelectMenuEvents<J>,
+                JQUISliderEvents<J>,
+                JQUISpinnerEvents<J>,
+                JQUITabsEvents<J> {
 
-
-	public CreateEvent(Component component)
-	{
-		super(component);
-	}
+    public CreateEvent(Component component) {
+        super(component);
+    }
 }

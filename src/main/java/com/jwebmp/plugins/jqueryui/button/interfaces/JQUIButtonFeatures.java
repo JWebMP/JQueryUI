@@ -5,8 +5,4 @@ import com.jwebmp.core.base.html.interfaces.GlobalFeatures;
 /**
  * @author GedMarc
  */
-public interface JQUIButtonFeatures
-		extends GlobalFeatures
-{
-
-}
+public interface JQUIButtonFeatures extends GlobalFeatures {}

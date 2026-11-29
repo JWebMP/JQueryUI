@@ -16,56 +16,50 @@ import static com.guicedee.modules.services.jsonrepresentation.json.StaticString
  * @since Mar 8, 2015
  */
 public class JQUIButtonGroupFeature<J extends JQUIButtonGroupFeature<J>>
-		extends Feature<GlobalFeatures, JQUIButtonGroupOptions<?>, J>
-{
-	private final IComponentHierarchyBase<?,?> buttonGroup;
-	private JQUIButtonGroupOptions<?> buttonGroupOptions;
+        extends Feature<GlobalFeatures, JQUIButtonGroupOptions<?>, J> {
+    private final IComponentHierarchyBase<?, ?> buttonGroup;
+    private JQUIButtonGroupOptions<?> buttonGroupOptions;
 
-	/**
-	 * Configures a new check box group
-	 * <p>
-	 *
-	 * @param buttonGroup
-	 * 		The group to apply to
-	 */
-	public JQUIButtonGroupFeature(IComponentHierarchyBase<?,?> buttonGroup)
-	{
-		super("JWCheckBoxGroupFeature");
-		this.buttonGroup = buttonGroup;
-	}
+    /**
+     * Configures a new check box group
+     * <p>
+     *
+     * @param buttonGroup
+     * 		The group to apply to
+     */
+    public JQUIButtonGroupFeature(IComponentHierarchyBase<?, ?> buttonGroup) {
+        super("JWCheckBoxGroupFeature");
+        this.buttonGroup = buttonGroup;
+    }
 
-	@Override
-	public int hashCode()
-	{
-		return super.hashCode();
-	}
+    @Override
+    public int hashCode() {
+        return super.hashCode();
+    }
 
-	@Override
-	public boolean equals(Object o)
-	{
-		return super.equals(o);
-	}
+    @Override
+    public boolean equals(Object o) {
+        return super.equals(o);
+    }
 
-	/**
-	 * Returns the button group options
-	 * <p>
-	 *
-	 * @return
-	 */
-	@Override
-	@NotNull
-	public JQUIButtonGroupOptions<?> getOptions()
-	{
-		if (buttonGroupOptions == null)
-		{
-			buttonGroupOptions = new JQUIButtonGroupOptions<>();
-		}
-		return buttonGroupOptions;
-	}
+    /**
+     * Returns the button group options
+     * <p>
+     *
+     * @return
+     */
+    @Override
+    @NotNull
+    public JQUIButtonGroupOptions<?> getOptions() {
+        if (buttonGroupOptions == null) {
+            buttonGroupOptions = new JQUIButtonGroupOptions<>();
+        }
+        return buttonGroupOptions;
+    }
 
-	@Override
-	public void assignFunctionsToComponent()
-	{
-		addQuery(buttonGroup.asBase().getJQueryID() + "buttonset(" + getOptions() + STRING_CLOSING_BRACKET_SEMICOLON + getNewLine());
-	}
+    @Override
+    public void assignFunctionsToComponent() {
+        addQuery(buttonGroup.asBase().getJQueryID() + "buttonset(" + getOptions() + STRING_CLOSING_BRACKET_SEMICOLON
+                + getNewLine());
+    }
 }

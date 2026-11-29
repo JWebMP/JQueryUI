@@ -7,15 +7,13 @@ import com.jwebmp.plugins.jqueryui.resizable.options.JQUIResizableOptions;
  * @since 28 Feb 2017
  */
 @FunctionalInterface
-public interface IJQUIResizable
-{
+public interface IJQUIResizable {
 
-	/**
-	 * Returns the features options
-	 * <p>
-	 *
-	 * @return
-	 */
-	JQUIResizableOptions getOptions();
-
+    /**
+     * Returns the features options
+     * <p>
+     *
+     * @return
+     */
+    JQUIResizableOptions getOptions();
 }

@@ -28,37 +28,34 @@ import static org.junit.jupiter.api.Assertions.*;
 /**
  * @author MMagon
  */
-public class PositionOptionsTest
+public class PositionOptionsTest {
 
-{
+    public PositionOptionsTest() {}
 
-	public PositionOptionsTest()
-	{
-	}
-
-	/**
-	 * Test of getMyString method, of class Position.
-	 */
-	@Test
-	public void testGetMyString()
-	{
-		System.out.println("getMyString");
-		Div d = new Div();
-		d.setID("of");
-		PositionOptions instance = new PositionOptions(PositionLocationHorizontal.Left, PositionLocationVertical.top, PositionLocationHorizontal.Left, PositionLocationVertical.top,
-		                                               d);
-		System.out.println(instance.toString());
-		String expResult = "{\n" +
-		                   "  \"myX\" : \"left\",\n" +
-		                   "  \"myY\" : \"top\",\n" +
-		                   "  \"atX\" : \"left\",\n" +
-		                   "  \"atY\" : \"top\",\n" +
-		                   "  \"of\" : \"#of\"\n" +
-		                   "}" +
-		                   "";
-		String result = instance.toString();
-		//super.writeValuesToFile(expResult, result);
-		assertEquals(expResult, result);
-	}
-
+    /**
+     * Test of getMyString method, of class Position.
+     */
+    @Test
+    public void testGetMyString() {
+        System.out.println("getMyString");
+        Div d = new Div();
+        d.setID("of");
+        PositionOptions instance = new PositionOptions(
+                PositionLocationHorizontal.Left,
+                PositionLocationVertical.top,
+                PositionLocationHorizontal.Left,
+                PositionLocationVertical.top,
+                d);
+        System.out.println(instance.toString());
+        String expResult = "{\n" + "  \"myX\" : \"left\",\n"
+                + "  \"myY\" : \"top\",\n"
+                + "  \"atX\" : \"left\",\n"
+                + "  \"atY\" : \"top\",\n"
+                + "  \"of\" : \"#of\"\n"
+                + "}"
+                + "";
+        String result = instance.toString();
+        // super.writeValuesToFile(expResult, result);
+        assertEquals(expResult, result);
+    }
 }

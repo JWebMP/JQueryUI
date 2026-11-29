@@ -5,8 +5,4 @@ import com.jwebmp.core.base.html.interfaces.GlobalChildren;
 /**
  * @author GedMarc
  */
-public interface JQUIAutoCompleteChildren
-		extends GlobalChildren
-{
-
-}
+public interface JQUIAutoCompleteChildren extends GlobalChildren {}

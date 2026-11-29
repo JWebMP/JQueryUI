@@ -10,61 +10,54 @@ import static com.guicedee.modules.services.jsonrepresentation.json.StaticString
  * @author mmagon
  */
 public class JQUIDatePickerFeature<J extends JQUIDatePickerFeature<J>>
-		extends Feature<GlobalFeatures, JQUIDatePickerOptions<?>, J>
-{
-	/**
-	 * The circular reference for the Date Picker
-	 */
-	private final JQUIDatePicker<?> dateInput;
-	/**
-	 * The date picker options
-	 */
-	private JQUIDatePickerOptions<?> options;
+        extends Feature<GlobalFeatures, JQUIDatePickerOptions<?>, J> {
+    /**
+     * The circular reference for the Date Picker
+     */
+    private final JQUIDatePicker<?> dateInput;
+    /**
+     * The date picker options
+     */
+    private JQUIDatePickerOptions<?> options;
 
-	/**
-	 * Constructs a new date picker JS for the given object
-	 * <p>
-	 *
-	 * @param dateInput
-	 */
-	public JQUIDatePickerFeature(JQUIDatePicker<?> dateInput)
-	{
-		super("dateinput");
-		this.dateInput = dateInput;
-	}
+    /**
+     * Constructs a new date picker JS for the given object
+     * <p>
+     *
+     * @param dateInput
+     */
+    public JQUIDatePickerFeature(JQUIDatePicker<?> dateInput) {
+        super("dateinput");
+        this.dateInput = dateInput;
+    }
 
-	@Override
-	public int hashCode()
-	{
-		return super.hashCode();
-	}
+    @Override
+    public int hashCode() {
+        return super.hashCode();
+    }
 
-	@Override
-	public boolean equals(Object o)
-	{
-		return super.equals(o);
-	}
+    @Override
+    public boolean equals(Object o) {
+        return super.equals(o);
+    }
 
-	/**
-	 * Return the options available for the Date Picker
-	 * <p>
-	 *
-	 * @return
-	 */
-	@Override
-	public JQUIDatePickerOptions<?> getOptions()
-	{
-		if (options == null)
-		{
-			options = new JQUIDatePickerOptions<>();
-		}
-		return options;
-	}
+    /**
+     * Return the options available for the Date Picker
+     * <p>
+     *
+     * @return
+     */
+    @Override
+    public JQUIDatePickerOptions<?> getOptions() {
+        if (options == null) {
+            options = new JQUIDatePickerOptions<>();
+        }
+        return options;
+    }
 
-	@Override
-	public void assignFunctionsToComponent()
-	{
-		addQuery(dateInput.getJQueryID() + "datepicker(" + getOptions() + STRING_CLOSING_BRACKET_SEMICOLON + getNewLine());
-
-	}
+    @Override
+    public void assignFunctionsToComponent() {
+        addQuery(dateInput.getJQueryID() + "datepicker(" + getOptions() + STRING_CLOSING_BRACKET_SEMICOLON
+                + getNewLine());
+    }
 }

@@ -9,14 +9,10 @@ import com.jwebmp.plugins.jqueryui.tabs.interfaces.JQUITabsEvents;
  * @author GedMarc
  * @since 27 Feb 2017
  */
-public abstract class BeforeActivateEvent<J extends BeforeActivateEvent<J>>
-		extends BeforeActivateAdapter<J>
-		implements JQUIAccordionEvents<J>, JQUITabsEvents<J>
-{
+public abstract class BeforeActivateEvent<J extends BeforeActivateEvent<J>> extends BeforeActivateAdapter<J>
+        implements JQUIAccordionEvents<J>, JQUITabsEvents<J> {
 
-
-	public BeforeActivateEvent(Component component)
-	{
-		super(component);
-	}
+    public BeforeActivateEvent(Component component) {
+        super(component);
+    }
 }

@@ -7,15 +7,13 @@ import com.jwebmp.plugins.jqueryui.dialog.options.JQUIDialogOptions;
  * @since 27 Feb 2017
  */
 @FunctionalInterface
-public interface IJQUIDialog
-{
+public interface IJQUIDialog {
 
-	/**
-	 * Instantiates the options on call
-	 * <p>
-	 *
-	 * @return
-	 */
-	JQUIDialogOptions getOptions();
-
+    /**
+     * Instantiates the options on call
+     * <p>
+     *
+     * @return
+     */
+    JQUIDialogOptions getOptions();
 }

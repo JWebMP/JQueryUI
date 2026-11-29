@@ -7,15 +7,13 @@ import com.jwebmp.plugins.jqueryui.droppable.options.JQUIDroppableOptions;
  * @since 27 Feb 2017
  */
 @FunctionalInterface
-public interface IJQUIDroppable
-{
+public interface IJQUIDroppable {
 
-	/**
-	 * Returns the Droppable Options
-	 * <p>
-	 *
-	 * @return
-	 */
-	JQUIDroppableOptions getOptions();
-
+    /**
+     * Returns the Droppable Options
+     * <p>
+     *
+     * @return
+     */
+    JQUIDroppableOptions getOptions();
 }

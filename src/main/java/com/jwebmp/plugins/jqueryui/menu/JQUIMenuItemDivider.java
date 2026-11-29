@@ -10,16 +10,11 @@ import com.jwebmp.plugins.jqueryui.menu.interfaces.JQUIMenuChildren;
  * @version 1.0
  * @since 30 Oct 2015
  */
-public class JQUIMenuItemDivider<J extends JQUIMenuItemDivider<J>>
-		extends ListItem<J>
-		implements JQUIMenuChildren
-{
-	/**
-	 * Creates a menu item divider
-	 */
-	public JQUIMenuItemDivider()
-	{
-		super(StaticStrings.STRING_DASH);
-	}
-
+public class JQUIMenuItemDivider<J extends JQUIMenuItemDivider<J>> extends ListItem<J> implements JQUIMenuChildren {
+    /**
+     * Creates a menu item divider
+     */
+    public JQUIMenuItemDivider() {
+        super(StaticStrings.STRING_DASH);
+    }
 }

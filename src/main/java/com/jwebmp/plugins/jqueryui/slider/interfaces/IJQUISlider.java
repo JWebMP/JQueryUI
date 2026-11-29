@@ -7,15 +7,13 @@ import com.jwebmp.plugins.jqueryui.slider.options.JQUISliderOptions;
  * @since 28 Feb 2017
  */
 @FunctionalInterface
-public interface IJQUISlider
-{
+public interface IJQUISlider {
 
-	/**
-	 * Returns the slider options
-	 * <p>
-	 *
-	 * @return
-	 */
-	JQUISliderOptions getOptions();
-
+    /**
+     * Returns the slider options
+     * <p>
+     *
+     * @return
+     */
+    JQUISliderOptions getOptions();
 }

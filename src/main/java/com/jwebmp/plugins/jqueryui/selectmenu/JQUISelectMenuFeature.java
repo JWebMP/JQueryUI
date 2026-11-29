@@ -15,54 +15,47 @@ import static com.guicedee.modules.services.jsonrepresentation.json.StaticString
  * @since Mar 8, 2015
  */
 public class JQUISelectMenuFeature<J extends JQUISelectMenuFeature<J>>
-		extends Feature<GlobalFeatures, JQUISelectMenuOptions<?>, J>
-{
-	/**
-	 * The select menu's component
-	 */
-	private final IComponentHierarchyBase<?, ?> selectMenu;
-	/**
-	 * The options associated
-	 */
-	private JQUISelectMenuOptions<?> options;
-	
-	/**
-	 * Constructs a new Select Menu Add Options or Option Groups to configure
-	 *
-	 * @param selectMenu Because off css classing
-	 */
-	public JQUISelectMenuFeature(IComponentHierarchyBase<?, ?> selectMenu)
-	{
-		super("JWSelectMenuFeature");
-		this.selectMenu = selectMenu;
-	}
-	
-	@Override
-	public int hashCode()
-	{
-		return super.hashCode();
-	}
-	
-	@Override
-	public boolean equals(Object o)
-	{
-		return super.equals(o);
-	}
-	
-	@Override
-	public JQUISelectMenuOptions<?> getOptions()
-	{
-		if (options == null)
-		{
-			options = new JQUISelectMenuOptions<>();
-		}
-		return options;
-	}
-	
-	@Override
-	public void assignFunctionsToComponent()
-	{
-		addQuery(selectMenu.asBase()
-		                   .getJQueryID() + "selectmenu(" + getOptions() + STRING_CLOSING_BRACKET_SEMICOLON + getNewLine());
-	}
+        extends Feature<GlobalFeatures, JQUISelectMenuOptions<?>, J> {
+    /**
+     * The select menu's component
+     */
+    private final IComponentHierarchyBase<?, ?> selectMenu;
+    /**
+     * The options associated
+     */
+    private JQUISelectMenuOptions<?> options;
+
+    /**
+     * Constructs a new Select Menu Add Options or Option Groups to configure
+     *
+     * @param selectMenu Because off css classing
+     */
+    public JQUISelectMenuFeature(IComponentHierarchyBase<?, ?> selectMenu) {
+        super("JWSelectMenuFeature");
+        this.selectMenu = selectMenu;
+    }
+
+    @Override
+    public int hashCode() {
+        return super.hashCode();
+    }
+
+    @Override
+    public boolean equals(Object o) {
+        return super.equals(o);
+    }
+
+    @Override
+    public JQUISelectMenuOptions<?> getOptions() {
+        if (options == null) {
+            options = new JQUISelectMenuOptions<>();
+        }
+        return options;
+    }
+
+    @Override
+    public void assignFunctionsToComponent() {
+        addQuery(selectMenu.asBase().getJQueryID() + "selectmenu(" + getOptions() + STRING_CLOSING_BRACKET_SEMICOLON
+                + getNewLine());
+    }
 }

@@ -16,64 +16,56 @@ import jakarta.validation.constraints.NotNull;
  * @version 1.0
  * @since 07 Aug 2015
  */
-@ComponentInformation(name = "JQuery UI Droppable",
-		description = "Enable any DOM element to be droppable, a target for draggable " + "elements.",
-		url = "http://jqueryui.com/droppable/",
-		wikiUrl = "https://github.com/GedMarc/JWebMP-JQueryUIPlugin/wiki")
+@ComponentInformation(
+        name = "JQuery UI Droppable",
+        description = "Enable any DOM element to be droppable, a target for draggable " + "elements.",
+        url = "http://jqueryui.com/droppable/",
+        wikiUrl = "https://github.com/GedMarc/JWebMP-JQueryUIPlugin/wiki")
 public class JQUIDroppable
-		extends Div<JQUIDroppableChildren, NoAttributes, JQUIDroppableFeatures, JQUIDroppableEvents, JQUIDroppable>
-		implements IJQUIDroppable
-{
+        extends Div<JQUIDroppableChildren, NoAttributes, JQUIDroppableFeatures, JQUIDroppableEvents, JQUIDroppable>
+        implements IJQUIDroppable {
 
+    private JQUIDroppableFeature<?> feature;
 
-	private JQUIDroppableFeature<?> feature;
+    public JQUIDroppable() {
+        addFeature(getFeature());
+    }
 
-	public JQUIDroppable()
-	{
-		addFeature(getFeature());
-	}
+    @NotNull
+    public final JQUIDroppableFeature<?> getFeature() {
+        if (feature == null) {
+            feature = new JQUIDroppableFeature<>(this);
+        }
+        return feature;
+    }
 
-	@NotNull
-	public final JQUIDroppableFeature<?> getFeature()
-	{
-		if (feature == null)
-		{
-			feature = new JQUIDroppableFeature<>(this);
-		}
-		return feature;
-	}
+    /**
+     * Returns the Droppable Options
+     * <p>
+     *
+     * @return
+     */
+    @Override
+    public JQUIDroppableOptions<?> getOptions() {
+        return getFeature().getOptions();
+    }
 
-	/**
-	 * Returns the Droppable Options
-	 * <p>
-	 *
-	 * @return
-	 */
-	@Override
-	public JQUIDroppableOptions<?> getOptions()
-	{
-		return getFeature().getOptions();
-	}
+    /**
+     * Neater View
+     *
+     * @return
+     */
+    public IJQUIDroppable asMe() {
+        return this;
+    }
 
-	/**
-	 * Neater View
-	 *
-	 * @return
-	 */
-	public IJQUIDroppable asMe()
-	{
-		return this;
-	}
+    @Override
+    public int hashCode() {
+        return super.hashCode();
+    }
 
-	@Override
-	public int hashCode()
-	{
-		return super.hashCode();
-	}
-
-	@Override
-	public boolean equals(Object o)
-	{
-		return super.equals(o);
-	}
+    @Override
+    public boolean equals(Object o) {
+        return super.equals(o);
+    }
 }

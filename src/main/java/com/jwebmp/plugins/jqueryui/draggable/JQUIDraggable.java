@@ -14,109 +14,97 @@ import com.jwebmp.plugins.jqueryui.draggable.options.JQUIDraggableOptions;
  * @version 1.0
  * @since 07 Aug 2015
  */
-@ComponentInformation(name = "JQuery UI Draggable",
-		description = "Enable draggable functionality on any DOM element. Move the draggable " +
-		              "" +
-		              "" +
-		              "" +
-		              "object by clicking on it with the mouse and " +
-		              "dragging " +
-		              "it " +
-		              "anywhere within the viewport.",
-		url = "http://jqueryui.com/draggable/",
-		wikiUrl = "https://github.com/GedMarc/JWebMP-JQueryUIPlugin/wiki")
+@ComponentInformation(
+        name = "JQuery UI Draggable",
+        description = "Enable draggable functionality on any DOM element. Move the draggable " + ""
+                + ""
+                + ""
+                + "object by clicking on it with the mouse and "
+                + "dragging "
+                + "it "
+                + "anywhere within the viewport.",
+        url = "http://jqueryui.com/draggable/",
+        wikiUrl = "https://github.com/GedMarc/JWebMP-JQueryUIPlugin/wiki")
 public class JQUIDraggable<J extends JQUIDraggable<J>>
-		extends Div<JQUIDraggableChildren, NoAttributes, JQUIDraggableFeatures, JQUIDraggableEvents, J>
-		implements IJQUIDraggable
-{
-	private JQUIDraggableFeature<?> feature;
-	private String scope;
+        extends Div<JQUIDraggableChildren, NoAttributes, JQUIDraggableFeatures, JQUIDraggableEvents, J>
+        implements IJQUIDraggable {
+    private JQUIDraggableFeature<?> feature;
+    private String scope;
 
-	public JQUIDraggable()
-	{
-		this(null);
-	}
+    public JQUIDraggable() {
+        this(null);
+    }
 
-	/**
-	 * The scope of the Draggable object
-	 * <p>
-	 *
-	 * @param scope
-	 */
-	public JQUIDraggable(String scope)
-	{
-		this.scope = scope;
-		addFeature(getFeature());
-	}
+    /**
+     * The scope of the Draggable object
+     * <p>
+     *
+     * @param scope
+     */
+    public JQUIDraggable(String scope) {
+        this.scope = scope;
+        addFeature(getFeature());
+    }
 
-	@Override
-	public JQUIDraggableFeature<?> getFeature()
-	{
-		if (feature == null)
-		{
-			feature = new JQUIDraggableFeature<>(this, scope);
-		}
+    @Override
+    public JQUIDraggableFeature<?> getFeature() {
+        if (feature == null) {
+            feature = new JQUIDraggableFeature<>(this, scope);
+        }
 
-		return feature;
-	}
+        return feature;
+    }
 
-	/**
-	 * Gets the scope of this Draggable object
-	 * <p>
-	 *
-	 * @return
-	 */
-	@Override
-	public String getScope()
-	{
-		return scope;
-	}
+    /**
+     * Gets the scope of this Draggable object
+     * <p>
+     *
+     * @return
+     */
+    @Override
+    public String getScope() {
+        return scope;
+    }
 
-	/**
-	 * Sets the scope of this objects
-	 * <p>
-	 *
-	 * @param scope
-	 */
-	@Override
-	public void setScope(String scope)
-	{
-		this.scope = scope;
-		getFeature().getOptions()
-		            .setScope(scope);
-	}
+    /**
+     * Sets the scope of this objects
+     * <p>
+     *
+     * @param scope
+     */
+    @Override
+    public void setScope(String scope) {
+        this.scope = scope;
+        getFeature().getOptions().setScope(scope);
+    }
 
-	/**
-	 * Gets this features available options
-	 * <p>
-	 *
-	 * @return
-	 */
-	@Override
-	public final JQUIDraggableOptions<?> getOptions()
-	{
-		return getFeature().getOptions();
-	}
+    /**
+     * Gets this features available options
+     * <p>
+     *
+     * @return
+     */
+    @Override
+    public final JQUIDraggableOptions<?> getOptions() {
+        return getFeature().getOptions();
+    }
 
-	/**
-	 * Neater view
-	 *
-	 * @return
-	 */
-	public IJQUIDraggable asMe()
-	{
-		return this;
-	}
+    /**
+     * Neater view
+     *
+     * @return
+     */
+    public IJQUIDraggable asMe() {
+        return this;
+    }
 
-	@Override
-	public boolean equals(Object o)
-	{
-		return super.equals(o);
-	}
+    @Override
+    public boolean equals(Object o) {
+        return super.equals(o);
+    }
 
-	@Override
-	public int hashCode()
-	{
-		return super.hashCode();
-	}
+    @Override
+    public int hashCode() {
+        return super.hashCode();
+    }
 }

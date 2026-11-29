@@ -25,33 +25,27 @@ import org.junit.jupiter.api.Test;
 /**
  * @author GedMarc
  */
-public class JQUITabsTest
-{
+public class JQUITabsTest {
 
-	public JQUITabsTest()
-	{
-	}
+    public JQUITabsTest() {}
 
-	@Test
-	public void testSomeMethod()
-	{
-		JQUITabs tab = new JQUITabs<>();
-		tab.addTab("tab 1", new JQUITabContent<>());
-		tab.addTab("Number 2", new JQUITabContent<>().add(new Paragraph("Stuff")));
+    @Test
+    public void testSomeMethod() {
+        JQUITabs tab = new JQUITabs<>();
+        tab.addTab("tab 1", new JQUITabContent<>());
+        tab.addTab("Number 2", new JQUITabContent<>().add(new Paragraph("Stuff")));
 
-		tab.getOptions()
-		   .setActive(2)
-		   .setCollapsible(true)
-		   .setHeightStyle(JQUIAccordionHeightStyle.Fill)
-		   .setShow(
-				   new JQEasingAnimationEffectsPart<>().setEasing(JQEasingEffects.easeInBounce)
-				                                       .setDuration(6000));
+        tab.getOptions()
+                .setActive(2)
+                .setCollapsible(true)
+                .setHeightStyle(JQUIAccordionHeightStyle.Fill)
+                .setShow(new JQEasingAnimationEffectsPart<>()
+                        .setEasing(JQEasingEffects.easeInBounce)
+                        .setDuration(6000));
 
-		System.out.println(tab.toString(0));
-	}
+        System.out.println(tab.toString(0));
+    }
 
-	@Test
-	void getOptions()
-	{
-	}
+    @Test
+    void getOptions() {}
 }

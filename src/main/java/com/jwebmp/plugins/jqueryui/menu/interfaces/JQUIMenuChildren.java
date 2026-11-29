@@ -8,8 +8,4 @@ import com.jwebmp.core.base.html.interfaces.children.ListChildren;
  * @version 1.0
  * @since 07 Aug 2015
  */
-public interface JQUIMenuChildren
-		extends ListChildren
-{
-
-}
+public interface JQUIMenuChildren extends ListChildren {}

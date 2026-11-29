@@ -21,14 +21,14 @@ import java.util.ArrayList;
  * @version 1.0
  * @since 09 Mar 2013
  */
-@ComponentInformation(name = "JQuery UI Tabs",
-                      description = "Tabs are generally used to break content into multiple sections that can " + "be" + " swapped to save space, much like an accordion",
-                      url = "http://jqueryui.com/tabs/",
-                      wikiUrl = "https://github.com/GedMarc/JWebMP-JQueryUIPlugin/wiki")
+@ComponentInformation(
+        name = "JQuery UI Tabs",
+        description = "Tabs are generally used to break content into multiple sections that can " + "be"
+                + " swapped to save space, much like an accordion",
+        url = "http://jqueryui.com/tabs/",
+        wikiUrl = "https://github.com/GedMarc/JWebMP-JQueryUIPlugin/wiki")
 public class JQUITabs<J extends JQUITabs<J>>
-        extends Div<JQUITabsChildren, NoAttributes, JQUITabsFeatures, JQUITabsEvents, J>
-        implements IJQUITabs<J>
-{
+        extends Div<JQUITabsChildren, NoAttributes, JQUITabsFeatures, JQUITabsEvents, J> implements IJQUITabs<J> {
     /**
      * the feature list
      */
@@ -47,8 +47,7 @@ public class JQUITabs<J extends JQUITabs<J>>
     /**
      * Constructs a new JQUI JQUITab/** Constructs a new JQUI JQUITab
      */
-    public JQUITabs()
-    {
+    public JQUITabs() {
         super();
         addFeature(getFeature());
     }
@@ -60,10 +59,8 @@ public class JQUITabs<J extends JQUITabs<J>>
      * @return
      */
     @NotNull
-    public final JQUITabsFeature<?> getFeature()
-    {
-        if (feature == null)
-        {
+    public final JQUITabsFeature<?> getFeature() {
+        if (feature == null) {
             feature = new JQUITabsFeature<>(this);
         }
         return feature;
@@ -74,22 +71,18 @@ public class JQUITabs<J extends JQUITabs<J>>
      *
      * @return
      */
-    public IJQUITabs<?> asMe()
-    {
+    public IJQUITabs<?> asMe() {
         return this;
     }
 
     @Override
-    protected void init()
-    {
-        if (!isInitialized())
-        {
+    protected void init() {
+        if (!isInitialized()) {
             add(getUnorderedList());
-            getTabs().forEach(next ->
-                              {
-                                  getUnorderedList().add(next.getTabHeader());
-                                  add(next.getTabDisplayComponent());
-                              });
+            getTabs().forEach(next -> {
+                getUnorderedList().add(next.getTabHeader());
+                add(next.getTabDisplayComponent());
+            });
         }
         super.init();
     }
@@ -100,10 +93,8 @@ public class JQUITabs<J extends JQUITabs<J>>
      * @return
      */
     @NotNull
-    protected JQUITabList<?> getUnorderedList()
-    {
-        if (unorderedList == null)
-        {
+    protected JQUITabList<?> getUnorderedList() {
+        if (unorderedList == null) {
             unorderedList = new JQUITabList<>();
         }
         return unorderedList;
@@ -116,8 +107,7 @@ public class JQUITabs<J extends JQUITabs<J>>
      */
     @SuppressWarnings("unchecked")
     @NotNull
-    protected J setUnorderedList(JQUITabList<?> unorderedList)
-    {
+    protected J setUnorderedList(JQUITabList<?> unorderedList) {
         this.unorderedList = unorderedList;
         return (J) this;
     }
@@ -130,20 +120,17 @@ public class JQUITabs<J extends JQUITabs<J>>
      */
     @Override
     @NotNull
-    public JQUITabOptions<?> getOptions()
-    {
+    public JQUITabOptions<?> getOptions() {
         return feature.getOptions();
     }
 
     @Override
-    public int hashCode()
-    {
+    public int hashCode() {
         return super.hashCode();
     }
 
     @Override
-    public boolean equals(Object o)
-    {
+    public boolean equals(Object o) {
         return super.equals(o);
     }
 
@@ -155,15 +142,13 @@ public class JQUITabs<J extends JQUITabs<J>>
      * @return
      */
     @Override
-    public JQUITab<?> addTab(JQUITab<?> tab)
-    {
+    public JQUITab<?> addTab(JQUITab<?> tab) {
         getTabs().add(tab);
         return tab;
     }
 
     @Override
-    public JQUITab<?> addTab(String title, JQUITabContent<?> displayComponent)
-    {
+    public JQUITab<?> addTab(String title, JQUITabContent<?> displayComponent) {
         return addTab(new JQUITab<>(new ListItem<>(title), displayComponent));
     }
 
@@ -174,10 +159,8 @@ public class JQUITabs<J extends JQUITabs<J>>
      */
     @Override
     @NotNull
-    public java.util.List<JQUITab<?>> getTabs()
-    {
-        if (tabs == null)
-        {
+    public java.util.List<JQUITab<?>> getTabs() {
+        if (tabs == null) {
             tabs = new ArrayList<>();
         }
         return tabs;
@@ -191,10 +174,8 @@ public class JQUITabs<J extends JQUITabs<J>>
     @Override
     @SuppressWarnings("unchecked")
     @NotNull
-    public J setTabs(java.util.List<JQUITab<?>> tabs)
-    {
+    public J setTabs(java.util.List<JQUITab<?>> tabs) {
         this.tabs = tabs;
         return (J) this;
     }
-
 }

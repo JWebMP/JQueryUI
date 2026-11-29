@@ -15,9 +15,11 @@ import jakarta.validation.constraints.NotNull;
  * @author GedMarc
  * @since 13 Feb 2017
  */
-@PluginInformation(pluginName = "JQuery UI",
+@PluginInformation(
+        pluginName = "JQuery UI",
         pluginUniqueName = "jquery-ui",
-        pluginDescription = "jQuery UI is a curated set of user interface interactions, effects, widgets, and themes built on top of the jQuery JavaScript Library. Whether you're building highly interactive web applications or you just need to add a date picker to a form control, jQuery UI is the perfect choice.",
+        pluginDescription =
+                "jQuery UI is a curated set of user interface interactions, effects, widgets, and themes built on top of the jQuery JavaScript Library. Whether you're building highly interactive web applications or you just need to add a date picker to a form control, jQuery UI is the perfect choice.",
         pluginVersion = "1.14.2",
         pluginDependancyUniqueIDs = "jquery",
         pluginCategories = "jquery, ui, jquery-ui, themes, styles, styling, framework",
@@ -34,14 +36,11 @@ import jakarta.validation.constraints.NotNull;
         pluginArtifactId = "jquery-ui",
         pluginModuleName = "com.jwebmp.plugins.jqueryui",
         pluginSourceDonateUrl = "https://js.foundation/about/donate",
-        pluginStatus = PluginStatus.Released
-)
+        pluginStatus = PluginStatus.Released)
 @TsDependency(value = "jquery-ui", version = "^1.14.2")
 @NgScript(value = "jquery-ui/dist/jquery-ui.js", sortOrder = 15)
 @NgStyleSheet("jquery-ui/dist/themes/base/jquery-ui.css")
-public class JQUIPageConfigurator
-        implements IPageConfigurator<JQUIPageConfigurator>
-{
+public class JQUIPageConfigurator implements IPageConfigurator<JQUIPageConfigurator> {
     /**
      * If this configurator is enabled
      */
@@ -54,8 +53,7 @@ public class JQUIPageConfigurator
      *
      * @return the enabled (type boolean) of this AngularAnimatedChangePageConfigurator object.
      */
-    public static boolean isEnabled()
-    {
+    public static boolean isEnabled() {
         return JQUIPageConfigurator.enabled;
     }
 
@@ -66,21 +64,18 @@ public class JQUIPageConfigurator
      *
      * @param mustEnable the enabled of this AngularAnimatedChangePageConfigurator object.
      */
-    public static void setEnabled(boolean mustEnable)
-    {
+    public static void setEnabled(boolean mustEnable) {
         JQUIPageConfigurator.enabled = mustEnable;
     }
 
     @NotNull
     @Override
-    public IPage<?> configure(IPage<?> page)
-    {
+    public IPage<?> configure(IPage<?> page) {
         return page;
     }
 
     @Override
-    public boolean enabled()
-    {
+    public boolean enabled() {
         return JQUIPageConfigurator.enabled;
     }
 }

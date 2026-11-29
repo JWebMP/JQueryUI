@@ -22,111 +22,81 @@ import org.junit.jupiter.api.Test;
 /**
  * @author GedMarc
  */
-public class JQUIAutoCompleteTest
+public class JQUIAutoCompleteTest {
 
-{
+    public JQUIAutoCompleteTest() {}
 
-	public JQUIAutoCompleteTest()
-	{
-	}
+    @Test
+    public void testStrucure() {
+        JQUIAutoComplete ac = new JQUIAutoComplete("autocomplete");
+        ac.setID("id");
+        ac.getLabel().setID("label");
+        ac.getInput().setID("input");
+        ac.getOptions().addOption("option 1");
+        System.out.println(ac.toString(true));
+        ac.getInput().setID("id");
+        Assertions.assertEquals(
+                "<div class=\"ui-widget\" id=\"id\">\n"
+                        + "\t<label for=\"autocomplete\" id=\"label\">autocomplete</label>\n"
+                        + "\t<input id=\"id\" name=\"id\" type=\"text\"/>\n"
+                        + "</div>",
+                ac.toString(true));
+    }
 
-	@Test
-	public void testStrucure()
-	{
-		JQUIAutoComplete ac = new JQUIAutoComplete("autocomplete");
-		ac.setID("id");
-		ac.getLabel()
-		  .setID("label");
-		ac.getInput()
-		  .setID("input");
-		ac.getOptions()
-		  .addOption("option 1");
-		System.out.println(ac.toString(true));
-		ac.getInput()
-		  .setID("id");
-		Assertions.assertEquals(
-				"<div class=\"ui-widget\" id=\"id\">\n" +
-				"\t<label for=\"autocomplete\" id=\"label\">autocomplete</label>\n" +
-				"\t<input id=\"id\" name=\"id\" type=\"text\"/>\n" +
-				"</div>",
-				ac.toString(true));
-	}
+    @Test
+    public void testSourceBasic() {
+        JQUIAutoComplete ac = new JQUIAutoComplete("autocomplete");
+        ac.setID("id");
+        ac.getLabel().setID("label");
+        ac.getInput().setID("input");
+        ac.getOptions().addOption("option 1");
+        ac.toString(true);
+        System.out.println(ac.renderJavascript().toString());
+        String expected = "$(\"#input\").autocomplete({\n" + "  \"source\" : [{\n" + "  \"label\" : \"option 1\"\n"
+                + "}]\n" + "});\n";
+        String rendered = ac.renderJavascript().toString();
+        Assertions.assertEquals(expected, rendered);
+    }
 
-	@Test
-	public void testSourceBasic()
-	{
-		JQUIAutoComplete ac = new JQUIAutoComplete("autocomplete");
-		ac.setID("id");
-		ac.getLabel()
-		  .setID("label");
-		ac.getInput()
-		  .setID("input");
-		ac.getOptions()
-		  .addOption("option 1");
-		ac.toString(true);
-		System.out.println(ac.renderJavascript()
-		                     .toString());
-		String expected = "$(\"#input\").autocomplete({\n" + "  \"source\" : [{\n" + "  \"label\" : \"option 1\"\n" + "}]\n" + "});\n";
-		String rendered = ac.renderJavascript()
-		                    .toString();
-		Assertions.assertEquals(expected, rendered);
-	}
+    @Test
+    public void testSourceCategories() {
+        JQUIAutoComplete ac = new JQUIAutoComplete("autocomplete");
+        ac.setID("id");
+        ac.getLabel().setID("label");
+        ac.getInput().setID("input");
+        ac.getOptions().addOption("option 1", "value1", "category1");
+        System.out.println(ac.renderJavascript().toString());
 
-	@Test
-	public void testSourceCategories()
-	{
-		JQUIAutoComplete ac = new JQUIAutoComplete("autocomplete");
-		ac.setID("id");
-		ac.getLabel()
-		  .setID("label");
-		ac.getInput()
-		  .setID("input");
-		ac.getOptions()
-		  .addOption("option 1", "value1", "category1");
-		System.out.println(ac.renderJavascript()
-		                     .toString());
+        String expected = "$(\"#input\").autocomplete({\n" + "  \"source\" : [{\n"
+                + "  \"label\" : \"option 1\",\n"
+                + "  \"value\" : "
+                + "\"value1\",\n"
+                + "  \"category\" : \"category1\"\n"
+                + "}]\n"
+                + "});\n";
+        String rendered = ac.renderJavascript().toString();
 
-		String expected = "$(\"#input\").autocomplete({\n" +
-		                  "  \"source\" : [{\n" +
-		                  "  \"label\" : \"option 1\",\n" +
-		                  "  \"value\" : " +
-		                  "\"value1\",\n" +
-		                  "  \"category\" : \"category1\"\n" +
-		                  "}]\n" +
-		                  "});\n";
-		String rendered = ac.renderJavascript()
-		                    .toString();
+        // super.writeValuesToFile(expected, rendered);
+        Assertions.assertEquals(expected, rendered);
+    }
 
-		//super.writeValuesToFile(expected, rendered);
-		Assertions.assertEquals(expected, rendered);
-	}
+    @Test
+    public void testSourceDataUrl() {
+        JQUIAutoComplete ac = new JQUIAutoComplete("autocomplete");
+        ac.setID("id");
+        ac.getLabel().setID("label");
+        ac.getInput().setID("input");
+        ac.getOptions().setAjax(true, ac);
+        ac.getOptions().addOption("option 1", "value1", "category1");
+        System.out.println(ac.renderJavascript().toString());
 
-	@Test
-	public void testSourceDataUrl()
-	{
-		JQUIAutoComplete ac = new JQUIAutoComplete("autocomplete");
-		ac.setID("id");
-		ac.getLabel()
-		  .setID("label");
-		ac.getInput()
-		  .setID("input");
-		ac.getOptions()
-		  .setAjax(true, ac);
-		ac.getOptions()
-		  .addOption("option 1", "value1", "category1");
-		System.out.println(ac.renderJavascript()
-		                     .toString());
+        String expected = "$(\"#input\").autocomplete({\n" + "  \"source\" : \"jwdata?component=id\"\n" + "});\n";
+        String rendered = ac.renderJavascript().toString();
 
-		String expected = "$(\"#input\").autocomplete({\n" + "  \"source\" : \"jwdata?component=id\"\n" + "});\n";
-		String rendered = ac.renderJavascript()
-		                    .toString();
+        // super.writeValuesToFile(expected, rendered);
+        Assertions.assertEquals(expected, rendered);
+    }
 
-		//super.writeValuesToFile(expected, rendered);
-		Assertions.assertEquals(expected, rendered);
-	}
-
-	@Test
-	void getInput()
-	{
-	}
+    @Test
+    void getInput() {}
 }

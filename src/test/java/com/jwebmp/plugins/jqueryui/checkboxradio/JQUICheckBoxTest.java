@@ -15,7 +15,6 @@
  * along with this program.  If not, see <http://www.gnu.org/licenses/>.
  */
 
-
 package com.jwebmp.plugins.jqueryui.checkboxradio;
 
 import org.junit.jupiter.api.Test;
@@ -23,36 +22,27 @@ import org.junit.jupiter.api.Test;
 /**
  * @author GedMarc
  */
-public class JQUICheckBoxTest
-{
+public class JQUICheckBoxTest {
 
-	public JQUICheckBoxTest()
-	{
-	}
+    public JQUICheckBoxTest() {}
 
-	@Test
-	public void testGetLabel()
-	{
-		JQUICheckBox<?> cb = new JQUICheckBox<>();
-		cb.setValue("Value 1")
-		  .getOptions()
-		  .setIcon("Icon")
-		  .getClasses()
-		  .put("class1", "value1");
+    @Test
+    public void testGetLabel() {
+        JQUICheckBox<?> cb = new JQUICheckBox<>();
+        cb.setValue("Value 1").getOptions().setIcon("Icon").getClasses().put("class1", "value1");
 
-		System.out.println(cb.toString(true));
-		System.out.println(cb.renderJavascript());
-	}
+        System.out.println(cb.toString(true));
+        System.out.println(cb.renderJavascript());
+    }
 
-	@Test
-	public void testGetLabel2()
-	{
-		JQUICheckBoxGroup<?> cb = new JQUICheckBoxGroup<>();
-		cb.addCheckBox(new JQUICheckBox("checkbox"));
-		JQUIRadioButtonGroup rb = new JQUIRadioButtonGroup<>();
-		rb.addRadioButton(new JQUIRadioButton("radioButton"));
+    @Test
+    public void testGetLabel2() {
+        JQUICheckBoxGroup<?> cb = new JQUICheckBoxGroup<>();
+        cb.addCheckBox(new JQUICheckBox("checkbox"));
+        JQUIRadioButtonGroup rb = new JQUIRadioButtonGroup<>();
+        rb.addRadioButton(new JQUIRadioButton("radioButton"));
 
-		System.out.println(cb.toString(true));
-		System.out.println(cb.renderJavascript());
-	}
+        System.out.println(cb.toString(true));
+        System.out.println(cb.renderJavascript());
+    }
 }

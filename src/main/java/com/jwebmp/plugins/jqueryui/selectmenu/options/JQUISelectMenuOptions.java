@@ -12,159 +12,146 @@ import jakarta.validation.constraints.NotNull;
  * 		<p>
  * @since Mar 9, 2015
  */
-public class JQUISelectMenuOptions<J extends JQUISelectMenuOptions<J>>
-		extends JavaScriptPart<J>
-{
+public class JQUISelectMenuOptions<J extends JQUISelectMenuOptions<J>> extends JavaScriptPart<J> {
 
+    /**
+     * Which element to append the menu to. When the value is null, the parents of the select are checked for a class name of ui-front. If
+     * an element with the ui-front class name is found, the menu is
+     * appended to that element.<p>
+     * Regardless of the value, if no element is found, the menu is appended to the body.
+     */
+    private String appendTo;
+    /**
+     * Disables the select menu if set to true.
+     */
+    private Boolean disabled;
+    /**
+     * Icons to use for the button, matching an icon defined by the jQuery UI CSS Framework.<p>
+     * button (string, default: "ui-icon-triangle-1-s")
+     */
+    private JQUISelectMenuIconsOptions<?> icons;
+    /**
+     * Identifies the position of the menu in relation to the associated button element. You can refer to the jQuery UI Position utility
+     * for more details about the various options.
+     */
+    private PositionOptions<?> positionOptions;
+    /**
+     * The width of the menu, in pixels. When the value is null, the width of the native select is used.
+     */
+    private Integer width;
 
-	/**
-	 * Which element to append the menu to. When the value is null, the parents of the select are checked for a class name of ui-front. If
-	 * an element with the ui-front class name is found, the menu is
-	 * appended to that element.<p>
-	 * Regardless of the value, if no element is found, the menu is appended to the body.
-	 */
-	private String appendTo;
-	/**
-	 * Disables the select menu if set to true.
-	 */
-	private Boolean disabled;
-	/**
-	 * Icons to use for the button, matching an icon defined by the jQuery UI CSS Framework.<p>
-	 * button (string, default: "ui-icon-triangle-1-s")
-	 */
-	private JQUISelectMenuIconsOptions<?> icons;
-	/**
-	 * Identifies the position of the menu in relation to the associated button element. You can refer to the jQuery UI Position utility
-	 * for more details about the various options.
-	 */
-	private PositionOptions<?> positionOptions;
-	/**
-	 * The width of the menu, in pixels. When the value is null, the width of the native select is used.
-	 */
-	private Integer width;
+    /**
+     * Which element to append the menu to. When the value is null, the parents of the select are checked for a class name of ui-front. If
+     * an element with the ui-front class name is found, the menu is
+     * appended to that element.<p>
+     * Regardless of the value, if no element is found, the menu is appended to the body.
+     *
+     * @return
+     */
+    public String getAppendTo() {
+        return appendTo;
+    }
 
-	/**
-	 * Which element to append the menu to. When the value is null, the parents of the select are checked for a class name of ui-front. If
-	 * an element with the ui-front class name is found, the menu is
-	 * appended to that element.<p>
-	 * Regardless of the value, if no element is found, the menu is appended to the body.
-	 *
-	 * @return
-	 */
-	public String getAppendTo()
-	{
-		return appendTo;
-	}
+    /**
+     * Which element to append the menu to. When the value is null, the parents of the select are checked for a class name of ui-front. If
+     * an element with the ui-front class name is found, the menu is
+     * appended to that element.<p>
+     * Regardless of the value, if no element is found, the menu is appended to the body.
+     *
+     * @param appendTo
+     */
+    @SuppressWarnings("unchecked")
+    @NotNull
+    public J setAppendTo(ComponentHierarchyBase appendTo) {
+        this.appendTo = appendTo.getID(true);
+        return (J) this;
+    }
 
-	/**
-	 * Which element to append the menu to. When the value is null, the parents of the select are checked for a class name of ui-front. If
-	 * an element with the ui-front class name is found, the menu is
-	 * appended to that element.<p>
-	 * Regardless of the value, if no element is found, the menu is appended to the body.
-	 *
-	 * @param appendTo
-	 */
-	@SuppressWarnings("unchecked")
-	@NotNull
-	public J setAppendTo(ComponentHierarchyBase appendTo)
-	{
-		this.appendTo = appendTo.getID(true);
-		return (J) this;
-	}
+    /**
+     * Disables the selectmenu if set to true.
+     *
+     * @return
+     */
+    public Boolean getDisabled() {
+        return disabled;
+    }
 
-	/**
-	 * Disables the selectmenu if set to true.
-	 *
-	 * @return
-	 */
-	public Boolean getDisabled()
-	{
-		return disabled;
-	}
+    /**
+     * Disables the selectmenu if set to true.
+     *
+     * @param disabled
+     */
+    @SuppressWarnings("unchecked")
+    @NotNull
+    public J setDisabled(Boolean disabled) {
+        this.disabled = disabled;
+        return (J) this;
+    }
 
-	/**
-	 * Disables the selectmenu if set to true.
-	 *
-	 * @param disabled
-	 */
-	@SuppressWarnings("unchecked")
-	@NotNull
-	public J setDisabled(Boolean disabled)
-	{
-		this.disabled = disabled;
-		return (J) this;
-	}
+    /**
+     * Icons to use for the button, matching an icon defined by the jQuery UI CSS Framework.<p>
+     * button (string, default: "ui-icon-triangle-1-s")
+     *
+     * @return
+     */
+    public JQUISelectMenuIconsOptions<?> getIcons() {
+        return icons;
+    }
 
-	/**
-	 * Icons to use for the button, matching an icon defined by the jQuery UI CSS Framework.<p>
-	 * button (string, default: "ui-icon-triangle-1-s")
-	 *
-	 * @return
-	 */
-	public JQUISelectMenuIconsOptions<?> getIcons()
-	{
-		return icons;
-	}
+    /**
+     * Icons to use for the button, matching an icon defined by the jQuery UI CSS Framework.<p>
+     * button (string, default: "ui-icon-triangle-1-s")
+     *
+     * @param icons
+     */
+    @SuppressWarnings("unchecked")
+    @NotNull
+    public J setIcons(JQUISelectMenuIconsOptions<?> icons) {
+        this.icons = icons;
+        return (J) this;
+    }
 
-	/**
-	 * Icons to use for the button, matching an icon defined by the jQuery UI CSS Framework.<p>
-	 * button (string, default: "ui-icon-triangle-1-s")
-	 *
-	 * @param icons
-	 */
-	@SuppressWarnings("unchecked")
-	@NotNull
-	public J setIcons(JQUISelectMenuIconsOptions<?> icons)
-	{
-		this.icons = icons;
-		return (J) this;
-	}
+    /**
+     * Identifies the position of the menu in relation to the associated button element. You can refer to the jQuery UI Position utility
+     * for more details about the various options.
+     *
+     * @return
+     */
+    public PositionOptions<?> getPositionOptions() {
+        return positionOptions;
+    }
 
-	/**
-	 * Identifies the position of the menu in relation to the associated button element. You can refer to the jQuery UI Position utility
-	 * for more details about the various options.
-	 *
-	 * @return
-	 */
-	public PositionOptions<?> getPositionOptions()
-	{
-		return positionOptions;
-	}
+    /**
+     * Identifies the position of the menu in relation to the associated button element. You can refer to the jQuery UI Position utility
+     * for more details about the various options.
+     *
+     * @param positionOptions
+     */
+    @SuppressWarnings("unchecked")
+    @NotNull
+    public J setPositionOptions(PositionOptions<?> positionOptions) {
+        this.positionOptions = positionOptions;
+        return (J) this;
+    }
 
-	/**
-	 * Identifies the position of the menu in relation to the associated button element. You can refer to the jQuery UI Position utility
-	 * for more details about the various options.
-	 *
-	 * @param positionOptions
-	 */
-	@SuppressWarnings("unchecked")
-	@NotNull
-	public J setPositionOptions(PositionOptions<?> positionOptions)
-	{
-		this.positionOptions = positionOptions;
-		return (J) this;
-	}
+    /**
+     * The width of the menu, in pixels. When the value is null, the width of the native select is used.
+     *
+     * @return
+     */
+    public int getWidth() {
+        return width;
+    }
 
-	/**
-	 * The width of the menu, in pixels. When the value is null, the width of the native select is used.
-	 *
-	 * @return
-	 */
-	public int getWidth()
-	{
-		return width;
-	}
-
-	/**
-	 * The width of the menu, in pixels. When the value is null, the width of the native select is used.
-	 *
-	 * @param width
-	 */
-	@SuppressWarnings("unchecked")
-	@NotNull
-	public J setWidth(int width)
-	{
-		this.width = width;
-		return (J) this;
-	}
+    /**
+     * The width of the menu, in pixels. When the value is null, the width of the native select is used.
+     *
+     * @param width
+     */
+    @SuppressWarnings("unchecked")
+    @NotNull
+    public J setWidth(int width) {
+        this.width = width;
+        return (J) this;
+    }
 }

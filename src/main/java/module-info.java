@@ -1,5 +1,4 @@
 module com.jwebmp.plugins.jqueryui {
-
     exports com.jwebmp.plugins.jqueryui;
     exports com.jwebmp.plugins.jqueryui.events;
     exports com.jwebmp.plugins.jqueryui.accordion;
@@ -72,84 +71,223 @@ module com.jwebmp.plugins.jqueryui {
     requires transitive com.jwebmp.plugins.jquery;
     requires com.jwebmp.plugins.easingeffects;
     requires com.jwebmp.plugins.globalize.cultures;
-
     requires com.jwebmp.core.base.angular.client;
     requires com.jwebmp.client;
     requires com.jwebmp.core;
     requires com.guicedee.jsonrepresentation;
 
-    provides com.jwebmp.core.services.IPageConfigurator with com.jwebmp.plugins.jqueryui.JQUIPageConfigurator;
-    provides com.guicedee.client.services.config.IGuiceScanModuleExclusions with com.jwebmp.plugins.jqueryui.implementations.JQueryUIExclusionsModule;
+    provides com.jwebmp.core.services.IPageConfigurator with
+            com.jwebmp.plugins.jqueryui.JQUIPageConfigurator;
+    provides com.guicedee.client.services.config.IGuiceScanModuleExclusions with
+            com.jwebmp.plugins.jqueryui.implementations.JQueryUIExclusionsModule;
 
-    opens com.jwebmp.plugins.jqueryui to tools.jackson.databind, com.jwebmp.core;
-    opens com.jwebmp.plugins.jqueryui.events to tools.jackson.databind, com.jwebmp.core;
-    opens com.jwebmp.plugins.jqueryui.accordion to tools.jackson.databind, com.jwebmp.core;
-    opens com.jwebmp.plugins.jqueryui.accordion.enumerations to tools.jackson.databind, com.jwebmp.core;
-    opens com.jwebmp.plugins.jqueryui.accordion.interfaces to tools.jackson.databind, com.jwebmp.core;
-    opens com.jwebmp.plugins.jqueryui.accordion.options to tools.jackson.databind, com.jwebmp.core;
-    opens com.jwebmp.plugins.jqueryui.autocomplete to tools.jackson.databind, com.jwebmp.core;
-    opens com.jwebmp.plugins.jqueryui.autocomplete.enumerations to tools.jackson.databind, com.jwebmp.core;
-    opens com.jwebmp.plugins.jqueryui.autocomplete.interfaces to tools.jackson.databind, com.jwebmp.core;
-    opens com.jwebmp.plugins.jqueryui.autocomplete.options to tools.jackson.databind, com.jwebmp.core;
-    opens com.jwebmp.plugins.jqueryui.button to tools.jackson.databind, com.jwebmp.core;
-    opens com.jwebmp.plugins.jqueryui.button.enumerations to tools.jackson.databind, com.jwebmp.core;
-    opens com.jwebmp.plugins.jqueryui.button.interfaces to tools.jackson.databind, com.jwebmp.core;
-    opens com.jwebmp.plugins.jqueryui.button.options to tools.jackson.databind, com.jwebmp.core;
-    opens com.jwebmp.plugins.jqueryui.checkboxradio.interfaces to tools.jackson.databind, com.jwebmp.core;
-    opens com.jwebmp.plugins.jqueryui.checkboxradio.options to tools.jackson.databind, com.jwebmp.core;
-    opens com.jwebmp.plugins.jqueryui.controlgroup to tools.jackson.databind, com.jwebmp.core;
-    opens com.jwebmp.plugins.jqueryui.controlgroup.options to tools.jackson.databind, com.jwebmp.core;
-    opens com.jwebmp.plugins.jqueryui.datepicker to tools.jackson.databind, com.jwebmp.core;
-    opens com.jwebmp.plugins.jqueryui.datepicker.interfaces to tools.jackson.databind, com.jwebmp.core;
-    opens com.jwebmp.plugins.jqueryui.datepicker.options to tools.jackson.databind, com.jwebmp.core;
-    opens com.jwebmp.plugins.jqueryui.dialog to tools.jackson.databind, com.jwebmp.core;
-    opens com.jwebmp.plugins.jqueryui.dialog.interfaces to tools.jackson.databind, com.jwebmp.core;
-    opens com.jwebmp.plugins.jqueryui.dialog.options to tools.jackson.databind, com.jwebmp.core;
-    opens com.jwebmp.plugins.jqueryui.draggable to tools.jackson.databind, com.jwebmp.core;
-    opens com.jwebmp.plugins.jqueryui.draggable.enumerations to tools.jackson.databind, com.jwebmp.core;
-    opens com.jwebmp.plugins.jqueryui.draggable.interfaces to tools.jackson.databind, com.jwebmp.core;
-    opens com.jwebmp.plugins.jqueryui.draggable.options to tools.jackson.databind, com.jwebmp.core;
-    opens com.jwebmp.plugins.jqueryui.droppable to tools.jackson.databind, com.jwebmp.core;
-    opens com.jwebmp.plugins.jqueryui.droppable.enumerations to tools.jackson.databind, com.jwebmp.core;
-    opens com.jwebmp.plugins.jqueryui.droppable.interfaces to tools.jackson.databind, com.jwebmp.core;
-    opens com.jwebmp.plugins.jqueryui.droppable.options to tools.jackson.databind, com.jwebmp.core;
-    opens com.jwebmp.plugins.jqueryui.menu to tools.jackson.databind, com.jwebmp.core;
-    opens com.jwebmp.plugins.jqueryui.menu.interfaces to tools.jackson.databind, com.jwebmp.core;
-    opens com.jwebmp.plugins.jqueryui.menu.options to tools.jackson.databind, com.jwebmp.core;
-    opens com.jwebmp.plugins.jqueryui.position to tools.jackson.databind, com.jwebmp.core;
-    opens com.jwebmp.plugins.jqueryui.position.enumerations to tools.jackson.databind, com.jwebmp.core;
-    opens com.jwebmp.plugins.jqueryui.position.options to tools.jackson.databind, com.jwebmp.core;
-    opens com.jwebmp.plugins.jqueryui.progressbar to tools.jackson.databind, com.jwebmp.core;
-    opens com.jwebmp.plugins.jqueryui.progressbar.interfaces to tools.jackson.databind, com.jwebmp.core;
-    opens com.jwebmp.plugins.jqueryui.progressbar.options to tools.jackson.databind, com.jwebmp.core;
-    opens com.jwebmp.plugins.jqueryui.resizable to tools.jackson.databind, com.jwebmp.core;
-    opens com.jwebmp.plugins.jqueryui.resizable.interfaces to tools.jackson.databind, com.jwebmp.core;
-    opens com.jwebmp.plugins.jqueryui.resizable.options to tools.jackson.databind, com.jwebmp.core;
-    opens com.jwebmp.plugins.jqueryui.selectable to tools.jackson.databind, com.jwebmp.core;
-    opens com.jwebmp.plugins.jqueryui.selectable.interfaces to tools.jackson.databind, com.jwebmp.core;
-    opens com.jwebmp.plugins.jqueryui.selectable.options to tools.jackson.databind, com.jwebmp.core;
-    opens com.jwebmp.plugins.jqueryui.selectmenu to tools.jackson.databind, com.jwebmp.core;
-    opens com.jwebmp.plugins.jqueryui.selectmenu.interfaces to tools.jackson.databind, com.jwebmp.core;
-    opens com.jwebmp.plugins.jqueryui.selectmenu.options to tools.jackson.databind, com.jwebmp.core;
-    opens com.jwebmp.plugins.jqueryui.slider to tools.jackson.databind, com.jwebmp.core;
-    opens com.jwebmp.plugins.jqueryui.slider.enumerations to tools.jackson.databind, com.jwebmp.core;
-    opens com.jwebmp.plugins.jqueryui.slider.interfaces to tools.jackson.databind, com.jwebmp.core;
-    opens com.jwebmp.plugins.jqueryui.slider.options to tools.jackson.databind, com.jwebmp.core;
-    opens com.jwebmp.plugins.jqueryui.sortable to tools.jackson.databind, com.jwebmp.core;
-    opens com.jwebmp.plugins.jqueryui.sortable.enumerations to tools.jackson.databind, com.jwebmp.core;
-    opens com.jwebmp.plugins.jqueryui.sortable.interfaces to tools.jackson.databind, com.jwebmp.core;
-    opens com.jwebmp.plugins.jqueryui.sortable.options to tools.jackson.databind, com.jwebmp.core;
-    opens com.jwebmp.plugins.jqueryui.spinner to tools.jackson.databind, com.jwebmp.core;
-    opens com.jwebmp.plugins.jqueryui.spinner.interfaces to tools.jackson.databind, com.jwebmp.core;
-    opens com.jwebmp.plugins.jqueryui.spinner.options to tools.jackson.databind, com.jwebmp.core;
-    opens com.jwebmp.plugins.jqueryui.tabs to tools.jackson.databind, com.jwebmp.core;
-    opens com.jwebmp.plugins.jqueryui.tabs.interfaces to tools.jackson.databind, com.jwebmp.core;
-    opens com.jwebmp.plugins.jqueryui.tabs.options to tools.jackson.databind, com.jwebmp.core;
-    opens com.jwebmp.plugins.jqueryui.basethemes to tools.jackson.databind, com.jwebmp.core;
-    opens com.jwebmp.plugins.jqueryui.tooltips to tools.jackson.databind, com.jwebmp.core;
-    opens com.jwebmp.plugins.jqueryui.tooltips.interfaces to tools.jackson.databind, com.jwebmp.core;
-    opens com.jwebmp.plugins.jqueryui.tooltips.options to tools.jackson.databind, com.jwebmp.core;
+    opens com.jwebmp.plugins.jqueryui to
+            tools.jackson.databind,
+            com.jwebmp.core;
+    opens com.jwebmp.plugins.jqueryui.events to
+            tools.jackson.databind,
+            com.jwebmp.core;
+    opens com.jwebmp.plugins.jqueryui.accordion to
+            tools.jackson.databind,
+            com.jwebmp.core;
+    opens com.jwebmp.plugins.jqueryui.accordion.enumerations to
+            tools.jackson.databind,
+            com.jwebmp.core;
+    opens com.jwebmp.plugins.jqueryui.accordion.interfaces to
+            tools.jackson.databind,
+            com.jwebmp.core;
+    opens com.jwebmp.plugins.jqueryui.accordion.options to
+            tools.jackson.databind,
+            com.jwebmp.core;
+    opens com.jwebmp.plugins.jqueryui.autocomplete to
+            tools.jackson.databind,
+            com.jwebmp.core;
+    opens com.jwebmp.plugins.jqueryui.autocomplete.enumerations to
+            tools.jackson.databind,
+            com.jwebmp.core;
+    opens com.jwebmp.plugins.jqueryui.autocomplete.interfaces to
+            tools.jackson.databind,
+            com.jwebmp.core;
+    opens com.jwebmp.plugins.jqueryui.autocomplete.options to
+            tools.jackson.databind,
+            com.jwebmp.core;
+    opens com.jwebmp.plugins.jqueryui.button to
+            tools.jackson.databind,
+            com.jwebmp.core;
+    opens com.jwebmp.plugins.jqueryui.button.enumerations to
+            tools.jackson.databind,
+            com.jwebmp.core;
+    opens com.jwebmp.plugins.jqueryui.button.interfaces to
+            tools.jackson.databind,
+            com.jwebmp.core;
+    opens com.jwebmp.plugins.jqueryui.button.options to
+            tools.jackson.databind,
+            com.jwebmp.core;
+    opens com.jwebmp.plugins.jqueryui.checkboxradio.interfaces to
+            tools.jackson.databind,
+            com.jwebmp.core;
+    opens com.jwebmp.plugins.jqueryui.checkboxradio.options to
+            tools.jackson.databind,
+            com.jwebmp.core;
+    opens com.jwebmp.plugins.jqueryui.controlgroup to
+            tools.jackson.databind,
+            com.jwebmp.core;
+    opens com.jwebmp.plugins.jqueryui.controlgroup.options to
+            tools.jackson.databind,
+            com.jwebmp.core;
+    opens com.jwebmp.plugins.jqueryui.datepicker to
+            tools.jackson.databind,
+            com.jwebmp.core;
+    opens com.jwebmp.plugins.jqueryui.datepicker.interfaces to
+            tools.jackson.databind,
+            com.jwebmp.core;
+    opens com.jwebmp.plugins.jqueryui.datepicker.options to
+            tools.jackson.databind,
+            com.jwebmp.core;
+    opens com.jwebmp.plugins.jqueryui.dialog to
+            tools.jackson.databind,
+            com.jwebmp.core;
+    opens com.jwebmp.plugins.jqueryui.dialog.interfaces to
+            tools.jackson.databind,
+            com.jwebmp.core;
+    opens com.jwebmp.plugins.jqueryui.dialog.options to
+            tools.jackson.databind,
+            com.jwebmp.core;
+    opens com.jwebmp.plugins.jqueryui.draggable to
+            tools.jackson.databind,
+            com.jwebmp.core;
+    opens com.jwebmp.plugins.jqueryui.draggable.enumerations to
+            tools.jackson.databind,
+            com.jwebmp.core;
+    opens com.jwebmp.plugins.jqueryui.draggable.interfaces to
+            tools.jackson.databind,
+            com.jwebmp.core;
+    opens com.jwebmp.plugins.jqueryui.draggable.options to
+            tools.jackson.databind,
+            com.jwebmp.core;
+    opens com.jwebmp.plugins.jqueryui.droppable to
+            tools.jackson.databind,
+            com.jwebmp.core;
+    opens com.jwebmp.plugins.jqueryui.droppable.enumerations to
+            tools.jackson.databind,
+            com.jwebmp.core;
+    opens com.jwebmp.plugins.jqueryui.droppable.interfaces to
+            tools.jackson.databind,
+            com.jwebmp.core;
+    opens com.jwebmp.plugins.jqueryui.droppable.options to
+            tools.jackson.databind,
+            com.jwebmp.core;
+    opens com.jwebmp.plugins.jqueryui.menu to
+            tools.jackson.databind,
+            com.jwebmp.core;
+    opens com.jwebmp.plugins.jqueryui.menu.interfaces to
+            tools.jackson.databind,
+            com.jwebmp.core;
+    opens com.jwebmp.plugins.jqueryui.menu.options to
+            tools.jackson.databind,
+            com.jwebmp.core;
+    opens com.jwebmp.plugins.jqueryui.position to
+            tools.jackson.databind,
+            com.jwebmp.core;
+    opens com.jwebmp.plugins.jqueryui.position.enumerations to
+            tools.jackson.databind,
+            com.jwebmp.core;
+    opens com.jwebmp.plugins.jqueryui.position.options to
+            tools.jackson.databind,
+            com.jwebmp.core;
+    opens com.jwebmp.plugins.jqueryui.progressbar to
+            tools.jackson.databind,
+            com.jwebmp.core;
+    opens com.jwebmp.plugins.jqueryui.progressbar.interfaces to
+            tools.jackson.databind,
+            com.jwebmp.core;
+    opens com.jwebmp.plugins.jqueryui.progressbar.options to
+            tools.jackson.databind,
+            com.jwebmp.core;
+    opens com.jwebmp.plugins.jqueryui.resizable to
+            tools.jackson.databind,
+            com.jwebmp.core;
+    opens com.jwebmp.plugins.jqueryui.resizable.interfaces to
+            tools.jackson.databind,
+            com.jwebmp.core;
+    opens com.jwebmp.plugins.jqueryui.resizable.options to
+            tools.jackson.databind,
+            com.jwebmp.core;
+    opens com.jwebmp.plugins.jqueryui.selectable to
+            tools.jackson.databind,
+            com.jwebmp.core;
+    opens com.jwebmp.plugins.jqueryui.selectable.interfaces to
+            tools.jackson.databind,
+            com.jwebmp.core;
+    opens com.jwebmp.plugins.jqueryui.selectable.options to
+            tools.jackson.databind,
+            com.jwebmp.core;
+    opens com.jwebmp.plugins.jqueryui.selectmenu to
+            tools.jackson.databind,
+            com.jwebmp.core;
+    opens com.jwebmp.plugins.jqueryui.selectmenu.interfaces to
+            tools.jackson.databind,
+            com.jwebmp.core;
+    opens com.jwebmp.plugins.jqueryui.selectmenu.options to
+            tools.jackson.databind,
+            com.jwebmp.core;
+    opens com.jwebmp.plugins.jqueryui.slider to
+            tools.jackson.databind,
+            com.jwebmp.core;
+    opens com.jwebmp.plugins.jqueryui.slider.enumerations to
+            tools.jackson.databind,
+            com.jwebmp.core;
+    opens com.jwebmp.plugins.jqueryui.slider.interfaces to
+            tools.jackson.databind,
+            com.jwebmp.core;
+    opens com.jwebmp.plugins.jqueryui.slider.options to
+            tools.jackson.databind,
+            com.jwebmp.core;
+    opens com.jwebmp.plugins.jqueryui.sortable to
+            tools.jackson.databind,
+            com.jwebmp.core;
+    opens com.jwebmp.plugins.jqueryui.sortable.enumerations to
+            tools.jackson.databind,
+            com.jwebmp.core;
+    opens com.jwebmp.plugins.jqueryui.sortable.interfaces to
+            tools.jackson.databind,
+            com.jwebmp.core;
+    opens com.jwebmp.plugins.jqueryui.sortable.options to
+            tools.jackson.databind,
+            com.jwebmp.core;
+    opens com.jwebmp.plugins.jqueryui.spinner to
+            tools.jackson.databind,
+            com.jwebmp.core;
+    opens com.jwebmp.plugins.jqueryui.spinner.interfaces to
+            tools.jackson.databind,
+            com.jwebmp.core;
+    opens com.jwebmp.plugins.jqueryui.spinner.options to
+            tools.jackson.databind,
+            com.jwebmp.core;
+    opens com.jwebmp.plugins.jqueryui.tabs to
+            tools.jackson.databind,
+            com.jwebmp.core;
+    opens com.jwebmp.plugins.jqueryui.tabs.interfaces to
+            tools.jackson.databind,
+            com.jwebmp.core;
+    opens com.jwebmp.plugins.jqueryui.tabs.options to
+            tools.jackson.databind,
+            com.jwebmp.core;
+    opens com.jwebmp.plugins.jqueryui.basethemes to
+            tools.jackson.databind,
+            com.jwebmp.core;
+    opens com.jwebmp.plugins.jqueryui.tooltips to
+            tools.jackson.databind,
+            com.jwebmp.core;
+    opens com.jwebmp.plugins.jqueryui.tooltips.interfaces to
+            tools.jackson.databind,
+            com.jwebmp.core;
+    opens com.jwebmp.plugins.jqueryui.tooltips.options to
+            tools.jackson.databind,
+            com.jwebmp.core;
+
     exports com.jwebmp.plugins.jqueryui.checkboxradio;
 
-    provides com.guicedee.client.services.config.IGuiceScanJarExclusions with com.jwebmp.plugins.jqueryui.implementations.JQueryUIExclusionsModule;
+    provides com.guicedee.client.services.config.IGuiceScanJarExclusions with
+            com.jwebmp.plugins.jqueryui.implementations.JQueryUIExclusionsModule;
 }

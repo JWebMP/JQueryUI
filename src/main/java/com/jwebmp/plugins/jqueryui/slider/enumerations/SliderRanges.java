@@ -5,31 +5,27 @@ package com.jwebmp.plugins.jqueryui.slider.enumerations;
  *
  * @author GedMarc
  */
-public enum SliderRanges
-{
+public enum SliderRanges {
 
-	/**
-	 * Enables 2 fields for entry
-	 */
-	True,
-	/**
-	 * Sets to 1 slider entry
-	 */
-	False,
-	/**
-	 * Locks the minimum
-	 */
-	Min,
-	/**
-	 * Locks the maximum
-	 */
-	Max;
+    /**
+     * Enables 2 fields for entry
+     */
+    True,
+    /**
+     * Sets to 1 slider entry
+     */
+    False,
+    /**
+     * Locks the minimum
+     */
+    Min,
+    /**
+     * Locks the maximum
+     */
+    Max;
 
-	@Override
-	public String toString()
-	{
-		return super.toString()
-		            .toLowerCase();
-	}
-
+    @Override
+    public String toString() {
+        return super.toString().toLowerCase();
+    }
 }

@@ -22,54 +22,39 @@ import org.junit.jupiter.api.Test;
 /**
  * @author GedMarc
  */
-public class JQUIButtonTest
+public class JQUIButtonTest {
 
-{
+    public JQUIButtonTest() {}
 
-	public JQUIButtonTest()
-	{
-	}
+    @Test
+    public void testHtml() {
+        JQUIButton button = new JQUIButton("test");
+        button.getOptions().setLabel("Label").setIcon("far fa-something").setDisabled(true);
 
-	@Test
-	public void testHtml()
-	{
-		JQUIButton button = new JQUIButton("test");
-		button.getOptions()
-		      .setLabel("Label")
-		      .setIcon("far fa-something")
-		      .setDisabled(true);
+        Div anything = new Div();
+        anything.addFeature(new JQUIButtonFeature(anything));
+        button.setID("test");
+        System.out.println(button.toString(true));
+    }
 
-		Div anything = new Div();
-		anything.addFeature(new JQUIButtonFeature(anything));
-		button.setID("test");
-		System.out.println(button.toString(true));
-	}
+    @Test
+    public void testJS() {
+        JQUIButton button = new JQUIButton("test");
+        button.setID("test");
+        button.toString(true);
+        System.out.println(button.renderJavascript());
+        System.out.println(button.renderJavascriptAll());
+    }
 
-	@Test
-	public void testJS()
-	{
-		JQUIButton button = new JQUIButton("test");
-		button.setID("test");
-		button.toString(true);
-		System.out.println(button.renderJavascript());
-		System.out.println(button.renderJavascriptAll());
+    /**
+     * Test of getOptions method, of class JQUIButton.
+     */
+    @Test
+    public void testGetOptions() {}
 
-	}
-
-	/**
-	 * Test of getOptions method, of class JQUIButton.
-	 */
-	@Test
-	public void testGetOptions()
-	{
-	}
-
-	/**
-	 * Test of getFeature method, of class JQUIButton.
-	 */
-	@Test
-	public void testGetFeature()
-	{
-	}
-
+    /**
+     * Test of getFeature method, of class JQUIButton.
+     */
+    @Test
+    public void testGetFeature() {}
 }

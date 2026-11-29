@@ -28,14 +28,14 @@ import java.util.List;
  * @author GedMarc
  * @since 2013/01/15
  */
-@ComponentInformation(name = "JQuery UI Accordion",
-                      description = "Displays collapsible content panels for presenting information in a limited amount of space.",
-                      url = "http://jqueryui.com/accordion/",
-                      wikiUrl = "https://github.com/GedMarc/JWebMP-JQueryUIPlugin/wiki")
+@ComponentInformation(
+        name = "JQuery UI Accordion",
+        description = "Displays collapsible content panels for presenting information in a limited amount of space.",
+        url = "http://jqueryui.com/accordion/",
+        wikiUrl = "https://github.com/GedMarc/JWebMP-JQueryUIPlugin/wiki")
 public class JQUIAccordion<J extends JQUIAccordion<J>>
         extends Div<JQUIAccordionChildren, NoAttributes, JQUIAccordionFeatures, JQUIAccordionEvents, J>
-        implements JQUIAccordionChildren
-{
+        implements JQUIAccordionChildren {
     /**
      * The list of accordion tabs
      */
@@ -48,8 +48,7 @@ public class JQUIAccordion<J extends JQUIAccordion<J>>
     /**
      * Constructs a new accordion object
      */
-    public JQUIAccordion()
-    {
+    public JQUIAccordion() {
         this(null);
         accordionTabs = new ArrayList<>();
     }
@@ -60,8 +59,7 @@ public class JQUIAccordion<J extends JQUIAccordion<J>>
      *
      * @param heightStyle
      */
-    public JQUIAccordion(JQUIAccordionHeightStyle heightStyle)
-    {
+    public JQUIAccordion(JQUIAccordionHeightStyle heightStyle) {
         accordionTabs = new ArrayList<>();
         feature = new JQUIAccordionFeature(this);
         addFeature(feature);
@@ -77,8 +75,7 @@ public class JQUIAccordion<J extends JQUIAccordion<J>>
      */
     @Override
     @NotNull
-    public final JQUIAccordionOptions<?> getOptions()
-    {
+    public final JQUIAccordionOptions<?> getOptions() {
         return getFeature().getOptions();
     }
 
@@ -88,10 +85,8 @@ public class JQUIAccordion<J extends JQUIAccordion<J>>
      * @return
      */
     @NotNull
-    public JQUIAccordionFeature getFeature()
-    {
-        if (feature == null)
-        {
+    public JQUIAccordionFeature getFeature() {
+        if (feature == null) {
             feature = new JQUIAccordionFeature(this);
         }
         return feature;
@@ -104,8 +99,7 @@ public class JQUIAccordion<J extends JQUIAccordion<J>>
      */
     @SuppressWarnings("unchecked")
     @NotNull
-    public J setFeature(JQUIAccordionFeature feature)
-    {
+    public J setFeature(JQUIAccordionFeature feature) {
 
         this.feature = feature;
         return (J) this;
@@ -120,15 +114,11 @@ public class JQUIAccordion<J extends JQUIAccordion<J>>
      * @return The accordion tab
      */
     @NotNull
-    public JQUIAccordionTab<?> addAccordianTab(String tabName, @NotNull JQUIAccordionContent<?> tabContents)
-    {
+    public JQUIAccordionTab<?> addAccordianTab(String tabName, @NotNull JQUIAccordionContent<?> tabContents) {
         JQUIAccordionHeader<?> header;
-        if (getOptions().getHeader() == null)
-        {
+        if (getOptions().getHeader() == null) {
             header = new JQUIAccordionHeader<>(tabName);
-        }
-        else
-        {
+        } else {
             return addAccordianTab(new JQUIAccordionHeader<>(tabName), tabContents);
         }
 
@@ -143,8 +133,7 @@ public class JQUIAccordion<J extends JQUIAccordion<J>>
      * @param tabContents The content of the accordion
      * @return The accordion tab
      */
-    public JQUIAccordionTab<?> addAccordianTab(JQUIAccordionHeader<?> tabName, JQUIAccordionContent<?> tabContents)
-    {
+    public JQUIAccordionTab<?> addAccordianTab(JQUIAccordionHeader<?> tabName, JQUIAccordionContent<?> tabContents) {
         JQUIAccordionTab<?> accTab = new JQUIAccordionTab<>(tabName, tabContents);
         addAccordianTab(accTab);
         return accTab;
@@ -158,8 +147,7 @@ public class JQUIAccordion<J extends JQUIAccordion<J>>
      * @return
      */
     @NotNull
-    public JQUIAccordionTab<?> addAccordianTab(@NotNull JQUIAccordionTab<?> accordianTab)
-    {
+    public JQUIAccordionTab<?> addAccordianTab(@NotNull JQUIAccordionTab<?> accordianTab) {
         getAccordionTabs().add(accordianTab);
         return accordianTab;
     }
@@ -170,10 +158,8 @@ public class JQUIAccordion<J extends JQUIAccordion<J>>
      * @return
      */
     @NotNull
-    public List<JQUIAccordionTab<?>> getAccordionTabs()
-    {
-        if (accordionTabs == null)
-        {
+    public List<JQUIAccordionTab<?>> getAccordionTabs() {
+        if (accordionTabs == null) {
             accordionTabs = new ArrayList<>();
         }
         return accordionTabs;
@@ -187,21 +173,16 @@ public class JQUIAccordion<J extends JQUIAccordion<J>>
      */
     @SuppressWarnings("unchecked")
     @NotNull
-    public J setAccordionTabs(List<JQUIAccordionTab<?>> accordianTabs)
-    {
+    public J setAccordionTabs(List<JQUIAccordionTab<?>> accordianTabs) {
         accordionTabs = accordianTabs;
         return (J) this;
     }
 
     @Override
-    protected void preConfigure()
-    {
-        if (!isConfigured())
-        {
-            for (JQUIAccordionTab<?> a : getAccordionTabs())
-            {
-                a.getHeader()
-                 .setHeaderType(getOptions().getHeader());
+    protected void preConfigure() {
+        if (!isConfigured()) {
+            for (JQUIAccordionTab<?> a : getAccordionTabs()) {
+                a.getHeader().setHeaderType(getOptions().getHeader());
                 add(a.getHeader());
                 add(a.getComponent());
             }
@@ -210,14 +191,12 @@ public class JQUIAccordion<J extends JQUIAccordion<J>>
     }
 
     @Override
-    public int hashCode()
-    {
+    public int hashCode() {
         return super.hashCode();
     }
 
     @Override
-    public boolean equals(Object o)
-    {
+    public boolean equals(Object o) {
         return super.equals(o);
     }
 }

@@ -14,64 +14,57 @@ import static com.guicedee.modules.services.jsonrepresentation.json.StaticString
  * @since 30 Mar 2013
  */
 public class JQUIAutoCompleteFeature<J extends JQUIAutoCompleteFeature<J>>
-		extends Feature<GlobalFeatures, JQUIAutoCompleteOptions<?>, J>
-{
+        extends Feature<GlobalFeatures, JQUIAutoCompleteOptions<?>, J> {
 
+    /**
+     * The component to display the list at
+     */
+    @JsonIgnore
+    private final Input<?, ?> menuDisplayAtComponent;
+    /**
+     * Options
+     */
+    @JsonIgnore
+    private JQUIAutoCompleteOptions<?> options;
 
-	/**
-	 * The component to display the list at
-	 */
-	@JsonIgnore
-	private final Input<?,?> menuDisplayAtComponent;
-	/**
-	 * Options
-	 */
-	@JsonIgnore
-	private JQUIAutoCompleteOptions<?> options;
+    /**
+     * Constructs a new Auto Complete feature
+     *
+     * @param menuDisplayAtComponent
+     * 		The component to display at
+     */
+    public JQUIAutoCompleteFeature(Input<?, ?> menuDisplayAtComponent) {
+        super("JWAutoCompleteFeature");
+        this.menuDisplayAtComponent = menuDisplayAtComponent;
+    }
 
-	/**
-	 * Constructs a new Auto Complete feature
-	 *
-	 * @param menuDisplayAtComponent
-	 * 		The component to display at
-	 */
-	public JQUIAutoCompleteFeature(Input<?,?> menuDisplayAtComponent)
-	{
-		super("JWAutoCompleteFeature");
-		this.menuDisplayAtComponent = menuDisplayAtComponent;
-	}
+    @Override
+    public int hashCode() {
+        return super.hashCode();
+    }
 
-	@Override
-	public int hashCode()
-	{
-		return super.hashCode();
-	}
+    @Override
+    public boolean equals(Object o) {
+        return super.equals(o);
+    }
 
-	@Override
-	public boolean equals(Object o)
-	{
-		return super.equals(o);
-	}
+    /**
+     * Returns an instance of the auto complete options
+     * <p>
+     *
+     * @return
+     */
+    @Override
+    public JQUIAutoCompleteOptions<?> getOptions() {
+        if (options == null) {
+            options = new JQUIAutoCompleteOptions<>();
+        }
+        return options;
+    }
 
-	/**
-	 * Returns an instance of the auto complete options
-	 * <p>
-	 *
-	 * @return
-	 */
-	@Override
-	public JQUIAutoCompleteOptions<?> getOptions()
-	{
-		if (options == null)
-		{
-			options = new JQUIAutoCompleteOptions<>();
-		}
-		return options;
-	}
-
-	@Override
-	public void assignFunctionsToComponent()
-	{
-		addQuery(menuDisplayAtComponent.getJQueryID() + "autocomplete(" + getOptions() + STRING_CLOSING_BRACKET_SEMICOLON + getNewLine());
-	}
+    @Override
+    public void assignFunctionsToComponent() {
+        addQuery(menuDisplayAtComponent.getJQueryID() + "autocomplete(" + getOptions()
+                + STRING_CLOSING_BRACKET_SEMICOLON + getNewLine());
+    }
 }

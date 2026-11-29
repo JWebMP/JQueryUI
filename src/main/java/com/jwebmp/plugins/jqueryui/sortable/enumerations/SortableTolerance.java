@@ -7,22 +7,19 @@ package com.jwebmp.plugins.jqueryui.sortable.enumerations;
  * @author GedMarc
  * @since 2015/04/24
  */
-public enum SortableTolerance
-{
+public enum SortableTolerance {
 
-	/**
-	 * The item overlaps the other item by at least 50%.
-	 */
-	Intersect,
-	/**
-	 * The mouse pointer overlaps the other item.
-	 */
-	Pointer;
+    /**
+     * The item overlaps the other item by at least 50%.
+     */
+    Intersect,
+    /**
+     * The mouse pointer overlaps the other item.
+     */
+    Pointer;
 
-	@Override
-	public String toString()
-	{
-		return super.toString()
-		            .toLowerCase();
-	}
+    @Override
+    public String toString() {
+        return super.toString().toLowerCase();
+    }
 }

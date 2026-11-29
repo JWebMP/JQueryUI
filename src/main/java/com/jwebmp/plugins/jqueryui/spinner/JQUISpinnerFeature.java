@@ -14,60 +14,53 @@ import static com.guicedee.modules.services.jsonrepresentation.json.StaticString
  * @since Mar 8, 2015
  */
 public class JQUISpinnerFeature<J extends JQUISpinnerFeature<J>>
-		extends Feature<GlobalFeatures, JQUISpinnerOptions<?>, J>
-{
-	/**
-	 * The component for the spinner
-	 */
-	private final IComponentHierarchyBase<?,?> selectMenu;
-	/**
-	 * The options for the spinner
-	 */
-	private JQUISpinnerOptions<?> options;
+        extends Feature<GlobalFeatures, JQUISpinnerOptions<?>, J> {
+    /**
+     * The component for the spinner
+     */
+    private final IComponentHierarchyBase<?, ?> selectMenu;
+    /**
+     * The options for the spinner
+     */
+    private JQUISpinnerOptions<?> options;
 
-	/**
-	 * Constructs a new slider
-	 *
-	 * @param selectMenu
-	 */
-	public JQUISpinnerFeature(IComponentHierarchyBase<?,?> selectMenu)
-	{
-		super("JWPSelectMenuFeature");
-		this.selectMenu = selectMenu;
-	}
+    /**
+     * Constructs a new slider
+     *
+     * @param selectMenu
+     */
+    public JQUISpinnerFeature(IComponentHierarchyBase<?, ?> selectMenu) {
+        super("JWPSelectMenuFeature");
+        this.selectMenu = selectMenu;
+    }
 
-	@Override
-	public int hashCode()
-	{
-		return super.hashCode();
-	}
+    @Override
+    public int hashCode() {
+        return super.hashCode();
+    }
 
-	@Override
-	public boolean equals(Object o)
-	{
-		return super.equals(o);
-	}
+    @Override
+    public boolean equals(Object o) {
+        return super.equals(o);
+    }
 
-	/**
-	 * Returns the options associated with the Spinner Object
-	 * <p>
-	 *
-	 * @return
-	 */
-	@Override
-	public JQUISpinnerOptions<?> getOptions()
-	{
-		if (options == null)
-		{
-			options = new JQUISpinnerOptions<>();
-		}
-		return options;
-	}
+    /**
+     * Returns the options associated with the Spinner Object
+     * <p>
+     *
+     * @return
+     */
+    @Override
+    public JQUISpinnerOptions<?> getOptions() {
+        if (options == null) {
+            options = new JQUISpinnerOptions<>();
+        }
+        return options;
+    }
 
-	@Override
-	public void assignFunctionsToComponent()
-	{
-		addQuery(selectMenu.asBase()
-		                   .getJQueryID() + "spinner(" + getOptions() + STRING_CLOSING_BRACKET_SEMICOLON + getNewLine());
-	}
+    @Override
+    public void assignFunctionsToComponent() {
+        addQuery(selectMenu.asBase().getJQueryID() + "spinner(" + getOptions() + STRING_CLOSING_BRACKET_SEMICOLON
+                + getNewLine());
+    }
 }

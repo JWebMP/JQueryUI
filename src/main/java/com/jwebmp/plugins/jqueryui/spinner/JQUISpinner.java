@@ -18,24 +18,22 @@ import jakarta.validation.constraints.NotNull;
  * <p>
  * @since Mar 9, 2015
  */
-@ComponentInformation(name = "JQuery UI Spinner",
-                      description = "The Spinner, or number stepper widget, is perfect for handling all " +
-                              "kinds" +
-                              " of numeric input. It allows users to type a value " +
-                              "directly, or " +
-                              "modify an existing value by spinning with the " +
-                              "keyboard, mouse or " +
-                              "scrollwheel. When combined with " +
-                              "Globalize, you can even spin " +
-                              "currencies and dates in a " +
-                              "variety of locales.",
-                      url = "http://jqueryui.com/spinner/",
-                      wikiUrl = "https://github.com/GedMarc/JWebMP-JQueryUIPlugin/wiki")
-
+@ComponentInformation(
+        name = "JQuery UI Spinner",
+        description = "The Spinner, or number stepper widget, is perfect for handling all " + "kinds"
+                + " of numeric input. It allows users to type a value "
+                + "directly, or "
+                + "modify an existing value by spinning with the "
+                + "keyboard, mouse or "
+                + "scrollwheel. When combined with "
+                + "Globalize, you can even spin "
+                + "currencies and dates in a "
+                + "variety of locales.",
+        url = "http://jqueryui.com/spinner/",
+        wikiUrl = "https://github.com/GedMarc/JWebMP-JQueryUIPlugin/wiki")
 public class JQUISpinner<J extends JQUISpinner<J>>
         extends Div<JQUISpinnerChildren, NoAttributes, JQUISpinnerFeatures, JQUISpinnerEvents, J>
-        implements IJQUISpinner
-{
+        implements IJQUISpinner {
     /**
      * The header text for the spinner
      */
@@ -58,8 +56,7 @@ public class JQUISpinner<J extends JQUISpinner<J>>
      * Constructs a new spinner paragraph object
      * <p>
      */
-    public JQUISpinner()
-    {
+    public JQUISpinner() {
         this(null);
     }
 
@@ -69,22 +66,18 @@ public class JQUISpinner<J extends JQUISpinner<J>>
      *
      * @param labelText THe label of the Spinner
      */
-    public JQUISpinner(String labelText)
-    {
+    public JQUISpinner(String labelText) {
         input = new JQUISpinnerInput<>();
         input.addFeature(getFeature());
         input.setID(getID() + "_spinnerInput");
-        if (labelText != null)
-        {
+        if (labelText != null) {
             label = new JQUISpinnerLabel<>(labelText);
             label.setForInputComponent(input);
         }
     }
 
-    public final JQUISpinnerFeature<?> getFeature()
-    {
-        if (feature == null)
-        {
+    public final JQUISpinnerFeature<?> getFeature() {
+        if (feature == null) {
             feature = new JQUISpinnerFeature<>(input);
         }
         return feature;
@@ -99,8 +92,7 @@ public class JQUISpinner<J extends JQUISpinner<J>>
     @SuppressWarnings("unchecked")
     @Override
     @NotNull
-    public J addGlobalization(GlobalizeCultures culture)
-    {
+    public J addGlobalization(GlobalizeCultures culture) {
         getOptions().setCulture(culture);
         return (J) this;
     }
@@ -113,8 +105,7 @@ public class JQUISpinner<J extends JQUISpinner<J>>
      */
     @Override
     @NotNull
-    public JQUISpinnerOptions<?> getOptions()
-    {
+    public JQUISpinnerOptions<?> getOptions() {
         return feature.getOptions();
     }
 
@@ -124,8 +115,7 @@ public class JQUISpinner<J extends JQUISpinner<J>>
      * @return
      */
     @Override
-    public String getHeaderText()
-    {
+    public String getHeaderText() {
         return headerText;
     }
 
@@ -135,8 +125,7 @@ public class JQUISpinner<J extends JQUISpinner<J>>
      * @return
      */
     @Override
-    public JQUISpinnerInput<?, ?> getInput()
-    {
+    public JQUISpinnerInput<?, ?> getInput() {
         return input;
     }
 
@@ -147,10 +136,8 @@ public class JQUISpinner<J extends JQUISpinner<J>>
      * @return
      */
     @Override
-    public JQUISpinnerLabel<?> getLabel()
-    {
-        if (label == null)
-        {
+    public JQUISpinnerLabel<?> getLabel() {
+        if (label == null) {
             label = new JQUISpinnerLabel<>();
         }
         return label;
@@ -166,8 +153,7 @@ public class JQUISpinner<J extends JQUISpinner<J>>
     @SuppressWarnings("unchecked")
     @Override
     @NotNull
-    public J setLabel(JQUISpinnerLabel<?> label)
-    {
+    public J setLabel(JQUISpinnerLabel<?> label) {
         this.label = label;
         return (J) this;
     }
@@ -180,8 +166,7 @@ public class JQUISpinner<J extends JQUISpinner<J>>
      */
     @SuppressWarnings("unchecked")
     @Override
-    public J setInput(JQUISpinnerInput<?, ?> input)
-    {
+    public J setInput(JQUISpinnerInput<?, ?> input) {
         this.input = input;
         return (J) this;
     }
@@ -195,46 +180,38 @@ public class JQUISpinner<J extends JQUISpinner<J>>
     @SuppressWarnings("unchecked")
     @Override
     @NotNull
-    public J setHeaderText(String headerText)
-    {
+    public J setHeaderText(String headerText) {
         this.headerText = headerText;
         return (J) this;
     }
 
     @Override
-    protected StringBuilder renderBeforeTag()
-    {
-        if (getLabel() != null)
-        {
-            return new StringBuilder().append(getCurrentTabIndentString())
-                                      .append(getLabel().toString(true))
-                                      .append(getNewLine());
-        }
-        else
-        {
+    protected StringBuilder renderBeforeTag() {
+        if (getLabel() != null) {
+            return new StringBuilder()
+                    .append(getCurrentTabIndentString())
+                    .append(getLabel().toString(true))
+                    .append(getNewLine());
+        } else {
             return null;
         }
     }
 
     @Override
-    protected void preConfigure()
-    {
-        if (!isConfigured())
-        {
+    protected void preConfigure() {
+        if (!isConfigured()) {
             add(getInput());
         }
         super.preConfigure();
     }
 
     @Override
-    public int hashCode()
-    {
+    public int hashCode() {
         return super.hashCode();
     }
 
     @Override
-    public boolean equals(Object o)
-    {
+    public boolean equals(Object o) {
         return super.equals(o);
     }
 }

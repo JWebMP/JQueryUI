@@ -17,58 +17,49 @@ import jakarta.validation.constraints.NotNull;
  * 		<p>
  * @since Mar 8, 2015
  */
-public class JQUIButtonGroup
-		extends Div<GlobalChildren, NoAttributes, GlobalFeatures, GlobalEvents, JQUIButtonGroup>
-{
+public class JQUIButtonGroup extends Div<GlobalChildren, NoAttributes, GlobalFeatures, GlobalEvents, JQUIButtonGroup> {
 
+    private JQUIButtonGroupFeature<?> groupFeature;
 
-	private JQUIButtonGroupFeature<?> groupFeature;
+    /**
+     *
+     */
+    public JQUIButtonGroup() {
+        addFeature(getGroupFeature());
+    }
 
-	/**
-	 *
-	 */
-	public JQUIButtonGroup()
-	{
-		addFeature(getGroupFeature());
-	}
+    /**
+     * Returns the group feature associated with this button group
+     * <p>
+     *
+     * @return
+     */
+    @NotNull
+    public JQUIButtonGroupFeature<?> getGroupFeature() {
+        if (groupFeature == null) {
+            groupFeature = new JQUIButtonGroupFeature<>(this);
+        }
+        return groupFeature;
+    }
 
-	/**
-	 * Returns the group feature associated with this button group
-	 * <p>
-	 *
-	 * @return
-	 */
-	@NotNull
-	public JQUIButtonGroupFeature<?> getGroupFeature()
-	{
-		if (groupFeature == null)
-		{
-			groupFeature = new JQUIButtonGroupFeature<>(this);
-		}
-		return groupFeature;
-	}
+    /**
+     * Returns the options for this Button Group from the feature
+     * <p>
+     *
+     * @return
+     */
+    @Override
+    public JQUIButtonGroupOptions<?> getOptions() {
+        return getGroupFeature().getOptions();
+    }
 
-	/**
-	 * Returns the options for this Button Group from the feature
-	 * <p>
-	 *
-	 * @return
-	 */
-	@Override
-	public JQUIButtonGroupOptions<?> getOptions()
-	{
-		return getGroupFeature().getOptions();
-	}
+    @Override
+    public int hashCode() {
+        return super.hashCode();
+    }
 
-	@Override
-	public int hashCode()
-	{
-		return super.hashCode();
-	}
-
-	@Override
-	public boolean equals(Object o)
-	{
-		return super.equals(o);
-	}
+    @Override
+    public boolean equals(Object o) {
+        return super.equals(o);
+    }
 }

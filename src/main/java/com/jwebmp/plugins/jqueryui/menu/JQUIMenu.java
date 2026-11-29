@@ -23,90 +23,79 @@ import com.jwebmp.plugins.jqueryui.menu.options.JQUIMenuOptions;
  * 		<p>
  * @since Mar 8, 2015
  */
-@ComponentInformation(name = "JQuery UI Menu",
-		description = "A menu with the default configuration, disabled items and nested menus. A " +
-		              "list is transformed, adding theming, mouse and keyboard " +
-		              "navigation" +
-		              " " +
-		              "support. Try to tab to the menu then use the " +
-		              "cursor keys to " +
-		              "navigate" +
-		              ".",
-		url = "http://jqueryui.com/menu/",
-		wikiUrl = "https://github.com/GedMarc/JWebMP-JQueryUIPlugin/wiki")
-public class JQUIMenu<J extends JQUIMenu<J>>
-		extends List<JQUIMenuChildren, NoAttributes, JQUIMenuEvents, J>
-		implements IJQUIMenu
-{
-	private Orientation orientation;
-	private JQUIMenuFeature<?> feature;
+@ComponentInformation(
+        name = "JQuery UI Menu",
+        description = "A menu with the default configuration, disabled items and nested menus. A "
+                + "list is transformed, adding theming, mouse and keyboard "
+                + "navigation"
+                + " "
+                + "support. Try to tab to the menu then use the "
+                + "cursor keys to "
+                + "navigate"
+                + ".",
+        url = "http://jqueryui.com/menu/",
+        wikiUrl = "https://github.com/GedMarc/JWebMP-JQueryUIPlugin/wiki")
+public class JQUIMenu<J extends JQUIMenu<J>> extends List<JQUIMenuChildren, NoAttributes, JQUIMenuEvents, J>
+        implements IJQUIMenu {
+    private Orientation orientation;
+    private JQUIMenuFeature<?> feature;
 
-	/**
-	 * Creates an ordered list
-	 *
-	 * @param orientation
-	 */
-	public JQUIMenu(Orientation orientation)
-	{
-		this.orientation = orientation;
-		addFeature(getFeature());
+    /**
+     * Creates an ordered list
+     *
+     * @param orientation
+     */
+    public JQUIMenu(Orientation orientation) {
+        this.orientation = orientation;
+        addFeature(getFeature());
+    }
 
-	}
+    /**
+     * Returns an instance of this feature
+     * <p>
+     *
+     * @return
+     */
+    public final JQUIMenuFeature<?> getFeature() {
+        if (feature == null) {
+            feature = new JQUIMenuFeature<>(this);
+        }
+        return feature;
+    }
 
-	/**
-	 * Returns an instance of this feature
-	 * <p>
-	 *
-	 * @return
-	 */
-	public final JQUIMenuFeature<?> getFeature()
-	{
-		if (feature == null)
-		{
-			feature = new JQUIMenuFeature<>(this);
-		}
-		return feature;
-	}
+    /**
+     * Gets the options of the menu
+     *
+     * @return
+     */
+    @Override
+    public JQUIMenuOptions<?> getOptions() {
+        return getFeature().getOptions();
+    }
 
-	/**
-	 * Gets the options of the menu
-	 *
-	 * @return
-	 */
-	@Override
-	public JQUIMenuOptions<?> getOptions()
-	{
-		return getFeature().getOptions();
-	}
+    /**
+     * Returns a cleaner view of this object
+     *
+     * @return
+     */
+    public IJQUIMenu asMe() {
+        return this;
+    }
 
-	/**
-	 * Returns a cleaner view of this object
-	 *
-	 * @return
-	 */
-	public IJQUIMenu asMe()
-	{
-		return this;
-	}
+    public Orientation getOrientation() {
+        if (orientation == null) {
+            orientation = Orientation.HORIZONTAL;
+        }
+        return orientation;
+    }
 
-	public Orientation getOrientation()
-	{
-		if (orientation == null)
-		{
-			orientation = Orientation.HORIZONTAL;
-		}
-		return orientation;
-	}
+    @Override
+    public int hashCode() {
+        return super.hashCode();
+    }
 
-	@Override
-	public int hashCode()
-	{
-		return super.hashCode();
-	}
-
-	@Override
-	public boolean equals(Object o)
-	{
-		return super.equals(o);
-	}
+    @Override
+    public boolean equals(Object o) {
+        return super.equals(o);
+    }
 }

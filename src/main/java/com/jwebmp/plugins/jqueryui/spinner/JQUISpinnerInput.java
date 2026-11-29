@@ -10,16 +10,12 @@ import com.jwebmp.plugins.jqueryui.spinner.interfaces.JQUISpinnerChildren;
  * @since 28 Feb 2017
  */
 public class JQUISpinnerInput<J extends JQUISpinnerInput<J, A>, A extends Enum<?> & AttributeDefinitions>
-		extends Input<A, J>
-		implements JQUISpinnerChildren
-{
+        extends Input<A, J> implements JQUISpinnerChildren {
 
-
-	/**
-	 * The spinner input
-	 */
-	public JQUISpinnerInput()
-	{
-		//Nothing Needed
-	}
+    /**
+     * The spinner input
+     */
+    public JQUISpinnerInput() {
+        // Nothing Needed
+    }
 }

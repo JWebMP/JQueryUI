@@ -15,50 +15,42 @@ import static com.guicedee.modules.services.jsonrepresentation.json.StaticString
  * @since Mar 8, 2015
  */
 public class JQUIProgressBarFeature<J extends JQUIProgressBarFeature<J>>
-		extends Feature<GlobalFeatures, JQUIProgressBarOptions<?>, J>
-{
+        extends Feature<GlobalFeatures, JQUIProgressBarOptions<?>, J> {
 
+    private final JQUIProgressBar<?> progressBar;
+    private JQUIProgressBarOptions<?> options;
 
-	private final JQUIProgressBar<?> progressBar;
-	private JQUIProgressBarOptions<?> options;
+    /**
+     * Constructs a new progress bar
+     *
+     * @param progressBar
+     */
+    public JQUIProgressBarFeature(JQUIProgressBar<?> progressBar) {
+        super("JWProgressBarFeature");
+        this.progressBar = progressBar;
+    }
 
-	/**
-	 * Constructs a new progress bar
-	 *
-	 * @param progressBar
-	 */
-	public JQUIProgressBarFeature(JQUIProgressBar<?> progressBar)
-	{
-		super("JWProgressBarFeature");
-		this.progressBar = progressBar;
-	}
+    @Override
+    public int hashCode() {
+        return super.hashCode();
+    }
 
-	@Override
-	public int hashCode()
-	{
-		return super.hashCode();
-	}
+    @Override
+    public boolean equals(Object o) {
+        return super.equals(o);
+    }
 
-	@Override
-	public boolean equals(Object o)
-	{
-		return super.equals(o);
-	}
+    @Override
+    @NotNull
+    public JQUIProgressBarOptions<?> getOptions() {
+        if (options == null) {
+            options = new JQUIProgressBarOptions<>();
+        }
+        return options;
+    }
 
-	@Override
-	@NotNull
-	public JQUIProgressBarOptions<?> getOptions()
-	{
-		if (options == null)
-		{
-			options = new JQUIProgressBarOptions<>();
-		}
-		return options;
-	}
-
-	@Override
-	public void assignFunctionsToComponent()
-	{
-		addQuery(progressBar.getJQueryID() + "progressbar(" + getOptions() + STRING_CLOSING_BRACKET_SEMICOLON);
-	}
+    @Override
+    public void assignFunctionsToComponent() {
+        addQuery(progressBar.getJQueryID() + "progressbar(" + getOptions() + STRING_CLOSING_BRACKET_SEMICOLON);
+    }
 }

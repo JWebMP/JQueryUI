@@ -13,78 +13,70 @@ import com.jwebmp.plugins.jqueryui.sortable.options.JQUISortableOptions;
  * @author GedMarc
  * @since 20150807
  */
-@ComponentInformation(name = "JQuery UI Sortable",
-		description = "The jQuery UI Slider plugin makes selected elements into sliders. " +
-		              "There" +
-		              " are various options such as multiple handles and " +
-		              "ranges. The " +
-		              "handle can be moved with the mouse or the " +
-		              "arrow" +
-		              " keys.",
-		url = "http://jqueryui.com/sortable/",
-		wikiUrl = "https://github.com/GedMarc/JWebMP-JQueryUIPlugin/wiki")
+@ComponentInformation(
+        name = "JQuery UI Sortable",
+        description = "The jQuery UI Slider plugin makes selected elements into sliders. " + "There"
+                + " are various options such as multiple handles and "
+                + "ranges. The "
+                + "handle can be moved with the mouse or the "
+                + "arrow"
+                + " keys.",
+        url = "http://jqueryui.com/sortable/",
+        wikiUrl = "https://github.com/GedMarc/JWebMP-JQueryUIPlugin/wiki")
 public class JQUISortable<J extends JQUISortable<J>>
-		extends Div<JQUISortableChildren, NoAttributes, JQUISortableFeatures, JQUISortableEvents, J>
-		implements IJQUISortable
-{
-	/**
-	 * The sortable feature
-	 */
-	private JQUISortableFeature<?> feature;
+        extends Div<JQUISortableChildren, NoAttributes, JQUISortableFeatures, JQUISortableEvents, J>
+        implements IJQUISortable {
+    /**
+     * The sortable feature
+     */
+    private JQUISortableFeature<?> feature;
 
-	/**
-	 * Constructs a new Selectable Ordered List
-	 */
-	public JQUISortable()
-	{
-		setTag("ul");
-		addFeature(getFeature());
-	}
+    /**
+     * Constructs a new Selectable Ordered List
+     */
+    public JQUISortable() {
+        setTag("ul");
+        addFeature(getFeature());
+    }
 
-	/**
-	 * Returns the feature associated with the sortable feature
-	 *
-	 * @return
-	 */
-	public final JQUISortableFeature<?> getFeature()
-	{
-		if (feature == null)
-		{
-			feature = new JQUISortableFeature<>(this);
-		}
-		return feature;
-	}
+    /**
+     * Returns the feature associated with the sortable feature
+     *
+     * @return
+     */
+    public final JQUISortableFeature<?> getFeature() {
+        if (feature == null) {
+            feature = new JQUISortableFeature<>(this);
+        }
+        return feature;
+    }
 
-	/**
-	 * Returns the sortable options
-	 *
-	 * @return
-	 */
-	@Override
-	public JQUISortableOptions<?> getOptions()
-	{
-		return getFeature().getOptions();
-	}
+    /**
+     * Returns the sortable options
+     *
+     * @return
+     */
+    @Override
+    public JQUISortableOptions<?> getOptions() {
+        return getFeature().getOptions();
+    }
 
-	/**
-	 * Returns a neater view
-	 *
-	 * @return
-	 */
-	public IJQUISortable asMe()
-	{
-		return this;
-	}
+    /**
+     * Returns a neater view
+     *
+     * @return
+     */
+    public IJQUISortable asMe() {
+        return this;
+    }
 
-	@Override
-	public int hashCode()
-	{
-		return super.hashCode();
-	}
+    @Override
+    public int hashCode() {
+        return super.hashCode();
+    }
 
-	@Override
-	public boolean equals(Object o)
-	{
-		return super.equals(o);
-	}
+    @Override
+    public boolean equals(Object o) {
+        return super.equals(o);
+    }
 }

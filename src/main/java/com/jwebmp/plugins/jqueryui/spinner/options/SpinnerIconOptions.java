@@ -16,73 +16,67 @@ import jakarta.validation.constraints.NotNull;
  * 		<p>
  * @since Mar 9, 2015
  */
-public class SpinnerIconOptions<J extends SpinnerIconOptions<J>>
-		extends JavaScriptPart<J>
-{
-	/**
-	 * Icons to use for the button, matching an icon defined by the jQuery UI CSS Framework.<p>
-	 * <p>
-	 * button (string, default: "ui-icon-triangle-1-s")
-	 */
-	private String up;
-	/**
-	 * Icons to use for the button, matching an icon defined by the jQuery UI CSS Framework.<p>
-	 * <p>
-	 * button (string, default: "ui-icon-triangle-1-s")
-	 */
-	private String down;
+public class SpinnerIconOptions<J extends SpinnerIconOptions<J>> extends JavaScriptPart<J> {
+    /**
+     * Icons to use for the button, matching an icon defined by the jQuery UI CSS Framework.<p>
+     * <p>
+     * button (string, default: "ui-icon-triangle-1-s")
+     */
+    private String up;
+    /**
+     * Icons to use for the button, matching an icon defined by the jQuery UI CSS Framework.<p>
+     * <p>
+     * button (string, default: "ui-icon-triangle-1-s")
+     */
+    private String down;
 
-	/**
-	 * Icons to use for the button, matching an icon defined by the jQuery UI CSS Framework.<p>
-	 * <p>
-	 * button (string, default: "ui-icon-triangle-1-s")
-	 *
-	 * @return Returns the up icon class
-	 */
-	public String getUp()
-	{
-		return up;
-	}
+    /**
+     * Icons to use for the button, matching an icon defined by the jQuery UI CSS Framework.<p>
+     * <p>
+     * button (string, default: "ui-icon-triangle-1-s")
+     *
+     * @return Returns the up icon class
+     */
+    public String getUp() {
+        return up;
+    }
 
-	/**
-	 * Icons to use for the button, matching an icon defined by the jQuery UI CSS Framework.<p>
-	 * <p>
-	 * button (string, default: "ui-icon-triangle-1-s")
-	 *
-	 * @param up
-	 */
-	@SuppressWarnings("unchecked")
-	@NotNull
-	public J setUp(String up)
-	{
-		this.up = up;
-		return (J) this;
-	}
+    /**
+     * Icons to use for the button, matching an icon defined by the jQuery UI CSS Framework.<p>
+     * <p>
+     * button (string, default: "ui-icon-triangle-1-s")
+     *
+     * @param up
+     */
+    @SuppressWarnings("unchecked")
+    @NotNull
+    public J setUp(String up) {
+        this.up = up;
+        return (J) this;
+    }
 
-	/**
-	 * Icons to use for the button, matching an icon defined by the jQuery UI CSS Framework.<p>
-	 * <p>
-	 * button (string, default: "ui-icon-triangle-1-s")
-	 *
-	 * @return
-	 */
-	public String getDown()
-	{
-		return down;
-	}
+    /**
+     * Icons to use for the button, matching an icon defined by the jQuery UI CSS Framework.<p>
+     * <p>
+     * button (string, default: "ui-icon-triangle-1-s")
+     *
+     * @return
+     */
+    public String getDown() {
+        return down;
+    }
 
-	/**
-	 * Icons to use for the button, matching an icon defined by the jQuery UI CSS Framework.<p>
-	 * <p>
-	 * button (string, default: "ui-icon-triangle-1-s")
-	 *
-	 * @param down
-	 */
-	@SuppressWarnings("unchecked")
-	@NotNull
-	public J setDown(String down)
-	{
-		this.down = down;
-		return (J) this;
-	}
+    /**
+     * Icons to use for the button, matching an icon defined by the jQuery UI CSS Framework.<p>
+     * <p>
+     * button (string, default: "ui-icon-triangle-1-s")
+     *
+     * @param down
+     */
+    @SuppressWarnings("unchecked")
+    @NotNull
+    public J setDown(String down) {
+        this.down = down;
+        return (J) this;
+    }
 }

@@ -10,39 +10,30 @@ import com.jwebmp.plugins.jqueryui.autocomplete.interfaces.JQUIAutoCompleteChild
  * @author GedMarc
  * @since 27 Feb 2017
  */
-public class JQUIAutoCompleteLabel<J extends JQUIAutoCompleteLabel<J>>
-		extends Label<J>
-		implements JQUIAutoCompleteChildren
-{
+public class JQUIAutoCompleteLabel<J extends JQUIAutoCompleteLabel<J>> extends Label<J>
+        implements JQUIAutoCompleteChildren {
 
+    /**
+     * A new label
+     */
+    public JQUIAutoCompleteLabel() {}
 
-	/**
-	 * A new label
-	 */
-	public JQUIAutoCompleteLabel()
-	{
+    /**
+     * A new label
+     *
+     * @param label
+     */
+    public JQUIAutoCompleteLabel(String label) {
+        super(label);
+    }
 
-	}
-
-	/**
-	 * A new label
-	 *
-	 * @param label
-	 */
-	public JQUIAutoCompleteLabel(String label)
-	{
-		super(label);
-	}
-
-	/**
-	 * A new label
-	 *
-	 * @param label
-	 * @param forInputComponent
-	 */
-	public JQUIAutoCompleteLabel(String label, Input forInputComponent)
-	{
-		super(label, forInputComponent);
-	}
-
+    /**
+     * A new label
+     *
+     * @param label
+     * @param forInputComponent
+     */
+    public JQUIAutoCompleteLabel(String label, Input forInputComponent) {
+        super(label, forInputComponent);
+    }
 }

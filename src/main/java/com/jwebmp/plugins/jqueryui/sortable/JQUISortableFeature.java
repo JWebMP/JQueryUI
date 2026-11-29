@@ -15,55 +15,48 @@ import static com.guicedee.modules.services.jsonrepresentation.json.StaticString
  * @since Mar 8, 2015
  */
 public class JQUISortableFeature<J extends JQUISortableFeature<J>>
-		extends Feature<GlobalFeatures, JQUISortableOptions<?>, J>
-{
-	/**
-	 * The sortable linked component
-	 */
-	private final IComponentHierarchyBase<?, ?> selectMenu;
-	/**
-	 * The options for the sortablke feature
-	 */
-	private JQUISortableOptions<?> options;
-	
-	/**
-	 * Constructs a new slider
-	 *
-	 * @param selectMenu
-	 */
-	public JQUISortableFeature(IComponentHierarchyBase<?, ?> selectMenu)
-	{
-		super("JWSortableFeature");
-		this.selectMenu = selectMenu;
-		setComponent(selectMenu);
-	}
-	
-	@Override
-	public int hashCode()
-	{
-		return super.hashCode();
-	}
-	
-	@Override
-	public boolean equals(Object o)
-	{
-		return super.equals(o);
-	}
-	
-	@Override
-	public JQUISortableOptions<?> getOptions()
-	{
-		if (options == null)
-		{
-			options = new JQUISortableOptions<>();
-		}
-		return options;
-	}
-	
-	@Override
-	public void assignFunctionsToComponent()
-	{
-		addQuery(selectMenu.asBase()
-		                   .getJQueryID() + "sortable(" + getOptions() + STRING_CLOSING_BRACKET_SEMICOLON + getNewLine());
-	}
+        extends Feature<GlobalFeatures, JQUISortableOptions<?>, J> {
+    /**
+     * The sortable linked component
+     */
+    private final IComponentHierarchyBase<?, ?> selectMenu;
+    /**
+     * The options for the sortablke feature
+     */
+    private JQUISortableOptions<?> options;
+
+    /**
+     * Constructs a new slider
+     *
+     * @param selectMenu
+     */
+    public JQUISortableFeature(IComponentHierarchyBase<?, ?> selectMenu) {
+        super("JWSortableFeature");
+        this.selectMenu = selectMenu;
+        setComponent(selectMenu);
+    }
+
+    @Override
+    public int hashCode() {
+        return super.hashCode();
+    }
+
+    @Override
+    public boolean equals(Object o) {
+        return super.equals(o);
+    }
+
+    @Override
+    public JQUISortableOptions<?> getOptions() {
+        if (options == null) {
+            options = new JQUISortableOptions<>();
+        }
+        return options;
+    }
+
+    @Override
+    public void assignFunctionsToComponent() {
+        addQuery(selectMenu.asBase().getJQueryID() + "sortable(" + getOptions() + STRING_CLOSING_BRACKET_SEMICOLON
+                + getNewLine());
+    }
 }

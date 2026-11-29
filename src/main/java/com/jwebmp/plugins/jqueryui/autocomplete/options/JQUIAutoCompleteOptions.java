@@ -20,9 +20,7 @@ import java.util.List;
  * <p>
  * @since Mar 8, 2015
  */
-public class JQUIAutoCompleteOptions<J extends JQUIAutoCompleteOptions<J>>
-        extends JavaScriptPart<J>
-{
+public class JQUIAutoCompleteOptions<J extends JQUIAutoCompleteOptions<J>> extends JavaScriptPart<J> {
     /**
      * appendTo Type: Selector Default: null
      * <p>
@@ -126,6 +124,7 @@ public class JQUIAutoCompleteOptions<J extends JQUIAutoCompleteOptions<J>>
      * $( ".selector" ).autocomplete({ position: { my : "right top", at: "right bottom" } });
      */
     private PositionOptions<?> positionOptions;
+
     @JsonIgnore
     private boolean ajax;
     /**
@@ -143,9 +142,8 @@ public class JQUIAutoCompleteOptions<J extends JQUIAutoCompleteOptions<J>>
      * Constructs a new Auto Complete Options Array
      * <p>
      */
-    public JQUIAutoCompleteOptions()
-    {
-        //Nothing needed
+    public JQUIAutoCompleteOptions() {
+        // Nothing needed
     }
 
     /**
@@ -159,8 +157,7 @@ public class JQUIAutoCompleteOptions<J extends JQUIAutoCompleteOptions<J>>
      *
      * @return
      */
-    public String getAppendTo()
-    {
+    public String getAppendTo() {
         return appendTo;
     }
 
@@ -178,8 +175,7 @@ public class JQUIAutoCompleteOptions<J extends JQUIAutoCompleteOptions<J>>
      */
     @SuppressWarnings("unchecked")
     @NotNull
-    public J setAppendTo(String appendTo)
-    {
+    public J setAppendTo(String appendTo) {
         this.appendTo = appendTo;
         return (J) this;
     }
@@ -198,8 +194,7 @@ public class JQUIAutoCompleteOptions<J extends JQUIAutoCompleteOptions<J>>
      */
     @SuppressWarnings("unchecked")
     @NotNull
-    public J setAppendTo(ComponentHierarchyBase appendTo)
-    {
+    public J setAppendTo(ComponentHierarchyBase appendTo) {
         this.appendTo = appendTo.getID(true);
         return (J) this;
     }
@@ -211,8 +206,7 @@ public class JQUIAutoCompleteOptions<J extends JQUIAutoCompleteOptions<J>>
      * @param category
      * @return
      */
-    public AutoCompleteEntries<?> addOption(String label, String category)
-    {
+    public AutoCompleteEntries<?> addOption(String label, String category) {
         return addOption(label, label, category);
     }
 
@@ -224,8 +218,7 @@ public class JQUIAutoCompleteOptions<J extends JQUIAutoCompleteOptions<J>>
      * @param category
      * @return
      */
-    public AutoCompleteEntries<?> addOption(String label, String value, String category)
-    {
+    public AutoCompleteEntries<?> addOption(String label, String value, String category) {
         AutoCompleteEntries<?> entry = new AutoCompleteEntries<>(label, value, category);
         getSource().add(entry);
         return entry;
@@ -244,10 +237,8 @@ public class JQUIAutoCompleteOptions<J extends JQUIAutoCompleteOptions<J>>
      * @return
      */
     @NotNull
-    public List<AutoCompleteEntries<?>> getSource()
-    {
-        if (source == null)
-        {
+    public List<AutoCompleteEntries<?>> getSource() {
+        if (source == null) {
             source = new ArrayList<>();
         }
         return source;
@@ -260,8 +251,7 @@ public class JQUIAutoCompleteOptions<J extends JQUIAutoCompleteOptions<J>>
      */
     @SuppressWarnings("unchecked")
     @NotNull
-    public J setSource(List<AutoCompleteEntries<?>> source)
-    {
+    public J setSource(List<AutoCompleteEntries<?>> source) {
         this.source = source;
         return (J) this;
     }
@@ -272,8 +262,7 @@ public class JQUIAutoCompleteOptions<J extends JQUIAutoCompleteOptions<J>>
      * @param label
      * @return
      */
-    public AutoCompleteEntries<?> addOption(String label)
-    {
+    public AutoCompleteEntries<?> addOption(String label) {
         return addOption(label, null, null);
     }
 
@@ -282,8 +271,7 @@ public class JQUIAutoCompleteOptions<J extends JQUIAutoCompleteOptions<J>>
      *
      * @return
      */
-    public Boolean getAutoFocus()
-    {
+    public Boolean getAutoFocus() {
         return autoFocus;
     }
 
@@ -294,8 +282,7 @@ public class JQUIAutoCompleteOptions<J extends JQUIAutoCompleteOptions<J>>
      */
     @SuppressWarnings("unchecked")
     @NotNull
-    public J setAutoFocus(Boolean autoFocus)
-    {
+    public J setAutoFocus(Boolean autoFocus) {
         this.autoFocus = autoFocus;
         return (J) this;
     }
@@ -305,8 +292,7 @@ public class JQUIAutoCompleteOptions<J extends JQUIAutoCompleteOptions<J>>
      *
      * @return
      */
-    public Integer getMinLength()
-    {
+    public Integer getMinLength() {
         return minLength;
     }
 
@@ -317,8 +303,7 @@ public class JQUIAutoCompleteOptions<J extends JQUIAutoCompleteOptions<J>>
      */
     @SuppressWarnings("unchecked")
     @NotNull
-    public J setMinLength(Integer minLength)
-    {
+    public J setMinLength(Integer minLength) {
         this.minLength = minLength;
         return (J) this;
     }
@@ -328,8 +313,7 @@ public class JQUIAutoCompleteOptions<J extends JQUIAutoCompleteOptions<J>>
      *
      * @return
      */
-    public Integer getDelay()
-    {
+    public Integer getDelay() {
         return delay;
     }
 
@@ -340,8 +324,7 @@ public class JQUIAutoCompleteOptions<J extends JQUIAutoCompleteOptions<J>>
      */
     @SuppressWarnings("unchecked")
     @NotNull
-    public J setDelay(Integer delay)
-    {
+    public J setDelay(Integer delay) {
         this.delay = delay;
         return (J) this;
     }
@@ -353,19 +336,13 @@ public class JQUIAutoCompleteOptions<J extends JQUIAutoCompleteOptions<J>>
      */
     @JsonProperty("source")
     @JsonRawValue
-    private String getSourceUrl()
-    {
-        if (isAjax())
-        {
+    private String getSourceUrl() {
+        if (isAjax()) {
             return "jqueryUiAutoComplete";
-        }
-        else
-        {
+        } else {
             AutoCompleteEntrySet<?> set = new AutoCompleteEntrySet<>();
-            set.getSource()
-               .clear();
-            set.getSource()
-               .addAll(getSource());
+            set.getSource().clear();
+            set.getSource().addAll(getSource());
             return set.toString();
         }
     }
@@ -375,8 +352,7 @@ public class JQUIAutoCompleteOptions<J extends JQUIAutoCompleteOptions<J>>
      *
      * @return
      */
-    public boolean isAjax()
-    {
+    public boolean isAjax() {
         return ajax;
     }
 
@@ -385,8 +361,7 @@ public class JQUIAutoCompleteOptions<J extends JQUIAutoCompleteOptions<J>>
      *
      * @return
      */
-    public Boolean getDisabled()
-    {
+    public Boolean getDisabled() {
         return disabled;
     }
 
@@ -397,8 +372,7 @@ public class JQUIAutoCompleteOptions<J extends JQUIAutoCompleteOptions<J>>
      */
     @SuppressWarnings("unchecked")
     @NotNull
-    public J setDisabled(Boolean disabled)
-    {
+    public J setDisabled(Boolean disabled) {
         this.disabled = disabled;
         return (J) this;
     }
@@ -408,8 +382,7 @@ public class JQUIAutoCompleteOptions<J extends JQUIAutoCompleteOptions<J>>
      *
      * @return
      */
-    public PositionOptions<?> getPositionOptions()
-    {
+    public PositionOptions<?> getPositionOptions() {
         return positionOptions;
     }
 
@@ -420,8 +393,7 @@ public class JQUIAutoCompleteOptions<J extends JQUIAutoCompleteOptions<J>>
      */
     @SuppressWarnings("unchecked")
     @NotNull
-    public J setPositionOptions(PositionOptions<?> positionOptions)
-    {
+    public J setPositionOptions(PositionOptions<?> positionOptions) {
         this.positionOptions = positionOptions;
         return (J) this;
     }
@@ -434,8 +406,7 @@ public class JQUIAutoCompleteOptions<J extends JQUIAutoCompleteOptions<J>>
      */
     @SuppressWarnings("unchecked")
     @NotNull
-    public J setAjax(boolean ajax, JQUIAutoComplete<?> accordion)
-    {
+    public J setAjax(boolean ajax, JQUIAutoComplete<?> accordion) {
         this.ajax = ajax;
         autoComplete = accordion;
         return (J) this;
@@ -446,8 +417,7 @@ public class JQUIAutoCompleteOptions<J extends JQUIAutoCompleteOptions<J>>
      *
      * @return
      */
-    public JQUIAutoComplete<?> getAutoComplete()
-    {
+    public JQUIAutoComplete<?> getAutoComplete() {
         return autoComplete;
     }
 
@@ -458,10 +428,8 @@ public class JQUIAutoCompleteOptions<J extends JQUIAutoCompleteOptions<J>>
      */
     @SuppressWarnings("unchecked")
     @NotNull
-    public J setAutoComplete(JQUIAutoComplete<?> autoComplete)
-    {
+    public J setAutoComplete(JQUIAutoComplete<?> autoComplete) {
         this.autoComplete = autoComplete;
         return (J) this;
     }
-
 }

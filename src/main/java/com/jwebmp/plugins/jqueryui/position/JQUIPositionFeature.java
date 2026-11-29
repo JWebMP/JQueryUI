@@ -17,32 +17,28 @@ import static com.guicedee.modules.services.jsonrepresentation.json.StaticString
  * @since Forever
  */
 public class JQUIPositionFeature<J extends JQUIPositionFeature<J>>
-		extends Feature<GlobalFeatures, JavaScriptPart<?>, J>
-{
-	private final PositionOptions<?> positionOptions;
+        extends Feature<GlobalFeatures, JavaScriptPart<?>, J> {
+    private final PositionOptions<?> positionOptions;
 
-	public JQUIPositionFeature(IComponentHierarchyBase<?,?> positionComponent, PositionOptions<?> positionOptions)
-	{
-		super("JWPosition");
-		setComponent(positionComponent);
-		this.positionOptions = positionOptions;
-	}
+    public JQUIPositionFeature(IComponentHierarchyBase<?, ?> positionComponent, PositionOptions<?> positionOptions) {
+        super("JWPosition");
+        setComponent(positionComponent);
+        this.positionOptions = positionOptions;
+    }
 
-	@Override
-	public int hashCode()
-	{
-		return super.hashCode();
-	}
+    @Override
+    public int hashCode() {
+        return super.hashCode();
+    }
 
-	@Override
-	public boolean equals(Object o)
-	{
-		return super.equals(o);
-	}
+    @Override
+    public boolean equals(Object o) {
+        return super.equals(o);
+    }
 
-	@Override
-	public void assignFunctionsToComponent()
-	{
-		addQuery(getComponent().asBase().getJQueryID() + "position(" + positionOptions.toString() + STRING_CLOSING_BRACKET_SEMICOLON);
-	}
+    @Override
+    public void assignFunctionsToComponent() {
+        addQuery(getComponent().asBase().getJQueryID() + "position(" + positionOptions.toString()
+                + STRING_CLOSING_BRACKET_SEMICOLON);
+    }
 }

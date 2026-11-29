@@ -8,12 +8,9 @@ import com.jwebmp.plugins.jqueryui.progressbar.interfaces.JQUIProgressBarEvents;
  * @author GedMarc
  * @since 27 Feb 2017
  */
-public abstract class CompleteEvent<J extends CompleteEvent<J>>
-		extends CompleteAdapter<J>
-		implements JQUIProgressBarEvents<J>
-{
-	public CompleteEvent(Component component)
-	{
-		super(component);
-	}
+public abstract class CompleteEvent<J extends CompleteEvent<J>> extends CompleteAdapter<J>
+        implements JQUIProgressBarEvents<J> {
+    public CompleteEvent(Component component) {
+        super(component);
+    }
 }

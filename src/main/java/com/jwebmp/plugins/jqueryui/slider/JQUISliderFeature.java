@@ -13,54 +13,47 @@ import static com.guicedee.modules.services.jsonrepresentation.json.StaticString
  * @since Mar 8, 2015
  */
 public class JQUISliderFeature<J extends JQUISliderFeature<J>>
-		extends Feature<GlobalFeatures, JQUISliderOptions<?>, J>
-{
-	/**
-	 * The actual slider for the menu
-	 */
-	private final JQUISlider<?> selectMenu;
-	/**
-	 * The options for the select menu
-	 */
-	private JQUISliderOptions<?> options;
+        extends Feature<GlobalFeatures, JQUISliderOptions<?>, J> {
+    /**
+     * The actual slider for the menu
+     */
+    private final JQUISlider<?> selectMenu;
+    /**
+     * The options for the select menu
+     */
+    private JQUISliderOptions<?> options;
 
-	/**
-	 * Constructs a new slider
-	 *
-	 * @param selectMenu
-	 */
-	public JQUISliderFeature(JQUISlider<?> selectMenu)
-	{
-		super("JWPSelectMenuFeature");
-		this.selectMenu = selectMenu;
-		setComponent(selectMenu);
-	}
+    /**
+     * Constructs a new slider
+     *
+     * @param selectMenu
+     */
+    public JQUISliderFeature(JQUISlider<?> selectMenu) {
+        super("JWPSelectMenuFeature");
+        this.selectMenu = selectMenu;
+        setComponent(selectMenu);
+    }
 
-	@Override
-	public int hashCode()
-	{
-		return super.hashCode();
-	}
+    @Override
+    public int hashCode() {
+        return super.hashCode();
+    }
 
-	@Override
-	public boolean equals(Object o)
-	{
-		return super.equals(o);
-	}
+    @Override
+    public boolean equals(Object o) {
+        return super.equals(o);
+    }
 
-	@Override
-	public JQUISliderOptions<?> getOptions()
-	{
-		if (options == null)
-		{
-			options = new JQUISliderOptions<>();
-		}
-		return options;
-	}
+    @Override
+    public JQUISliderOptions<?> getOptions() {
+        if (options == null) {
+            options = new JQUISliderOptions<>();
+        }
+        return options;
+    }
 
-	@Override
-	public void assignFunctionsToComponent()
-	{
-		addQuery(selectMenu.getJQueryID() + "slider(" + getOptions() + STRING_CLOSING_BRACKET_SEMICOLON);
-	}
+    @Override
+    public void assignFunctionsToComponent() {
+        addQuery(selectMenu.getJQueryID() + "slider(" + getOptions() + STRING_CLOSING_BRACKET_SEMICOLON);
+    }
 }

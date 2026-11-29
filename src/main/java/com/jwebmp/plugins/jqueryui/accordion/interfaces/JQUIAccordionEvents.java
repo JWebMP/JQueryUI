@@ -7,8 +7,4 @@ import com.jwebmp.core.base.html.interfaces.events.GlobalEvents;
  *
  * @author GedMarc
  */
-public interface JQUIAccordionEvents<J extends JQUIAccordionEvents<J>>
-		extends GlobalEvents<J>
-{
-
-}
+public interface JQUIAccordionEvents<J extends JQUIAccordionEvents<J>> extends GlobalEvents<J> {}

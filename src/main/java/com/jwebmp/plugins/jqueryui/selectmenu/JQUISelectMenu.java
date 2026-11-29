@@ -20,80 +20,72 @@ import com.jwebmp.plugins.jqueryui.selectmenu.options.JQUISelectMenuOptions;
  * 		<p>
  * @since Mar 9, 2015
  */
-@ComponentInformation(name = "JQuery UI Select Menu",
-		description = "Enable a DOM element (or group of elements) to be selectable. Draw " +
-		              "a" +
-		              " box with your cursor to select items. Hold down the Ctrl key" +
-		              " to make multiple " +
-		              "non-adjacent " +
-		              "selections" +
-		              ".",
-		url = "http://jqueryui.com/selectmenu/",
-		wikiUrl = "https://github.com/GedMarc/JWebMP-JQueryUIPlugin/wiki")
+@ComponentInformation(
+        name = "JQuery UI Select Menu",
+        description = "Enable a DOM element (or group of elements) to be selectable. Draw " + "a"
+                + " box with your cursor to select items. Hold down the Ctrl key"
+                + " to make multiple "
+                + "non-adjacent "
+                + "selections"
+                + ".",
+        url = "http://jqueryui.com/selectmenu/",
+        wikiUrl = "https://github.com/GedMarc/JWebMP-JQueryUIPlugin/wiki")
 public class JQUISelectMenu<J extends JQUISelectMenu<J>>
-		extends Div<JQUISelectMenuChildren, NoAttributes, JQUISelectMenuFeatures, JQUISelectMenuEvents, J>
-		implements IJQUISelectMenu
-{
-	/**
-	 * The select menu feature
-	 */
-	private JQUISelectMenuFeature<?> feature;
+        extends Div<JQUISelectMenuChildren, NoAttributes, JQUISelectMenuFeatures, JQUISelectMenuEvents, J>
+        implements IJQUISelectMenu {
+    /**
+     * The select menu feature
+     */
+    private JQUISelectMenuFeature<?> feature;
 
-	/**
-	 * Constructs a new select menu
-	 */
-	public JQUISelectMenu()
-	{
-		super(ComponentTypes.Select);
-		addFeature(getFeature());
-	}
+    /**
+     * Constructs a new select menu
+     */
+    public JQUISelectMenu() {
+        super(ComponentTypes.Select);
+        addFeature(getFeature());
+    }
 
-	/**
-	 * Returns the select menu feature
-	 * <p>
-	 *
-	 * @return
-	 */
-	public final JQUISelectMenuFeature<?> getFeature()
-	{
-		if (feature == null)
-		{
-			feature = new JQUISelectMenuFeature<>(this);
-		}
-		return feature;
-	}
+    /**
+     * Returns the select menu feature
+     * <p>
+     *
+     * @return
+     */
+    public final JQUISelectMenuFeature<?> getFeature() {
+        if (feature == null) {
+            feature = new JQUISelectMenuFeature<>(this);
+        }
+        return feature;
+    }
 
-	/**
-	 * Returns the options for the select menu
-	 * <p>
-	 *
-	 * @return
-	 */
-	@Override
-	public JQUISelectMenuOptions<?> getOptions()
-	{
-		return getFeature().getOptions();
-	}
+    /**
+     * Returns the options for the select menu
+     * <p>
+     *
+     * @return
+     */
+    @Override
+    public JQUISelectMenuOptions<?> getOptions() {
+        return getFeature().getOptions();
+    }
 
-	/**
-	 * As Me
-	 *
-	 * @return
-	 */
-	public IJQUISelectMenu asMe()
-	{
-		return this;
-	}
+    /**
+     * As Me
+     *
+     * @return
+     */
+    public IJQUISelectMenu asMe() {
+        return this;
+    }
 
-	@Override
-	public int hashCode()
-	{
-		return super.hashCode();
-	}
+    @Override
+    public int hashCode() {
+        return super.hashCode();
+    }
 
-	@Override
-	public boolean equals(Object o)
-	{
-		return super.equals(o);
-	}
+    @Override
+    public boolean equals(Object o) {
+        return super.equals(o);
+    }
 }

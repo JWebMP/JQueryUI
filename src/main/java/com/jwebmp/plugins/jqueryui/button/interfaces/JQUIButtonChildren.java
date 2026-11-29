@@ -5,8 +5,4 @@ import com.jwebmp.core.base.html.interfaces.GlobalChildren;
 /**
  * @author GedMarc
  */
-public interface JQUIButtonChildren
-		extends GlobalChildren
-{
-
-}
+public interface JQUIButtonChildren extends GlobalChildren {}

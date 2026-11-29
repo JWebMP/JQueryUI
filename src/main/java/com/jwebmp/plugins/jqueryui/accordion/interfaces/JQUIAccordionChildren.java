@@ -7,8 +7,4 @@ import com.jwebmp.core.base.html.interfaces.GlobalChildren;
  *
  * @author GedMarc
  */
-public interface JQUIAccordionChildren
-		extends GlobalChildren
-{
-
-}
+public interface JQUIAccordionChildren extends GlobalChildren {}

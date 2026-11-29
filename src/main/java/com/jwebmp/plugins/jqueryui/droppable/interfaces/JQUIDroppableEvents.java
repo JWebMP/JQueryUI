@@ -7,8 +7,4 @@ import com.jwebmp.core.base.html.interfaces.events.GlobalEvents;
  * @version 1.0
  * @since 07 Aug 2015
  */
-public interface JQUIDroppableEvents<J extends JQUIDroppableEvents<J>>
-		extends GlobalEvents<J>
-{
-
-}
+public interface JQUIDroppableEvents<J extends JQUIDroppableEvents<J>> extends GlobalEvents<J> {}

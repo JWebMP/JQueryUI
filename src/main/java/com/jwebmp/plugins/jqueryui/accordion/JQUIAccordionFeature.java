@@ -11,57 +11,49 @@ import static com.guicedee.modules.services.jsonrepresentation.json.StaticString
 /**
  * @author MMagon
  */
-public class JQUIAccordionFeature
-		extends Feature<GlobalFeatures, JQUIAccordionOptions<?>, JQUIAccordionFeature>
-{
+public class JQUIAccordionFeature extends Feature<GlobalFeatures, JQUIAccordionOptions<?>, JQUIAccordionFeature> {
 
+    private final JQUIAccordion<?> accordion;
 
-	private final JQUIAccordion<?> accordion;
+    /**
+     * The options for the accordion
+     */
+    private JQUIAccordionOptions<?> options;
 
-	/**
-	 * The options for the accordion
-	 */
-	private JQUIAccordionOptions<?> options;
+    public JQUIAccordionFeature(JQUIAccordion<?> accordion) {
+        super("JWAccordianFeature");
+        this.accordion = accordion;
+    }
 
-	public JQUIAccordionFeature(JQUIAccordion <?>accordion)
-	{
-		super("JWAccordianFeature");
-		this.accordion = accordion;
-	}
+    @Override
+    public int hashCode() {
+        return super.hashCode();
+    }
 
-	@Override
-	public int hashCode()
-	{
-		return super.hashCode();
-	}
+    @Override
+    public boolean equals(Object o) {
+        return super.equals(o);
+    }
 
-	@Override
-	public boolean equals(Object o)
-	{
-		return super.equals(o);
-	}
+    /**
+     * Never null
+     * <p>
+     *
+     * @return
+     */
+    @Override
+    @NotNull
+    public final JQUIAccordionOptions<?> getOptions() {
+        if (options == null) {
+            options = new JQUIAccordionOptions<>();
+        }
+        return options;
+    }
 
-	/**
-	 * Never null
-	 * <p>
-	 *
-	 * @return
-	 */
-	@Override
-	@NotNull
-	public final JQUIAccordionOptions<?> getOptions()
-	{
-		if (options == null)
-		{
-			options = new JQUIAccordionOptions<>();
-		}
-		return options;
-	}
-
-	@Override
-	public void assignFunctionsToComponent()
-	{
-		String additionalString = accordion.getJQueryID() + "accordion(" + getOptions() + STRING_CLOSING_BRACKET_SEMICOLON + getNewLine();
-		addQuery(additionalString);
-	}
+    @Override
+    public void assignFunctionsToComponent() {
+        String additionalString =
+                accordion.getJQueryID() + "accordion(" + getOptions() + STRING_CLOSING_BRACKET_SEMICOLON + getNewLine();
+        addQuery(additionalString);
+    }
 }

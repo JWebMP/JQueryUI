@@ -26,181 +26,140 @@ import org.junit.jupiter.api.Test;
 /**
  * @author GedMarc
  */
-public class JQUIAccordionTest
+public class JQUIAccordionTest {
 
-{
+    public JQUIAccordionTest() {}
 
-	public JQUIAccordionTest()
-	{
-	}
+    @Test
+    public void testDefault() {
+        JQUIAccordion accordion = new JQUIAccordion<>();
+        accordion.setID("id");
+        String rendered = accordion.renderJavascript().toString();
+        String expected = "$(\"#id\").accordion();\n";
+        System.out.println(rendered);
+        Assertions.assertEquals(expected, rendered);
+    }
 
-	@Test
-	public void testDefault()
-	{
-		JQUIAccordion accordion = new JQUIAccordion<>();
-		accordion.setID("id");
-		String rendered = accordion.renderJavascript()
-		                           .toString();
-		String expected = "$(\"#id\").accordion();\n";
-		System.out.println(rendered);
-		Assertions.assertEquals(expected, rendered);
+    @Test
+    public void testIcons() {
+        JQUIAccordion accordion = new JQUIAccordion<>();
+        accordion.setID("id");
+        accordion.getOptions().getIcons().setHeader("headerIcons");
+        accordion.getOptions().getIcons().setActiveHeader("activeHeaderIcons");
+        String expected = "$(\"#id\").accordion({\n" + "  \"icons\" : {\n"
+                + "    \"header\" : \"headerIcons\",\n"
+                + "    \"activeHeader\" : \"activeHeaderIcons\"\n"
+                + "  }\n"
+                + "});\n"
+                + "";
+        String rendered = accordion.renderJavascript().toString();
+        System.out.println(rendered);
 
-	}
+        // super.writeValuesToFile(expected, rendered);
+        Assertions.assertEquals(expected, rendered);
+    }
 
-	@Test
-	public void testIcons()
-	{
-		JQUIAccordion accordion = new JQUIAccordion<>();
-		accordion.setID("id");
-		accordion.getOptions()
-		         .getIcons()
-		         .setHeader("headerIcons");
-		accordion.getOptions()
-		         .getIcons()
-		         .setActiveHeader("activeHeaderIcons");
-		String expected = "$(\"#id\").accordion({\n" +
-		                  "  \"icons\" : {\n" +
-		                  "    \"header\" : \"headerIcons\",\n" +
-		                  "    \"activeHeader\" : \"activeHeaderIcons\"\n" +
-		                  "  }\n" +
-		                  "});\n" +
-		                  "";
-		String rendered = accordion.renderJavascript()
-		                           .toString();
-		System.out.println(rendered);
+    @Test
+    public void testActive() {
+        JQUIAccordion accordion = new JQUIAccordion<>();
+        accordion.setID("id");
+        accordion.getOptions().setActive(1);
 
-		//super.writeValuesToFile(expected, rendered);
-		Assertions.assertEquals(expected, rendered);
-	}
+        String rendered = accordion.renderJavascript().toString();
+        String expected = "$(\"#id\").accordion({\n" + "  \"active\" : 1\n" + "});\n";
+        System.out.println(rendered);
+        // super.writeValuesToFile(expected, rendered);
+        Assertions.assertEquals(expected, rendered);
+    }
 
-	@Test
-	public void testActive()
-	{
-		JQUIAccordion accordion = new JQUIAccordion<>();
-		accordion.setID("id");
-		accordion.getOptions()
-		         .setActive(1);
+    @Test
+    public void testCollapsible() {
+        JQUIAccordion accordion = new JQUIAccordion<>();
+        accordion.setID("id");
+        accordion.getOptions().setCollapsible(true);
+        String sss = accordion.renderJavascriptAll().toString();
+        System.out.println("ssss : " + sss);
+        String rendered = accordion.renderJavascript().toString();
+        String expected = "$(\"#id\").accordion({\n" + "  \"collapsible\" : true\n" + "});\n";
+        System.out.println(rendered);
+        // super.writeValuesToFile(expected, rendered);
+        Assertions.assertEquals(expected, rendered);
+    }
 
-		String rendered = accordion.renderJavascript()
-		                           .toString();
-		String expected = "$(\"#id\").accordion({\n" + "  \"active\" : 1\n" + "});\n";
-		System.out.println(rendered);
-		//super.writeValuesToFile(expected, rendered);
-		Assertions.assertEquals(expected, rendered);
-	}
+    @Test
+    public void testAnimate() {
+        JQUIAccordion accordion = new JQUIAccordion<>();
+        accordion.setID("id");
+        accordion.getOptions().getAnimate().setDuration(200);
+        accordion.getOptions().getAnimate().setDirection(Direction.Vertical);
+        accordion.getOptions().getAnimate().setEasing(JQEasingEffects.easeInBack);
+        String rendered = accordion.renderJavascript().toString();
+        String expected = "$(\"#id\").accordion({\n" + "  \"animate\" : {\n"
+                + "    \"easing\" : \"easeInBack\",\n"
+                + "    \"duration\" : 200,\n"
+                + "    \"direction\" : \"vertical\"\n"
+                + "  }\n"
+                + "});\n";
+        System.out.println(rendered);
+        // super.writeValuesToFile(expected, rendered);
+        Assertions.assertEquals(expected, rendered);
+    }
 
-	@Test
-	public void testCollapsible()
-	{
-		JQUIAccordion accordion = new JQUIAccordion<>();
-		accordion.setID("id");
-		accordion.getOptions()
-		         .setCollapsible(true);
-		String sss = accordion.renderJavascriptAll()
-		                      .toString();
-		System.out.println("ssss : " + sss);
-		String rendered = accordion.renderJavascript()
-		                           .toString();
-		String expected = "$(\"#id\").accordion({\n" + "  \"collapsible\" : true\n" + "});\n";
-		System.out.println(rendered);
-		//super.writeValuesToFile(expected, rendered);
-		Assertions.assertEquals(expected, rendered);
-	}
+    @Test
+    public void testEvent() {
+        JQUIAccordion accordion = new JQUIAccordion<>();
+        accordion.setID("id");
 
-	@Test
-	public void testAnimate()
-	{
-		JQUIAccordion accordion = new JQUIAccordion<>();
-		accordion.setID("id");
-		accordion.getOptions()
-		         .getAnimate()
-		         .setDuration(200);
-		accordion.getOptions()
-		         .getAnimate()
-		         .setDirection(Direction.Vertical);
-		accordion.getOptions()
-		         .getAnimate()
-		         .setEasing(JQEasingEffects.easeInBack);
-		String rendered = accordion.renderJavascript()
-		                           .toString();
-		String expected = "$(\"#id\").accordion({\n" +
-		                  "  \"animate\" : {\n" +
-		                  "    \"easing\" : \"easeInBack\",\n" +
-		                  "    \"duration\" : 200,\n" +
-		                  "    \"direction\" : \"vertical\"\n" +
-		                  "  }\n" +
-		                  "});\n";
-		System.out.println(rendered);
-		//super.writeValuesToFile(expected, rendered);
-		Assertions.assertEquals(expected, rendered);
-	}
+        accordion.getOptions().setEvent(EventTypes.mouseOver);
 
-	@Test
-	public void testEvent()
-	{
-		JQUIAccordion accordion = new JQUIAccordion<>();
-		accordion.setID("id");
+        String rendered = accordion.renderJavascript().toString();
+        String expected = "$(\"#id\").accordion({\n" + "  \"event\" : \"mouseover\"\n" + "});\n";
+        System.out.println(rendered);
+        // super.writeValuesToFile(expected, rendered);
+        Assertions.assertEquals(expected, rendered);
+    }
 
-		accordion.getOptions()
-		         .setEvent(EventTypes.mouseOver);
+    @Test
+    public void testHeader() {
+        JQUIAccordion accordion = new JQUIAccordion<>();
+        accordion.setID("id");
 
-		String rendered = accordion.renderJavascript()
-		                           .toString();
-		String expected = "$(\"#id\").accordion({\n" + "  \"event\" : \"mouseover\"\n" + "});\n";
-		System.out.println(rendered);
-		//super.writeValuesToFile(expected, rendered);
-		Assertions.assertEquals(expected, rendered);
-	}
+        accordion.getOptions().setHeader(HeaderTypes.H3);
 
-	@Test
-	public void testHeader()
-	{
-		JQUIAccordion accordion = new JQUIAccordion<>();
-		accordion.setID("id");
+        String rendered = accordion.renderJavascript().toString();
+        String expected = "$(\"#id\").accordion({\n" + "  \"header\" : \"h3\"\n" + "});\n";
+        System.out.println(rendered);
+        // super.writeValuesToFile(expected, rendered);
+        Assertions.assertEquals(expected, rendered);
+    }
 
-		accordion.getOptions()
-		         .setHeader(HeaderTypes.H3);
+    @Test
+    public void testStructure() {
+        JQUIAccordion accordion = new JQUIAccordion<>();
+        accordion.setID("id");
+        JQUIAccordionContent<?> d1 = new JQUIAccordionContent<>();
+        d1.setID("d1");
+        JQUIAccordionContent<?> d2 = new JQUIAccordionContent<>();
+        d2.setID("d2");
+        JQUIAccordionTab<?> tab1 = new JQUIAccordionTab("tab1", d1);
+        tab1.getHeader().setID("h1");
+        JQUIAccordionTab<?> tab2 = new JQUIAccordionTab("tab2", d2);
+        tab2.getHeader().setID("h2");
 
-		String rendered = accordion.renderJavascript()
-		                           .toString();
-		String expected = "$(\"#id\").accordion({\n" + "  \"header\" : \"h3\"\n" + "});\n";
-		System.out.println(rendered);
-		//super.writeValuesToFile(expected, rendered);
-		Assertions.assertEquals(expected, rendered);
-	}
+        accordion.addAccordianTab(tab1);
+        accordion.addAccordianTab(tab2);
 
-	@Test
-	public void testStructure()
-	{
-		JQUIAccordion accordion = new JQUIAccordion<>();
-		accordion.setID("id");
-		JQUIAccordionContent<?> d1 = new JQUIAccordionContent<>();
-		d1.setID("d1");
-		JQUIAccordionContent<?> d2 = new JQUIAccordionContent<>();
-		d2.setID("d2");
-		JQUIAccordionTab<?> tab1 = new JQUIAccordionTab("tab1", d1);
-		tab1.getHeader()
-		    .setID("h1");
-		JQUIAccordionTab<?> tab2 = new JQUIAccordionTab("tab2", d2);
-		tab2.getHeader()
-		    .setID("h2");
+        accordion.getOptions().setHeader(HeaderTypes.H3);
 
-		accordion.addAccordianTab(tab1);
-		accordion.addAccordianTab(tab2);
+        String rendered = accordion.toString(true);
 
-		accordion.getOptions()
-		         .setHeader(HeaderTypes.H3);
-
-		String rendered = accordion.toString(true);
-
-		String expected = "<div id=\"id\" jwtype=\"accordion\">\n" +
-		                  "\t<H3 id=\"h1\">tab1</H3>\n" +
-		                  "\t<div id=\"d1\"></div>\n" +
-		                  "\t<H3 id=\"h2\">tab2</H3>\n" +
-		                  "\t<div id=\"d2\"></div>\n" +
-		                  "</div>";
-		System.out.println(rendered);
-		//super.writeValuesToFile(expected, rendered);
-		Assertions.assertEquals(expected, rendered);
-	}
+        String expected = "<div id=\"id\" jwtype=\"accordion\">\n" + "\t<H3 id=\"h1\">tab1</H3>\n"
+                + "\t<div id=\"d1\"></div>\n"
+                + "\t<H3 id=\"h2\">tab2</H3>\n"
+                + "\t<div id=\"d2\"></div>\n"
+                + "</div>";
+        System.out.println(rendered);
+        // super.writeValuesToFile(expected, rendered);
+        Assertions.assertEquals(expected, rendered);
+    }
 }

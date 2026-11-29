@@ -7,15 +7,13 @@ import com.jwebmp.plugins.jqueryui.selectmenu.options.JQUISelectMenuOptions;
  * @since 28 Feb 2017
  */
 @FunctionalInterface
-public interface IJQUISelectMenu
-{
+public interface IJQUISelectMenu {
 
-	/**
-	 * Returns the options for the select menu
-	 * <p>
-	 *
-	 * @return
-	 */
-	JQUISelectMenuOptions getOptions();
-
+    /**
+     * Returns the options for the select menu
+     * <p>
+     *
+     * @return
+     */
+    JQUISelectMenuOptions getOptions();
 }

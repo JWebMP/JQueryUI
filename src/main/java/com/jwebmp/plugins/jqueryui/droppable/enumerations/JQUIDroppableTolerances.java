@@ -11,21 +11,19 @@ package com.jwebmp.plugins.jqueryui.droppable.enumerations;
  * @version 1.0
  * @since 2014/04/14
  */
-public enum JQUIDroppableTolerances
-{
-	Fit,
-	Intersect,
-	Pointer,
-	Touch;
+public enum JQUIDroppableTolerances {
+    Fit,
+    Intersect,
+    Pointer,
+    Touch;
 
-	/**
-	 * Returns the lower case value of the enumeration
-	 *
-	 * @return The lower case value of the enumeration
-	 */
-	@Override
-	public String toString()
-	{
-		return name().toLowerCase();
-	}
+    /**
+     * Returns the lower case value of the enumeration
+     *
+     * @return The lower case value of the enumeration
+     */
+    @Override
+    public String toString() {
+        return name().toLowerCase();
+    }
 }

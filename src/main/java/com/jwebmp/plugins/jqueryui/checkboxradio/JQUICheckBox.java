@@ -14,128 +14,115 @@ import com.jwebmp.plugins.jqueryui.checkboxradio.options.JQUICheckBoxRadioOption
  * 		<p>
  * @since Mar 8, 2015
  */
-@ComponentInformation(name = "JQuery UI Checkbox",
-		description = "Enhances standard checkbox and radio input element to themeable " + "buttons" + " with appropriate hover and " + "active" + " styles.",
-		url = "http://jqueryui.com/button/",
-		wikiUrl = "https://github.com/GedMarc/JWebMP-JQueryUIPlugin/wiki")
+@ComponentInformation(
+        name = "JQuery UI Checkbox",
+        description = "Enhances standard checkbox and radio input element to themeable " + "buttons"
+                + " with appropriate hover and " + "active" + " styles.",
+        url = "http://jqueryui.com/button/",
+        wikiUrl = "https://github.com/GedMarc/JWebMP-JQueryUIPlugin/wiki")
+public class JQUICheckBox<J extends JQUICheckBox<J>> extends InputCheckBoxType<J>
+        implements IJQUICheckBox, FieldSetChildren {
 
-public class JQUICheckBox<J extends JQUICheckBox<J>>
-		extends InputCheckBoxType<J>
-		implements IJQUICheckBox, FieldSetChildren
-{
+    /**
+     * The feature
+     */
+    private final JQUICheckBoxRadioFeature<?> feature;
+    /**
+     * The label of this checkbox
+     */
+    private String label;
 
+    /**
+     * Constructs a new Check Box with the Button feature applied
+     */
+    public JQUICheckBox() {
+        feature = new JQUICheckBoxRadioFeature<>(this);
+        addFeature(feature);
+    }
 
-	/**
-	 * The feature
-	 */
-	private final JQUICheckBoxRadioFeature<?> feature;
-	/**
-	 * The label of this checkbox
-	 */
-	private String label;
+    /**
+     * @param label
+     */
+    public JQUICheckBox(String label) {
+        feature = new JQUICheckBoxRadioFeature<>(this);
+        addFeature(feature);
+        this.label = label;
+    }
 
-	/**
-	 * Constructs a new Check Box with the Button feature applied
-	 */
-	public JQUICheckBox()
-	{
-		feature = new JQUICheckBoxRadioFeature<>(this);
-		addFeature(feature);
-	}
+    /**
+     * Sets the label of this checkbox
+     *
+     * @return
+     */
+    @Override
+    public String getLabel() {
+        return label;
+    }
 
-	/**
-	 * @param label
-	 */
-	public JQUICheckBox(String label)
-	{
-		feature = new JQUICheckBoxRadioFeature<>(this);
-		addFeature(feature);
-		this.label = label;
-	}
+    /**
+     * Sets the label of this checkbox
+     *
+     * @param label
+     */
+    @Override
+    public void setLabel(String label) {
+        this.label = label;
+    }
 
-	/**
-	 * Sets the label of this checkbox
-	 *
-	 * @return
-	 */
-	@Override
-	public String getLabel()
-	{
-		return label;
-	}
+    /**
+     * Gets the value of this checkbox
+     *
+     * @return
+     */
+    @Override
+    public String getValue() {
+        return super.getAttribute(GlobalAttributes.Value);
+    }
 
-	/**
-	 * Sets the label of this checkbox
-	 *
-	 * @param label
-	 */
-	@Override
-	public void setLabel(String label)
-	{
-		this.label = label;
-	}
+    /**
+     * A cleaner view of the check box
+     *
+     * @return
+     */
+    public IJQUICheckBox asMe() {
+        return this;
+    }
 
-	/**
-	 * Gets the value of this checkbox
-	 *
-	 * @return
-	 */
-	@Override
-	public String getValue()
-	{
-		return super.getAttribute(GlobalAttributes.Value);
-	}
+    @Override
+    public JQUICheckBoxRadioOptions<?> getOptions() {
+        return getFeature().getOptions();
+    }
 
-	/**
-	 * A cleaner view of the check box
-	 *
-	 * @return
-	 */
+    /**
+     * Returns the feature
+     *
+     * @return
+     */
+    public JQUICheckBoxRadioFeature<?> getFeature() {
+        return feature;
+    }
 
-	public IJQUICheckBox asMe()
-	{
-		return this;
-	}
+    @Override
+    @SuppressWarnings("all")
+    protected StringBuilder renderBeforeTag() {
+        Label legend = new Label();
+        legend.setText(label);
+        legend.setTiny(true);
+        legend.setForInputComponent(this);
 
-	@Override
-	public JQUICheckBoxRadioOptions<?> getOptions()
-	{
-		return getFeature().getOptions();
-	}
+        return new StringBuilder()
+                .append(getCurrentTabIndentString())
+                .append(legend.toString(true))
+                .append(getNewLine());
+    }
 
-	/**
-	 * Returns the feature
-	 *
-	 * @return
-	 */
-	public JQUICheckBoxRadioFeature<?> getFeature()
-	{
-		return feature;
-	}
+    @Override
+    public int hashCode() {
+        return super.hashCode();
+    }
 
-	@Override
-	@SuppressWarnings("all")
-	protected StringBuilder renderBeforeTag()
-	{
-		Label legend = new Label();
-		legend.setText(label);
-		legend.setTiny(true);
-		legend.setForInputComponent(this);
-
-		return new StringBuilder().append(getCurrentTabIndentString())
-		                          .append(legend.toString(true))
-		                          .append(getNewLine());
-	}
-
-	@Override
-	public int hashCode()
-	{
-		return super.hashCode();
-	}
-
-	@Override
-	public boolean equals(Object o)
-	{
-		return super.equals(o);
-	}
+    @Override
+    public boolean equals(Object o) {
+        return super.equals(o);
+    }
 }

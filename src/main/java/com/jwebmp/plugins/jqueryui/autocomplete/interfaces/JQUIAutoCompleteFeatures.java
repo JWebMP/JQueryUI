@@ -7,8 +7,4 @@ import com.jwebmp.core.base.html.interfaces.GlobalFeatures;
  * @version 1.0
  * @since 06 Aug 2015
  */
-public interface JQUIAutoCompleteFeatures
-		extends GlobalFeatures
-{
-
-}
+public interface JQUIAutoCompleteFeatures extends GlobalFeatures {}

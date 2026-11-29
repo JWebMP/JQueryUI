@@ -9,8 +9,5 @@ import com.jwebmp.plugins.jqueryui.autocomplete.interfaces.JQUIAutoCompleteChild
  *
  * @param <J>
  */
-public class JQUIAutoCompleteInput<J extends JQUIAutoCompleteInput<J>>
-		extends InputTextType<J>
-		implements JQUIAutoCompleteChildren
-{
-}
+public class JQUIAutoCompleteInput<J extends JQUIAutoCompleteInput<J>> extends InputTextType<J>
+        implements JQUIAutoCompleteChildren {}

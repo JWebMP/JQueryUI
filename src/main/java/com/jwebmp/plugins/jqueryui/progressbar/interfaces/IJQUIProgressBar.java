@@ -7,15 +7,13 @@ import com.jwebmp.plugins.jqueryui.progressbar.options.JQUIProgressBarOptions;
  * @since 28 Feb 2017
  */
 @FunctionalInterface
-public interface IJQUIProgressBar
-{
+public interface IJQUIProgressBar {
 
-	/**
-	 * Returns the Progress bar options
-	 * <p>
-	 *
-	 * @return
-	 */
-	JQUIProgressBarOptions getOptions();
-
+    /**
+     * Returns the Progress bar options
+     * <p>
+     *
+     * @return
+     */
+    JQUIProgressBarOptions getOptions();
 }
