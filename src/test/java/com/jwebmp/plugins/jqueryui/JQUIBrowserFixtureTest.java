@@ -267,6 +267,16 @@ class JQUIBrowserFixtureTest {
     }
 
     @Test
+    @DisplayName("Spinner with a number format and a Globalize culture")
+    void spinnerCulture() {
+        JQUISpinner spinner = new JQUISpinner<>("Amount");
+        spinner.getInput().setID("spn-culture");
+        spinner.getOptions().setNumberFormat("n").setMin(0).setMax(10000).setStep(1);
+        spinner.addGlobalization(GlobalizeCultures.fr);
+        BrowserPages.write("jqueryui-spinner-culture", page(spinner));
+    }
+
+    @Test
     @DisplayName("Tooltip with a class and tracking")
     void tooltip() {
         Div tipped = new Div<>();
