@@ -16,11 +16,6 @@ import static com.guicedee.modules.services.jsonrepresentation.json.StaticString
 public class JQUIMenuFeature<J extends JQUIMenuFeature<J>> extends JQUIFeature<JQUIMenuOptions<?>, J> {
     private final JQUIMenu<?> menu;
     /**
-     * The options of the menu
-     */
-    private JQUIMenuOptions<?> options;
-
-    /**
      * @param menu
      * 		The menu creating for
      */
@@ -46,10 +41,10 @@ public class JQUIMenuFeature<J extends JQUIMenuFeature<J>> extends JQUIFeature<J
      */
     @Override
     public JQUIMenuOptions<?> getOptions() {
-        if (options == null) {
-            options = new JQUIMenuOptions<>();
+        if (super.getOptions() == null) {
+            super.setOptions(new JQUIMenuOptions<>());
         }
-        return options;
+        return super.getOptions();
     }
 
     @Override

@@ -123,6 +123,9 @@ module com.jwebmp.plugins.jqueryui {
     opens com.jwebmp.plugins.jqueryui.button.options to
             tools.jackson.databind,
             com.jwebmp.core;
+    opens com.jwebmp.plugins.jqueryui.checkboxradio to
+            tools.jackson.databind,
+            com.jwebmp.core;
     opens com.jwebmp.plugins.jqueryui.checkboxradio.interfaces to
             tools.jackson.databind,
             com.jwebmp.core;

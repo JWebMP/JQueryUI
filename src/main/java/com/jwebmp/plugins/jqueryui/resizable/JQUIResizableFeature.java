@@ -15,8 +15,6 @@ import com.jwebmp.plugins.jqueryui.resizable.options.JQUIResizableOptions;
 public class JQUIResizableFeature<J extends JQUIResizableFeature<J>>
         extends JQUIFeature<JQUIResizableOptions<?>, J> {
 
-    private JQUIResizableOptions<?> options;
-
     public JQUIResizableFeature(IComponentHierarchyBase<?, ?> component) {
         super("JWResizableFeature");
         setComponent(component);
@@ -34,10 +32,10 @@ public class JQUIResizableFeature<J extends JQUIResizableFeature<J>>
 
     @Override
     public JQUIResizableOptions<?> getOptions() {
-        if (options == null) {
-            options = new JQUIResizableOptions<>();
+        if (super.getOptions() == null) {
+            super.setOptions(new JQUIResizableOptions<>());
         }
-        return options;
+        return super.getOptions();
     }
 
     @Override

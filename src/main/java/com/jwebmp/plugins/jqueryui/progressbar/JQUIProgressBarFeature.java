@@ -19,7 +19,6 @@ public class JQUIProgressBarFeature<J extends JQUIProgressBarFeature<J>>
         extends JQUIFeature<JQUIProgressBarOptions<?>, J> {
 
     private final JQUIProgressBar<?> progressBar;
-    private JQUIProgressBarOptions<?> options;
 
     /**
      * Constructs a new progress bar
@@ -44,10 +43,10 @@ public class JQUIProgressBarFeature<J extends JQUIProgressBarFeature<J>>
     @Override
     @NotNull
     public JQUIProgressBarOptions<?> getOptions() {
-        if (options == null) {
-            options = new JQUIProgressBarOptions<>();
+        if (super.getOptions() == null) {
+            super.setOptions(new JQUIProgressBarOptions<>());
         }
-        return options;
+        return super.getOptions();
     }
 
     @Override

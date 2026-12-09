@@ -22,11 +22,6 @@ public class JQUISortableFeature<J extends JQUISortableFeature<J>>
      */
     private final IComponentHierarchyBase<?, ?> selectMenu;
     /**
-     * The options for the sortablke feature
-     */
-    private JQUISortableOptions<?> options;
-
-    /**
      * Constructs a new slider
      *
      * @param selectMenu
@@ -49,10 +44,10 @@ public class JQUISortableFeature<J extends JQUISortableFeature<J>>
 
     @Override
     public JQUISortableOptions<?> getOptions() {
-        if (options == null) {
-            options = new JQUISortableOptions<>();
+        if (super.getOptions() == null) {
+            super.setOptions(new JQUISortableOptions<>());
         }
-        return options;
+        return super.getOptions();
     }
 
     @Override

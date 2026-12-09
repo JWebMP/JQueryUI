@@ -35,24 +35,23 @@ public class JQUIDatePicker<J extends JQUIDatePicker<J>>
     private JQUIDatePickerFeature<?> inputFeature;
 
     /**
-     * Constructs a new date picker
+     * Constructs a new date picker that opens on the current day in the browser, which is the widget's own default
      */
     public JQUIDatePicker() {
-        this(new Date());
+        this((Date) null);
     }
 
     /**
-     * Creates a new JWDatePicker for the selected date
+     * Creates a new JWDatePicker for the selected date. The date becomes the default date of the picker, written in the
+     * picker's date format at the moment the script is rendered, so a later {@code setDateFormat} is respected.
      * <p>
      *
-     * @param selectedDate
+     * @param selectedDate the day the picker opens on, null for the current day in the browser
      */
     public JQUIDatePicker(Date selectedDate) {
         super();
         inputFeature = new JQUIDatePickerFeature<>(this);
-        if (selectedDate != null) {
-            inputFeature.getOptions().setDefaultDate(selectedDate.toString());
-        }
+        inputFeature.setSelectedDate(selectedDate);
         addFeature(inputFeature);
     }
 

@@ -22,11 +22,6 @@ public class JQUISpinnerTimeFeature<J extends JQUISpinnerTimeFeature<J>>
      */
     private final IComponentHierarchyBase<?, ?> selectMenu;
     /**
-     * The options for the time spinner
-     */
-    private JQUISpinnerOptions<?> options;
-
-    /**
      * Constructs a new slider
      *
      * @param selectMenu
@@ -55,10 +50,10 @@ public class JQUISpinnerTimeFeature<J extends JQUISpinnerTimeFeature<J>>
      */
     @Override
     public JQUISpinnerOptions<?> getOptions() {
-        if (options == null) {
-            options = new JQUISpinnerOptions<>();
+        if (super.getOptions() == null) {
+            super.setOptions(new JQUISpinnerOptions<>());
         }
-        return options;
+        return super.getOptions();
     }
 
     @Override

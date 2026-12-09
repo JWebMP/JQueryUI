@@ -23,11 +23,6 @@ import com.jwebmp.plugins.jqueryui.tooltips.options.*;
         wikiUrl = "https://github.com/GedMarc/JWebMP-JQueryUIPlugin/wiki")
 public class JQUIToolTipFeature extends JQUIFeature<JQUITooltipOptions<?>, JQUIToolTipFeature> {
     /**
-     * The options for this component
-     */
-    private JQUITooltipOptions<?> options;
-
-    /**
      * Sets if the tooltip should be placed in the body or in the component
      * If using dynamic html replace this should be true or you get sticky tooltips
      */
@@ -91,10 +86,10 @@ public class JQUIToolTipFeature extends JQUIFeature<JQUITooltipOptions<?>, JQUIT
      */
     @Override
     public JQUITooltipOptions<?> getOptions() {
-        if (options == null) {
-            options = new JQUITooltipOptions<>();
+        if (super.getOptions() == null) {
+            super.setOptions(new JQUITooltipOptions<>());
         }
-        return options;
+        return super.getOptions();
     }
 
     @Override

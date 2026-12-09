@@ -24,11 +24,6 @@ public class JQUIButtonFeature<J extends JQUIButtonFeature<J>>
      */
     private final IComponentHierarchyBase<?, ?> comp;
     /**
-     * The specified options
-     */
-    private JQUIButtonOptions<?> options;
-
-    /**
      * Turns a component into a button
      * <p>
      *
@@ -58,10 +53,10 @@ public class JQUIButtonFeature<J extends JQUIButtonFeature<J>>
     @Override
     @NotNull
     public JQUIButtonOptions<?> getOptions() {
-        if (options == null) {
-            options = new JQUIButtonOptions<>();
+        if (super.getOptions() == null) {
+            super.setOptions(new JQUIButtonOptions<>());
         }
-        return options;
+        return super.getOptions();
     }
 
     @Override

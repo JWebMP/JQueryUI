@@ -89,15 +89,34 @@ public class JQUIAutoComplete<J extends JQUIAutoComplete<J>>
     }
 
     /**
-     * Sets the input object
+     * Replaces the input this autocomplete is attached to.
+     * <p>
+     * The previous input is removed from the component, the new input takes its place after the label, the label is
+     * associated with it, and the autocomplete (with every option already set on {@link #getOptions()}) is applied to the
+     * new input instead of the old one.
      *
-     * @param input
+     * @param input the replacement input, never null
+     * @return this component
      */
-    public void setInput(JQUIAutoCompleteInput<?> input) {
-        remove(input);
-        feature = new JQUIAutoCompleteFeature<>(input);
-        input.addFeature(feature);
+    @SuppressWarnings("unchecked")
+    public J setInput(JQUIAutoCompleteInput<?> input) {
+        if (input == null) {
+            throw new IllegalArgumentException("An autocomplete needs an input");
+        }
+        JQUIAutoCompleteOptions<?> options = getFeature().getOptions();
+        if (this.input != null) {
+            remove(this.input);
+        }
+        getFeatures().remove(getFeature());
         this.input = input;
+        feature = new JQUIAutoCompleteFeature<>(input);
+        feature.setOptions(options);
+        addFeature(feature);
+        add(input);
+        if (label != null) {
+            label.setForInputComponent(input);
+        }
+        return (J) this;
     }
 
     /**

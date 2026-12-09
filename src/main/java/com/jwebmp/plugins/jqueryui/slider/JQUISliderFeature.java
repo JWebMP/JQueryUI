@@ -20,11 +20,6 @@ public class JQUISliderFeature<J extends JQUISliderFeature<J>>
      */
     private final JQUISlider<?> selectMenu;
     /**
-     * The options for the select menu
-     */
-    private JQUISliderOptions<?> options;
-
-    /**
      * Constructs a new slider
      *
      * @param selectMenu
@@ -47,10 +42,10 @@ public class JQUISliderFeature<J extends JQUISliderFeature<J>>
 
     @Override
     public JQUISliderOptions<?> getOptions() {
-        if (options == null) {
-            options = new JQUISliderOptions<>();
+        if (super.getOptions() == null) {
+            super.setOptions(new JQUISliderOptions<>());
         }
-        return options;
+        return super.getOptions();
     }
 
     @Override

@@ -26,8 +26,6 @@ import static com.guicedee.modules.services.jsonrepresentation.json.StaticString
 public class JQUIDroppableFeature<J extends JQUIDroppableFeature<J>>
         extends JQUIFeature<JQUIDroppableOptions<?>, J> {
 
-    private JQUIDroppableOptions<?> options;
-
     public JQUIDroppableFeature(IComponentHierarchyBase<?, ?> componentFor) {
         super("JWDroppableFeature");
         setComponent(componentFor);
@@ -51,10 +49,10 @@ public class JQUIDroppableFeature<J extends JQUIDroppableFeature<J>>
      */
     @Override
     public JQUIDroppableOptions<?> getOptions() {
-        if (options == null) {
-            options = new JQUIDroppableOptions<>();
+        if (super.getOptions() == null) {
+            super.setOptions(new JQUIDroppableOptions<>());
         }
-        return options;
+        return super.getOptions();
     }
 
     @Override

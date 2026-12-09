@@ -53,6 +53,26 @@ public final class JQUISpinnerTime<J extends JQUISpinnerTime<J>> extends JQUISpi
         return feature;
     }
 
+    /**
+     * Sets the input object. The time spinner, with the options already set on {@link #getOptions()}, moves to the new input.
+     *
+     * @param input the replacement input, never null
+     * @return this component
+     */
+    @SuppressWarnings("unchecked")
+    @Override
+    public J setInput(JQUISpinnerInput<?, ?> input) {
+        JQUISpinnerOptions<?> options = getOptions();
+        getFeatures().remove(getTimeFeature());
+        super.setInput(input);
+        // the plain spinner feature is not wanted, the time spinner replaces it
+        input.getFeatures().remove(getFeature());
+        feature = new JQUISpinnerTimeFeature<>(input);
+        feature.setOptions(options);
+        addFeature(feature);
+        return (J) this;
+    }
+
     @Override
     public int hashCode() {
         return super.hashCode();

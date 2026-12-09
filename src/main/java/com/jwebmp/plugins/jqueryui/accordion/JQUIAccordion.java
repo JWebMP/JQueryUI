@@ -182,7 +182,9 @@ public class JQUIAccordion<J extends JQUIAccordion<J>>
     protected void preConfigure() {
         if (!isConfigured()) {
             for (JQUIAccordionTab<?> a : getAccordionTabs()) {
-                a.getHeader().setHeaderType(getOptions().getHeader());
+                if (getOptions().getHeader() != null) {
+                    a.getHeader().setHeaderType(getOptions().getHeader());
+                }
                 add(a.getHeader());
                 add(a.getComponent());
             }

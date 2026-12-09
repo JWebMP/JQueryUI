@@ -22,11 +22,6 @@ public class JQUISelectMenuFeature<J extends JQUISelectMenuFeature<J>>
      */
     private final IComponentHierarchyBase<?, ?> selectMenu;
     /**
-     * The options associated
-     */
-    private JQUISelectMenuOptions<?> options;
-
-    /**
      * Constructs a new Select Menu Add Options or Option Groups to configure
      *
      * @param selectMenu Because off css classing
@@ -48,10 +43,10 @@ public class JQUISelectMenuFeature<J extends JQUISelectMenuFeature<J>>
 
     @Override
     public JQUISelectMenuOptions<?> getOptions() {
-        if (options == null) {
-            options = new JQUISelectMenuOptions<>();
+        if (super.getOptions() == null) {
+            super.setOptions(new JQUISelectMenuOptions<>());
         }
-        return options;
+        return super.getOptions();
     }
 
     @Override

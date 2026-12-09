@@ -17,7 +17,6 @@ import static com.guicedee.modules.services.jsonrepresentation.json.StaticString
  */
 public class JQUICheckBoxRadioFeature<J extends JQUICheckBoxRadioFeature<J>>
         extends JQUIFeature<JQUICheckBoxRadioOptions<?>, J> {
-    private JQUICheckBoxRadioOptions<?> options;
 
     public JQUICheckBoxRadioFeature(IComponentHierarchyBase<?, ?> component) {
         super("JQUICHeckBoxRadioFeature");
@@ -37,10 +36,10 @@ public class JQUICheckBoxRadioFeature<J extends JQUICheckBoxRadioFeature<J>>
     @Override
     @NotNull
     public JQUICheckBoxRadioOptions<?> getOptions() {
-        if (options == null) {
-            options = new JQUICheckBoxRadioOptions<>();
+        if (super.getOptions() == null) {
+            super.setOptions(new JQUICheckBoxRadioOptions<>());
         }
-        return options;
+        return super.getOptions();
     }
 
     @Override

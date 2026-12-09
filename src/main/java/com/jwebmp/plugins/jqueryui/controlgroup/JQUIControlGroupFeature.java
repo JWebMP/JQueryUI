@@ -20,8 +20,6 @@ public class JQUIControlGroupFeature<J extends JQUIControlGroupFeature<J>>
         extends JQUIFeature<JavaScriptPart<?>, J> {
     private final IComponentHierarchyBase<?, ?> checkBoxGroup;
 
-    private JQUIControlGroupOptions<?> options;
-
     /**
      * Configures a new check box group
      * <p>
@@ -51,10 +49,10 @@ public class JQUIControlGroupFeature<J extends JQUIControlGroupFeature<J>>
      */
     @Override
     public JQUIControlGroupOptions<?> getOptions() {
-        if (options == null) {
-            options = new JQUIControlGroupOptions<>();
+        if (!(super.getOptions() instanceof JQUIControlGroupOptions<?>)) {
+            super.setOptions(new JQUIControlGroupOptions<>());
         }
-        return options;
+        return (JQUIControlGroupOptions<?>) super.getOptions();
     }
 
     @Override

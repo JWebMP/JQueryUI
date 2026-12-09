@@ -17,7 +17,6 @@ import com.jwebmp.plugins.jqueryui.selectable.options.JQUISelectableOptions;
  */
 public class JQUISelectableFeature<J extends JQUISelectableFeature<J>>
         extends JQUIFeature<JQUISelectableOptions<?>, J> {
-    private JQUISelectableOptions<?> options;
 
     /**
      * Construct a new instance of a selectable feature Sets name to JWSelectableFeature
@@ -41,10 +40,10 @@ public class JQUISelectableFeature<J extends JQUISelectableFeature<J>>
 
     @Override
     public JQUISelectableOptions<?> getOptions() {
-        if (options == null) {
-            options = new JQUISelectableOptions<>();
+        if (super.getOptions() == null) {
+            super.setOptions(new JQUISelectableOptions<>());
         }
-        return options;
+        return super.getOptions();
     }
 
     /**

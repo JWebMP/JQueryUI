@@ -23,12 +23,6 @@ public class JQUIAutoCompleteFeature<J extends JQUIAutoCompleteFeature<J>>
     @JsonIgnore
     private final Input<?, ?> menuDisplayAtComponent;
     /**
-     * Options
-     */
-    @JsonIgnore
-    private JQUIAutoCompleteOptions<?> options;
-
-    /**
      * Constructs a new Auto Complete feature
      *
      * @param menuDisplayAtComponent
@@ -57,10 +51,10 @@ public class JQUIAutoCompleteFeature<J extends JQUIAutoCompleteFeature<J>>
      */
     @Override
     public JQUIAutoCompleteOptions<?> getOptions() {
-        if (options == null) {
-            options = new JQUIAutoCompleteOptions<>();
+        if (super.getOptions() == null) {
+            super.setOptions(new JQUIAutoCompleteOptions<>());
         }
-        return options;
+        return super.getOptions();
     }
 
     /**

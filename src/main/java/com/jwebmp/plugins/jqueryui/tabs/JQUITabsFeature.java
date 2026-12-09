@@ -21,11 +21,6 @@ public class JQUITabsFeature<J extends JQUITabsFeature<J>> extends JQUIFeature<J
      */
     private final JQUITabs<?> tab;
     /**
-     * The options for this tab
-     */
-    private JQUITabOptions<?> options;
-
-    /**
      * The JW Tabs feature
      * <p>
      *
@@ -54,10 +49,10 @@ public class JQUITabsFeature<J extends JQUITabsFeature<J>> extends JQUIFeature<J
      */
     @Override
     public JQUITabOptions<?> getOptions() {
-        if (options == null) {
-            options = new JQUITabOptions<>();
+        if (super.getOptions() == null) {
+            super.setOptions(new JQUITabOptions<>());
         }
-        return options;
+        return super.getOptions();
     }
 
     @Override

@@ -16,11 +16,6 @@ public class JQUIAccordionFeature extends JQUIFeature<JQUIAccordionOptions<?>, J
 
     private final JQUIAccordion<?> accordion;
 
-    /**
-     * The options for the accordion
-     */
-    private JQUIAccordionOptions<?> options;
-
     public JQUIAccordionFeature(JQUIAccordion<?> accordion) {
         super("JWAccordianFeature");
         this.accordion = accordion;
@@ -45,10 +40,10 @@ public class JQUIAccordionFeature extends JQUIFeature<JQUIAccordionOptions<?>, J
     @Override
     @NotNull
     public final JQUIAccordionOptions<?> getOptions() {
-        if (options == null) {
-            options = new JQUIAccordionOptions<>();
+        if (super.getOptions() == null) {
+            super.setOptions(new JQUIAccordionOptions<>());
         }
-        return options;
+        return super.getOptions();
     }
 
     @Override

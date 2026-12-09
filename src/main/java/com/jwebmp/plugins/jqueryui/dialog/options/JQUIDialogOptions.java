@@ -1,5 +1,6 @@
 package com.jwebmp.plugins.jqueryui.dialog.options;
 
+import com.fasterxml.jackson.annotation.JsonIgnore;
 import com.jwebmp.core.base.ComponentHierarchyBase;
 import com.jwebmp.core.base.interfaces.IComponentHierarchyBase;
 import com.jwebmp.core.htmlbuilder.javascript.JavaScriptPart;
@@ -7,7 +8,9 @@ import com.jwebmp.plugins.jqueryui.position.options.PositionOptions;
 
 import jakarta.validation.constraints.NotNull;
 import java.util.ArrayList;
+import java.util.LinkedHashMap;
 import java.util.List;
+import java.util.Map;
 
 /**
  * The options available for the JQuery Dialog feature
@@ -36,9 +39,15 @@ public class JQUIDialogOptions<J extends JQUIDialogOptions<J>> extends JavaScrip
      */
     private String closeText;
     /**
-     * The class for the dialog
+     * The class for the dialog. It is rendered as the {@code ui-dialog} entry of the classes option because jQuery UI 1.14
+     * only honours the removed dialogClass option when its backward compatibility switch is on.
      */
+    @JsonIgnore
     private String dialogClass;
+    /**
+     * The classes option: widget part to the extra classes it gets
+     */
+    private Map<String, String> classes;
     /**
      * if the dialog is draggable
      */
@@ -196,6 +205,43 @@ public class JQUIDialogOptions<J extends JQUIDialogOptions<J>> extends JavaScrip
     @NotNull
     public J setDialogClass(String dialogClass) {
         this.dialogClass = dialogClass;
+        addClasses("ui-dialog", dialogClass);
+        return (J) this;
+    }
+
+    /**
+     * The extra classes per widget part, for example {@code ui-dialog-titlebar}. The {@code ui-dialog} entry is what the dedicated class
+     * setter sets.
+     *
+     * @return the classes option, null when none was set
+     */
+    public Map<String, String> getClasses() {
+        return classes;
+    }
+
+    /**
+     * Adds extra classes to one part of the widget, replacing any set for that part before.
+     *
+     * @param part    the widget part, for example {@code ui-dialog-titlebar}
+     * @param classes the space separated classes, null or blank removes the part
+     * @return this options object
+     */
+    @SuppressWarnings("unchecked")
+    @NotNull
+    public J addClasses(String part, String classes) {
+        if (classes == null || classes.isBlank()) {
+            if (this.classes != null) {
+                this.classes.remove(part);
+                if (this.classes.isEmpty()) {
+                    this.classes = null;
+                }
+            }
+        } else {
+            if (this.classes == null) {
+                this.classes = new LinkedHashMap<>();
+            }
+            this.classes.put(part, classes);
+        }
         return (J) this;
     }
 

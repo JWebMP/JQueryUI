@@ -159,15 +159,27 @@ public class JQUISpinner<J extends JQUISpinner<J>>
     }
 
     /**
-     * Sets the Input Object
+     * Sets the input object. The spinner and the options already set on {@link #getOptions()} move to the new input, so the
+     * widget is created on the input that is rendered.
      *
-     * @param input
-     * @return
+     * @param input the replacement input, never null
+     * @return this component
      */
     @SuppressWarnings("unchecked")
     @Override
     public J setInput(JQUISpinnerInput<?, ?> input) {
+        if (input == null) {
+            throw new IllegalArgumentException("A spinner needs an input");
+        }
+        JQUISpinnerOptions<?> options = getFeature().getOptions();
+        if (this.input != null) {
+            this.input.getFeatures().remove(getFeature());
+            remove(this.input);
+        }
         this.input = input;
+        feature = new JQUISpinnerFeature<>(input);
+        feature.setOptions(options);
+        input.addFeature(feature);
         return (J) this;
     }
 
@@ -188,6 +200,8 @@ public class JQUISpinner<J extends JQUISpinner<J>>
     @Override
     protected StringBuilder renderBeforeTag() {
         if (getLabel() != null) {
+            // the input id may have been set after the label was created
+            getLabel().setForInputComponent(getInput());
             return new StringBuilder()
                     .append(getCurrentTabIndentString())
                     .append(getLabel().toString(true))
