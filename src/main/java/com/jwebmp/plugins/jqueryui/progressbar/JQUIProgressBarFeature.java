@@ -1,5 +1,6 @@
 package com.jwebmp.plugins.jqueryui.progressbar;
 
+import com.jwebmp.plugins.jqueryui.JQUIFeature;
 import com.jwebmp.core.Feature;
 import com.jwebmp.core.base.html.interfaces.GlobalFeatures;
 import com.jwebmp.plugins.jqueryui.progressbar.options.JQUIProgressBarOptions;
@@ -15,7 +16,7 @@ import static com.guicedee.modules.services.jsonrepresentation.json.StaticString
  * @since Mar 8, 2015
  */
 public class JQUIProgressBarFeature<J extends JQUIProgressBarFeature<J>>
-        extends Feature<GlobalFeatures, JQUIProgressBarOptions<?>, J> {
+        extends JQUIFeature<JQUIProgressBarOptions<?>, J> {
 
     private final JQUIProgressBar<?> progressBar;
     private JQUIProgressBarOptions<?> options;
@@ -51,6 +52,6 @@ public class JQUIProgressBarFeature<J extends JQUIProgressBarFeature<J>>
 
     @Override
     public void assignFunctionsToComponent() {
-        addQuery(progressBar.getJQueryID() + "progressbar(" + getOptions() + STRING_CLOSING_BRACKET_SEMICOLON);
+        addQuery(selectorOf(progressBar) + "progressbar(" + getOptions() + STRING_CLOSING_BRACKET_SEMICOLON);
     }
 }

@@ -1,5 +1,6 @@
 package com.jwebmp.plugins.jqueryui.menu;
 
+import com.jwebmp.plugins.jqueryui.JQUIFeature;
 import com.jwebmp.core.Feature;
 import com.jwebmp.core.base.html.interfaces.GlobalFeatures;
 import com.jwebmp.plugins.jqueryui.menu.options.JQUIMenuOptions;
@@ -12,7 +13,7 @@ import static com.guicedee.modules.services.jsonrepresentation.json.StaticString
  * 		<p>
  * @since Mar 8, 2015
  */
-public class JQUIMenuFeature<J extends JQUIMenuFeature<J>> extends Feature<GlobalFeatures, JQUIMenuOptions<?>, J> {
+public class JQUIMenuFeature<J extends JQUIMenuFeature<J>> extends JQUIFeature<JQUIMenuOptions<?>, J> {
     private final JQUIMenu<?> menu;
     /**
      * The options of the menu
@@ -53,6 +54,6 @@ public class JQUIMenuFeature<J extends JQUIMenuFeature<J>> extends Feature<Globa
 
     @Override
     public void assignFunctionsToComponent() {
-        addQuery(menu.getJQueryID() + "menu(" + getOptions() + STRING_CLOSING_BRACKET_SEMICOLON);
+        addQuery(selectorOf(menu) + "menu(" + getOptions() + STRING_CLOSING_BRACKET_SEMICOLON);
     }
 }

@@ -1,5 +1,6 @@
 package com.jwebmp.plugins.jqueryui.spinner;
 
+import com.jwebmp.plugins.jqueryui.JQUIFeature;
 import com.jwebmp.core.Component;
 import com.jwebmp.core.Feature;
 import com.jwebmp.core.base.html.interfaces.GlobalFeatures;
@@ -15,7 +16,7 @@ import static com.guicedee.modules.services.jsonrepresentation.json.StaticString
  * @since Mar 8, 2015
  */
 public class JQUISpinnerTimeFeature<J extends JQUISpinnerTimeFeature<J>>
-        extends Feature<GlobalFeatures, JQUISpinnerOptions<?>, J> {
+        extends JQUIFeature<JQUISpinnerOptions<?>, J> {
     /**
      * The component for the time feature
      */
@@ -62,7 +63,7 @@ public class JQUISpinnerTimeFeature<J extends JQUISpinnerTimeFeature<J>>
 
     @Override
     public void assignFunctionsToComponent() {
-        addQuery(selectMenu.asBase().getJQueryID() + "timespinner(" + getOptions() + STRING_CLOSING_BRACKET_SEMICOLON
+        addQuery(selectorOf(selectMenu.asBase()) + "timespinner(" + getOptions() + STRING_CLOSING_BRACKET_SEMICOLON
                 + getNewLine());
     }
 }

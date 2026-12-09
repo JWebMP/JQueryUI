@@ -1,5 +1,7 @@
 package com.jwebmp.plugins.jqueryui.spinner;
 
+import com.jwebmp.plugins.jqueryui.spinner.options.JQUISpinnerOptions;
+
 /**
  * @author GedMarc
  * @version 1.0
@@ -29,7 +31,19 @@ public final class JQUISpinnerTime<J extends JQUISpinnerTime<J>> extends JQUISpi
     public JQUISpinnerTime(String labelText) {
         super(labelText);
         getFeatures().clear();
+        // the plain spinner feature was added to the input by the parent, the time spinner replaces it
+        getInput().getFeatures().remove(getFeature());
         addFeature(getTimeFeature());
+    }
+
+    /**
+     * The options of the time spinner, the options its feature renders
+     *
+     * @return the options, never null
+     */
+    @Override
+    public JQUISpinnerOptions<?> getOptions() {
+        return getTimeFeature().getOptions();
     }
 
     public JQUISpinnerTimeFeature<?> getTimeFeature() {

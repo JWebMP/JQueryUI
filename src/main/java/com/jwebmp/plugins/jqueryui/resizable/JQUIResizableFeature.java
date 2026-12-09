@@ -1,5 +1,6 @@
 package com.jwebmp.plugins.jqueryui.resizable;
 
+import com.jwebmp.plugins.jqueryui.JQUIFeature;
 import com.jwebmp.core.Feature;
 import com.jwebmp.core.base.html.interfaces.GlobalFeatures;
 import com.jwebmp.core.base.interfaces.IComponentHierarchyBase;
@@ -12,7 +13,7 @@ import com.jwebmp.plugins.jqueryui.resizable.options.JQUIResizableOptions;
  * @since Forever
  */
 public class JQUIResizableFeature<J extends JQUIResizableFeature<J>>
-        extends Feature<GlobalFeatures, JQUIResizableOptions<?>, J> {
+        extends JQUIFeature<JQUIResizableOptions<?>, J> {
 
     private JQUIResizableOptions<?> options;
 
@@ -41,7 +42,7 @@ public class JQUIResizableFeature<J extends JQUIResizableFeature<J>>
 
     @Override
     public void assignFunctionsToComponent() {
-        String resizableString = getComponent().asBase().getJQueryID() + "resizable("
+        String resizableString = selectorOf(getComponent().asBase()) + "resizable("
                 + getOptions().toString() + ");"
                 + getNewLine();
         addQuery(resizableString);

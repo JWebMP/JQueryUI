@@ -31,11 +31,6 @@ public class JQUISlider<J extends JQUISlider<J>>
      */
     private final JQUISliderFeature<?> slider;
     /**
-     * The options for this component
-     */
-    private JQUISliderOptions<?> options;
-
-    /**
      *
      */
     public JQUISlider() {
@@ -53,17 +48,14 @@ public class JQUISlider<J extends JQUISlider<J>>
     }
 
     /**
-     * Returns the slider options
+     * Returns the slider options, the options the slider feature renders
      * <p>
      *
      * @return
      */
     @Override
     public JQUISliderOptions<?> getOptions() {
-        if (options == null) {
-            options = new JQUISliderOptions<>();
-        }
-        return options;
+        return slider.getOptions();
     }
 
     /**

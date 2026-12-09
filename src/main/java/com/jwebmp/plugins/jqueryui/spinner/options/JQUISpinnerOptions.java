@@ -288,11 +288,13 @@ public class JQUISpinnerOptions<J extends JQUISpinnerOptions<J>> extends JavaScr
      */
     @JsonProperty(value = "step")
     public Object getStep() {
-        if (getInteger()) {
-            return step.intValue();
-        } else {
-            return step;
+        if (step == null) {
+            return null;
         }
+        if (Boolean.TRUE.equals(getInteger())) {
+            return step.intValue();
+        }
+        return step;
     }
 
     /**

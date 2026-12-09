@@ -1,5 +1,6 @@
 package com.jwebmp.plugins.jqueryui.autocomplete;
 
+import com.jwebmp.plugins.jqueryui.JQUIFeature;
 import com.fasterxml.jackson.annotation.JsonIgnore;
 import com.jwebmp.core.Feature;
 import com.jwebmp.core.base.html.Input;
@@ -14,7 +15,7 @@ import static com.guicedee.modules.services.jsonrepresentation.json.StaticString
  * @since 30 Mar 2013
  */
 public class JQUIAutoCompleteFeature<J extends JQUIAutoCompleteFeature<J>>
-        extends Feature<GlobalFeatures, JQUIAutoCompleteOptions<?>, J> {
+        extends JQUIFeature<JQUIAutoCompleteOptions<?>, J> {
 
     /**
      * The component to display the list at
@@ -68,17 +69,8 @@ public class JQUIAutoCompleteFeature<J extends JQUIAutoCompleteFeature<J>>
      * rendered.
      */
     @Override
-    public StringBuilder renderJavascript() {
-        getQueries().clear();
-        setRenderAfterLoad(false);
-        return super.renderJavascript();
-    }
-
-    @Override
     public void assignFunctionsToComponent() {
-        // read the id through getID() so that an id that was never set is generated rather than rendered as null
-        menuDisplayAtComponent.getID();
-        addQuery(menuDisplayAtComponent.getJQueryID() + "autocomplete(" + getOptions()
+        addQuery(selectorOf(menuDisplayAtComponent) + "autocomplete(" + getOptions()
                 + STRING_CLOSING_BRACKET_SEMICOLON + getNewLine());
     }
 }

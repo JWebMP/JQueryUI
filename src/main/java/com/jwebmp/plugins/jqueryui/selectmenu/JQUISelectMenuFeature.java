@@ -1,5 +1,6 @@
 package com.jwebmp.plugins.jqueryui.selectmenu;
 
+import com.jwebmp.plugins.jqueryui.JQUIFeature;
 import com.jwebmp.core.Component;
 import com.jwebmp.core.Feature;
 import com.jwebmp.core.base.html.interfaces.GlobalFeatures;
@@ -15,7 +16,7 @@ import static com.guicedee.modules.services.jsonrepresentation.json.StaticString
  * @since Mar 8, 2015
  */
 public class JQUISelectMenuFeature<J extends JQUISelectMenuFeature<J>>
-        extends Feature<GlobalFeatures, JQUISelectMenuOptions<?>, J> {
+        extends JQUIFeature<JQUISelectMenuOptions<?>, J> {
     /**
      * The select menu's component
      */
@@ -55,7 +56,7 @@ public class JQUISelectMenuFeature<J extends JQUISelectMenuFeature<J>>
 
     @Override
     public void assignFunctionsToComponent() {
-        addQuery(selectMenu.asBase().getJQueryID() + "selectmenu(" + getOptions() + STRING_CLOSING_BRACKET_SEMICOLON
+        addQuery(selectorOf(selectMenu.asBase()) + "selectmenu(" + getOptions() + STRING_CLOSING_BRACKET_SEMICOLON
                 + getNewLine());
     }
 }

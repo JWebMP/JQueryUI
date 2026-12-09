@@ -1,5 +1,6 @@
 package com.jwebmp.plugins.jqueryui.dialog;
 
+import com.jwebmp.plugins.jqueryui.JQUIFeature;
 import com.jwebmp.core.Feature;
 import com.jwebmp.core.base.html.interfaces.GlobalFeatures;
 import com.jwebmp.core.htmlbuilder.javascript.JavaScriptPart;
@@ -11,7 +12,7 @@ import com.jwebmp.core.htmlbuilder.javascript.JavaScriptPart;
  * @version 1.0
  * @since 28 Mar 2013
  */
-public class JQUIDialogFeature<J extends JQUIDialogFeature<J>> extends Feature<GlobalFeatures, JavaScriptPart<?>, J> {
+public class JQUIDialogFeature<J extends JQUIDialogFeature<J>> extends JQUIFeature<JavaScriptPart<?>, J> {
 
     private final JQUIDialog<?> panel;
 
@@ -37,12 +38,12 @@ public class JQUIDialogFeature<J extends JQUIDialogFeature<J>> extends Feature<G
 
     @Override
     public boolean equals(Object o) {
-        return equals(o);
+        return super.equals(o);
     }
 
     @Override
     public void assignFunctionsToComponent() {
-        String sb = panel.getJQueryID() + "dialog(" + panel.getOptions() + ");" + getNewLine();
+        String sb = selectorOf(panel) + "dialog(" + panel.getOptions() + ");" + getNewLine();
         addQuery(sb);
     }
 }

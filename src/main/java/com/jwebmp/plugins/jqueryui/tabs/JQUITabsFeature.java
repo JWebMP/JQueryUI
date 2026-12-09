@@ -1,5 +1,6 @@
 package com.jwebmp.plugins.jqueryui.tabs;
 
+import com.jwebmp.plugins.jqueryui.JQUIFeature;
 import com.jwebmp.core.Feature;
 import com.jwebmp.core.base.html.interfaces.GlobalFeatures;
 import com.jwebmp.plugins.jqueryui.tabs.options.JQUITabOptions;
@@ -14,7 +15,7 @@ import static com.guicedee.modules.services.jsonrepresentation.json.StaticString
  * @version 1.0
  * @since 29 Mar 2013
  */
-public class JQUITabsFeature<J extends JQUITabsFeature<J>> extends Feature<GlobalFeatures, JQUITabOptions<?>, J> {
+public class JQUITabsFeature<J extends JQUITabsFeature<J>> extends JQUIFeature<JQUITabOptions<?>, J> {
     /**
      * The actual tab
      */
@@ -61,6 +62,6 @@ public class JQUITabsFeature<J extends JQUITabsFeature<J>> extends Feature<Globa
 
     @Override
     public void assignFunctionsToComponent() {
-        addQuery(tab.getJQueryID() + "tabs(" + getOptions() + STRING_CLOSING_BRACKET_SEMICOLON);
+        addQuery(selectorOf(tab) + "tabs(" + getOptions() + STRING_CLOSING_BRACKET_SEMICOLON);
     }
 }

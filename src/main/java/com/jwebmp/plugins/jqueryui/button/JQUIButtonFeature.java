@@ -1,5 +1,6 @@
 package com.jwebmp.plugins.jqueryui.button;
 
+import com.jwebmp.plugins.jqueryui.JQUIFeature;
 import com.jwebmp.core.Feature;
 import com.jwebmp.core.base.html.interfaces.GlobalFeatures;
 import com.jwebmp.core.base.interfaces.IComponentHierarchyBase;
@@ -16,7 +17,7 @@ import static com.guicedee.modules.services.jsonrepresentation.json.StaticString
  * @since 09 Mar 2013
  */
 public class JQUIButtonFeature<J extends JQUIButtonFeature<J>>
-        extends Feature<GlobalFeatures, JQUIButtonOptions<?>, J> {
+        extends JQUIFeature<JQUIButtonOptions<?>, J> {
 
     /**
      * The component that we are turning into a button
@@ -65,7 +66,7 @@ public class JQUIButtonFeature<J extends JQUIButtonFeature<J>>
 
     @Override
     public void assignFunctionsToComponent() {
-        addQuery(comp.asBase().getJQueryID() + "button(" + getOptions() + STRING_CLOSING_BRACKET_SEMICOLON
+        addQuery(selectorOf(comp.asBase()) + "button(" + getOptions() + STRING_CLOSING_BRACKET_SEMICOLON
                 + getNewLine());
     }
 }

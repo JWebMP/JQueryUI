@@ -1,5 +1,6 @@
 package com.jwebmp.plugins.jqueryui.button;
 
+import com.jwebmp.plugins.jqueryui.JQUIFeature;
 import com.jwebmp.core.Feature;
 import com.jwebmp.core.base.html.interfaces.GlobalFeatures;
 import com.jwebmp.core.base.interfaces.IComponentHierarchyBase;
@@ -16,7 +17,7 @@ import static com.guicedee.modules.services.jsonrepresentation.json.StaticString
  * @since Mar 8, 2015
  */
 public class JQUIButtonGroupFeature<J extends JQUIButtonGroupFeature<J>>
-        extends Feature<GlobalFeatures, JQUIButtonGroupOptions<?>, J> {
+        extends JQUIFeature<JQUIButtonGroupOptions<?>, J> {
     private final IComponentHierarchyBase<?, ?> buttonGroup;
     private JQUIButtonGroupOptions<?> buttonGroupOptions;
 
@@ -59,7 +60,7 @@ public class JQUIButtonGroupFeature<J extends JQUIButtonGroupFeature<J>>
 
     @Override
     public void assignFunctionsToComponent() {
-        addQuery(buttonGroup.asBase().getJQueryID() + "buttonset(" + getOptions() + STRING_CLOSING_BRACKET_SEMICOLON
+        addQuery(selectorOf(buttonGroup.asBase()) + "buttonset(" + getOptions() + STRING_CLOSING_BRACKET_SEMICOLON
                 + getNewLine());
     }
 }

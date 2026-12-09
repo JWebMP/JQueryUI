@@ -1,5 +1,6 @@
 package com.jwebmp.plugins.jqueryui.draggable;
 
+import com.jwebmp.plugins.jqueryui.JQUIFeature;
 import com.jwebmp.core.Feature;
 import com.jwebmp.core.base.html.interfaces.GlobalFeatures;
 import com.jwebmp.core.base.interfaces.IComponentHierarchyBase;
@@ -15,7 +16,7 @@ import com.jwebmp.plugins.jqueryui.draggable.options.JQUIDraggableOptions;
  * @since 2014/04/13
  */
 public class JQUIDraggableFeature<J extends JQUIDraggableFeature<J>>
-        extends Feature<GlobalFeatures, JQUIDraggableOptions<?>, J> {
+        extends JQUIFeature<JQUIDraggableOptions<?>, J> {
     private JQUIDraggableOptions<?> draggableOptions = new JQUIDraggableOptions<>();
 
     /**
@@ -94,7 +95,7 @@ public class JQUIDraggableFeature<J extends JQUIDraggableFeature<J>>
      */
     @Override
     public void assignFunctionsToComponent() {
-        String draggableString = getComponent().asBase().getJQueryID() + "draggable(";
+        String draggableString = selectorOf(getComponent().asBase()) + "draggable(";
         draggableString += draggableOptions;
         draggableString += ");" + getNewLine();
         addQuery(draggableString);

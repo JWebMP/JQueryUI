@@ -1,5 +1,6 @@
 package com.jwebmp.plugins.jqueryui.tooltips;
 
+import com.jwebmp.plugins.jqueryui.JQUIFeature;
 import com.jwebmp.core.*;
 import com.jwebmp.core.base.html.attributes.*;
 import com.jwebmp.core.base.html.interfaces.*;
@@ -20,7 +21,7 @@ import com.jwebmp.plugins.jqueryui.tooltips.options.*;
                 "Tooltip replaces native tooltips, making them themeable as well as allowing various customizations:",
         url = "http://jqueryui.com/tooltip/",
         wikiUrl = "https://github.com/GedMarc/JWebMP-JQueryUIPlugin/wiki")
-public class JQUIToolTipFeature extends Feature<GlobalFeatures, JQUITooltipOptions<?>, JQUIToolTipFeature> {
+public class JQUIToolTipFeature extends JQUIFeature<JQUITooltipOptions<?>, JQUIToolTipFeature> {
     /**
      * The options for this component
      */
@@ -101,7 +102,7 @@ public class JQUIToolTipFeature extends Feature<GlobalFeatures, JQUITooltipOptio
         if (isWithinComponent()) {
             getOptions().getPosition().setWithin(getComponent());
         }
-        String requiredString = getComponent().asBase().getJQueryID() + "tooltip(";
+        String requiredString = selectorOf(getComponent().asBase()) + "tooltip(";
         requiredString += getOptions().toString();
         requiredString += ");" + getNewLine();
 

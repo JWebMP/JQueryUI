@@ -1,5 +1,6 @@
 package com.jwebmp.plugins.jqueryui.position;
 
+import com.jwebmp.plugins.jqueryui.JQUIFeature;
 import com.jwebmp.core.Feature;
 import com.jwebmp.core.base.ComponentHierarchyBase;
 import com.jwebmp.core.base.html.interfaces.GlobalFeatures;
@@ -17,7 +18,7 @@ import static com.guicedee.modules.services.jsonrepresentation.json.StaticString
  * @since Forever
  */
 public class JQUIPositionFeature<J extends JQUIPositionFeature<J>>
-        extends Feature<GlobalFeatures, JavaScriptPart<?>, J> {
+        extends JQUIFeature<JavaScriptPart<?>, J> {
     private final PositionOptions<?> positionOptions;
 
     public JQUIPositionFeature(IComponentHierarchyBase<?, ?> positionComponent, PositionOptions<?> positionOptions) {
@@ -38,7 +39,7 @@ public class JQUIPositionFeature<J extends JQUIPositionFeature<J>>
 
     @Override
     public void assignFunctionsToComponent() {
-        addQuery(getComponent().asBase().getJQueryID() + "position(" + positionOptions.toString()
+        addQuery(selectorOf(getComponent().asBase()) + "position(" + positionOptions.toString()
                 + STRING_CLOSING_BRACKET_SEMICOLON);
     }
 }

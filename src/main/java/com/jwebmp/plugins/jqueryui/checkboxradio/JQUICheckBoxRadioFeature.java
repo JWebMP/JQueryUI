@@ -1,5 +1,6 @@
 package com.jwebmp.plugins.jqueryui.checkboxradio;
 
+import com.jwebmp.plugins.jqueryui.JQUIFeature;
 import com.jwebmp.core.Component;
 import com.jwebmp.core.Feature;
 import com.jwebmp.core.base.html.interfaces.GlobalFeatures;
@@ -15,7 +16,7 @@ import static com.guicedee.modules.services.jsonrepresentation.json.StaticString
  * @since 27 Feb 2017
  */
 public class JQUICheckBoxRadioFeature<J extends JQUICheckBoxRadioFeature<J>>
-        extends Feature<GlobalFeatures, JQUICheckBoxRadioOptions<?>, J> {
+        extends JQUIFeature<JQUICheckBoxRadioOptions<?>, J> {
     private JQUICheckBoxRadioOptions<?> options;
 
     public JQUICheckBoxRadioFeature(IComponentHierarchyBase<?, ?> component) {
@@ -44,7 +45,7 @@ public class JQUICheckBoxRadioFeature<J extends JQUICheckBoxRadioFeature<J>>
 
     @Override
     protected void assignFunctionsToComponent() {
-        addQuery(getComponent().asBase().getJQueryID() + "checkboxradio(" + getOptions()
+        addQuery(selectorOf(getComponent().asBase()) + "checkboxradio(" + getOptions()
                 + STRING_CLOSING_BRACKET_SEMICOLON);
     }
 }

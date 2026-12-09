@@ -1,10 +1,13 @@
 package com.jwebmp.plugins.jqueryui.controlgroup;
 
-import com.jwebmp.core.Component;
+import com.jwebmp.plugins.jqueryui.JQUIFeature;
 import com.jwebmp.core.Feature;
 import com.jwebmp.core.base.html.interfaces.GlobalFeatures;
 import com.jwebmp.core.base.interfaces.IComponentHierarchyBase;
 import com.jwebmp.core.htmlbuilder.javascript.JavaScriptPart;
+import com.jwebmp.plugins.jqueryui.controlgroup.options.JQUIControlGroupOptions;
+
+import static com.guicedee.modules.services.jsonrepresentation.json.StaticStrings.*;
 
 /**
  * @author GedMarc
@@ -14,8 +17,10 @@ import com.jwebmp.core.htmlbuilder.javascript.JavaScriptPart;
  * @since Mar 8, 2015
  */
 public class JQUIControlGroupFeature<J extends JQUIControlGroupFeature<J>>
-        extends Feature<GlobalFeatures, JavaScriptPart<?>, J> {
+        extends JQUIFeature<JavaScriptPart<?>, J> {
     private final IComponentHierarchyBase<?, ?> checkBoxGroup;
+
+    private JQUIControlGroupOptions<?> options;
 
     /**
      * Configures a new check box group
@@ -39,8 +44,22 @@ public class JQUIControlGroupFeature<J extends JQUIControlGroupFeature<J>>
         return super.equals(o);
     }
 
+    /**
+     * The options of the control group, never null
+     *
+     * @return the options
+     */
+    @Override
+    public JQUIControlGroupOptions<?> getOptions() {
+        if (options == null) {
+            options = new JQUIControlGroupOptions<>();
+        }
+        return options;
+    }
+
     @Override
     public void assignFunctionsToComponent() {
-        addQuery(checkBoxGroup.asBase().getJQueryID() + "controlgroup({});");
+        addQuery(selectorOf(checkBoxGroup.asBase()) + "controlgroup(" + getOptions()
+                + STRING_CLOSING_BRACKET_SEMICOLON);
     }
 }

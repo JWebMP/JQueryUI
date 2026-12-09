@@ -1,5 +1,6 @@
 package com.jwebmp.plugins.jqueryui.datepicker;
 
+import com.jwebmp.plugins.jqueryui.JQUIFeature;
 import com.jwebmp.core.Feature;
 import com.jwebmp.core.base.html.interfaces.GlobalFeatures;
 import com.jwebmp.plugins.jqueryui.datepicker.options.JQUIDatePickerOptions;
@@ -10,7 +11,7 @@ import static com.guicedee.modules.services.jsonrepresentation.json.StaticString
  * @author mmagon
  */
 public class JQUIDatePickerFeature<J extends JQUIDatePickerFeature<J>>
-        extends Feature<GlobalFeatures, JQUIDatePickerOptions<?>, J> {
+        extends JQUIFeature<JQUIDatePickerOptions<?>, J> {
     /**
      * The circular reference for the Date Picker
      */
@@ -57,7 +58,7 @@ public class JQUIDatePickerFeature<J extends JQUIDatePickerFeature<J>>
 
     @Override
     public void assignFunctionsToComponent() {
-        addQuery(dateInput.getJQueryID() + "datepicker(" + getOptions() + STRING_CLOSING_BRACKET_SEMICOLON
+        addQuery(selectorOf(dateInput) + "datepicker(" + getOptions() + STRING_CLOSING_BRACKET_SEMICOLON
                 + getNewLine());
     }
 }

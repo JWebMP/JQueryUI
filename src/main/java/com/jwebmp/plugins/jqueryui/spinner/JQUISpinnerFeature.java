@@ -1,5 +1,6 @@
 package com.jwebmp.plugins.jqueryui.spinner;
 
+import com.jwebmp.plugins.jqueryui.JQUIFeature;
 import com.jwebmp.core.*;
 import com.jwebmp.core.base.html.interfaces.*;
 import com.jwebmp.core.base.interfaces.*;
@@ -14,7 +15,7 @@ import static com.guicedee.modules.services.jsonrepresentation.json.StaticString
  * @since Mar 8, 2015
  */
 public class JQUISpinnerFeature<J extends JQUISpinnerFeature<J>>
-        extends Feature<GlobalFeatures, JQUISpinnerOptions<?>, J> {
+        extends JQUIFeature<JQUISpinnerOptions<?>, J> {
     /**
      * The component for the spinner
      */
@@ -60,7 +61,7 @@ public class JQUISpinnerFeature<J extends JQUISpinnerFeature<J>>
 
     @Override
     public void assignFunctionsToComponent() {
-        addQuery(selectMenu.asBase().getJQueryID() + "spinner(" + getOptions() + STRING_CLOSING_BRACKET_SEMICOLON
+        addQuery(selectorOf(selectMenu.asBase()) + "spinner(" + getOptions() + STRING_CLOSING_BRACKET_SEMICOLON
                 + getNewLine());
     }
 }

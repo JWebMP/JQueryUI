@@ -1,5 +1,6 @@
 package com.jwebmp.plugins.jqueryui.sortable;
 
+import com.jwebmp.plugins.jqueryui.JQUIFeature;
 import com.jwebmp.core.Component;
 import com.jwebmp.core.Feature;
 import com.jwebmp.core.base.html.interfaces.GlobalFeatures;
@@ -15,7 +16,7 @@ import static com.guicedee.modules.services.jsonrepresentation.json.StaticString
  * @since Mar 8, 2015
  */
 public class JQUISortableFeature<J extends JQUISortableFeature<J>>
-        extends Feature<GlobalFeatures, JQUISortableOptions<?>, J> {
+        extends JQUIFeature<JQUISortableOptions<?>, J> {
     /**
      * The sortable linked component
      */
@@ -56,7 +57,7 @@ public class JQUISortableFeature<J extends JQUISortableFeature<J>>
 
     @Override
     public void assignFunctionsToComponent() {
-        addQuery(selectMenu.asBase().getJQueryID() + "sortable(" + getOptions() + STRING_CLOSING_BRACKET_SEMICOLON
+        addQuery(selectorOf(selectMenu.asBase()) + "sortable(" + getOptions() + STRING_CLOSING_BRACKET_SEMICOLON
                 + getNewLine());
     }
 }

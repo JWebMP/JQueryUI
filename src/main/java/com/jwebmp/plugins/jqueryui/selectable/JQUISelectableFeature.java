@@ -1,5 +1,6 @@
 package com.jwebmp.plugins.jqueryui.selectable;
 
+import com.jwebmp.plugins.jqueryui.JQUIFeature;
 import com.jwebmp.core.Feature;
 import com.jwebmp.core.base.html.interfaces.GlobalFeatures;
 import com.jwebmp.core.base.interfaces.IComponentHierarchyBase;
@@ -15,7 +16,7 @@ import com.jwebmp.plugins.jqueryui.selectable.options.JQUISelectableOptions;
  * @since 2014/05/16
  */
 public class JQUISelectableFeature<J extends JQUISelectableFeature<J>>
-        extends Feature<GlobalFeatures, JQUISelectableOptions<?>, J> {
+        extends JQUIFeature<JQUISelectableOptions<?>, J> {
     private JQUISelectableOptions<?> options;
 
     /**
@@ -52,7 +53,7 @@ public class JQUISelectableFeature<J extends JQUISelectableFeature<J>>
      */
     @Override
     public void assignFunctionsToComponent() {
-        String selectableString = getComponent().asBase().getJQueryID() + "selectable("
+        String selectableString = selectorOf(getComponent().asBase()) + "selectable("
                 + getOptions().toString() + ");"
                 + getNewLine();
         addQuery(selectableString);

@@ -1,5 +1,6 @@
 package com.jwebmp.plugins.jqueryui.droppable;
 
+import com.jwebmp.plugins.jqueryui.JQUIFeature;
 import com.jwebmp.core.Component;
 import com.jwebmp.core.Feature;
 import com.jwebmp.core.base.html.interfaces.GlobalFeatures;
@@ -23,7 +24,7 @@ import static com.guicedee.modules.services.jsonrepresentation.json.StaticString
  * @since 2014/04/14
  */
 public class JQUIDroppableFeature<J extends JQUIDroppableFeature<J>>
-        extends Feature<GlobalFeatures, JQUIDroppableOptions<?>, J> {
+        extends JQUIFeature<JQUIDroppableOptions<?>, J> {
 
     private JQUIDroppableOptions<?> options;
 
@@ -59,6 +60,6 @@ public class JQUIDroppableFeature<J extends JQUIDroppableFeature<J>>
     @Override
     public void assignFunctionsToComponent() {
         addQuery(
-                getComponent().asBase().getJQueryID() + "droppable(" + getOptions() + STRING_CLOSING_BRACKET_SEMICOLON);
+                selectorOf(getComponent().asBase()) + "droppable(" + getOptions() + STRING_CLOSING_BRACKET_SEMICOLON);
     }
 }
