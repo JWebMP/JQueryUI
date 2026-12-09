@@ -134,6 +134,18 @@ public class JQUIAutoComplete<J extends JQUIAutoComplete<J>>
         this.feature = feature;
     }
 
+    /**
+     * The label is created before the input has its final id, so the label-to-input association is bound again before
+     * the component renders.
+     */
+    @Override
+    protected void preConfigure() {
+        if (!isConfigured() && label != null && input != null) {
+            label.setForInputComponent(input);
+        }
+        super.preConfigure();
+    }
+
     @Override
     public int hashCode() {
         return super.hashCode();

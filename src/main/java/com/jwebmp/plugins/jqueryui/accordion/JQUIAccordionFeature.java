@@ -50,8 +50,22 @@ public class JQUIAccordionFeature extends Feature<GlobalFeatures, JQUIAccordionO
         return options;
     }
 
+    /**
+     * Adding a feature to a component renders it once, straight away, before the caller has had the chance to set the
+     * component id or any options. The script is therefore rebuilt from the current id and options every time it is
+     * rendered.
+     */
+    @Override
+    public StringBuilder renderJavascript() {
+        getQueries().clear();
+        setRenderAfterLoad(false);
+        return super.renderJavascript();
+    }
+
     @Override
     public void assignFunctionsToComponent() {
+        // read the id through getID() so that an id that was never set is generated rather than rendered as null
+        accordion.getID();
         String additionalString =
                 accordion.getJQueryID() + "accordion(" + getOptions() + STRING_CLOSING_BRACKET_SEMICOLON + getNewLine();
         addQuery(additionalString);

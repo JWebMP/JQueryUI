@@ -47,10 +47,10 @@ public class PositionOptionsTest {
                 PositionLocationVertical.top,
                 d);
         System.out.println(instance.toString());
-        String expResult = "{\n" + "  \"myX\" : \"left\",\n"
-                + "  \"myY\" : \"top\",\n"
-                + "  \"atX\" : \"left\",\n"
+        String expResult = "{\n" + "  \"atX\" : \"left\",\n"
                 + "  \"atY\" : \"top\",\n"
+                + "  \"myX\" : \"left\",\n"
+                + "  \"myY\" : \"top\",\n"
                 + "  \"of\" : \"#of\"\n"
                 + "}"
                 + "";

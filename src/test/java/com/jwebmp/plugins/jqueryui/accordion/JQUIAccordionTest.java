@@ -47,8 +47,8 @@ public class JQUIAccordionTest {
         accordion.getOptions().getIcons().setHeader("headerIcons");
         accordion.getOptions().getIcons().setActiveHeader("activeHeaderIcons");
         String expected = "$(\"#id\").accordion({\n" + "  \"icons\" : {\n"
-                + "    \"header\" : \"headerIcons\",\n"
-                + "    \"activeHeader\" : \"activeHeaderIcons\"\n"
+                + "    \"activeHeader\" : \"activeHeaderIcons\",\n"
+                + "    \"header\" : \"headerIcons\"\n"
                 + "  }\n"
                 + "});\n"
                 + "";
@@ -95,9 +95,9 @@ public class JQUIAccordionTest {
         accordion.getOptions().getAnimate().setEasing(JQEasingEffects.easeInBack);
         String rendered = accordion.renderJavascript().toString();
         String expected = "$(\"#id\").accordion({\n" + "  \"animate\" : {\n"
-                + "    \"easing\" : \"easeInBack\",\n"
+                + "    \"direction\" : \"vertical\",\n"
                 + "    \"duration\" : 200,\n"
-                + "    \"direction\" : \"vertical\"\n"
+                + "    \"easing\" : \"easeInBack\"\n"
                 + "  }\n"
                 + "});\n";
         System.out.println(rendered);

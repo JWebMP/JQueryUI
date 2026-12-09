@@ -33,11 +33,10 @@ public class JQUIAutoCompleteTest {
         ac.getLabel().setID("label");
         ac.getInput().setID("input");
         ac.getOptions().addOption("option 1");
-        System.out.println(ac.toString(true));
         ac.getInput().setID("id");
         Assertions.assertEquals(
                 "<div class=\"ui-widget\" id=\"id\">\n"
-                        + "\t<label for=\"autocomplete\" id=\"label\">autocomplete</label>\n"
+                        + "\t<label for=\"id\" id=\"label\">autocomplete</label>\n"
                         + "\t<input id=\"id\" name=\"id\" type=\"text\"/>\n"
                         + "</div>",
                 ac.toString(true));
@@ -68,10 +67,9 @@ public class JQUIAutoCompleteTest {
         System.out.println(ac.renderJavascript().toString());
 
         String expected = "$(\"#input\").autocomplete({\n" + "  \"source\" : [{\n"
+                + "  \"category\" : \"category1\",\n"
                 + "  \"label\" : \"option 1\",\n"
-                + "  \"value\" : "
-                + "\"value1\",\n"
-                + "  \"category\" : \"category1\"\n"
+                + "  \"value\" : \"value1\"\n"
                 + "}]\n"
                 + "});\n";
         String rendered = ac.renderJavascript().toString();
@@ -90,7 +88,7 @@ public class JQUIAutoCompleteTest {
         ac.getOptions().addOption("option 1", "value1", "category1");
         System.out.println(ac.renderJavascript().toString());
 
-        String expected = "$(\"#input\").autocomplete({\n" + "  \"source\" : \"jwdata?component=id\"\n" + "});\n";
+        String expected = "$(\"#input\").autocomplete({\n" + "  \"source\" : jqueryUiAutoComplete\n" + "});\n";
         String rendered = ac.renderJavascript().toString();
 
         // super.writeValuesToFile(expected, rendered);
